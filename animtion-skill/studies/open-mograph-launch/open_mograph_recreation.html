@@ -77,38 +77,38 @@
     .solid-w { color: #ffffff; }
     .solid-l { color: #B4FA42; }
 
-    /* Scene 5 UI Morphs — dot stretches into Publish pill -> spinner -> checkmark -> dark ring iris exit */
-    #s5-h-wrap { position: absolute; left: 320px; top: 112px; transform: translate(-50%,-50%); overflow: hidden; }
-    #s5-h { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 44px; font-weight: 800; color: #0A140D; letter-spacing: -0.04em; white-space: nowrap; }
-    #s5-exit-ring { position: absolute; left: 320px; top: 214px; border-radius: 50%; transform: translate(-50%,-50%); background: #06110A; display: none; align-items: center; justify-content: center; z-index: 14; }
-    #s5-burst { position: absolute; left: 320px; top: 214px; transform: translate(-50%,-50%); pointer-events: none; z-index: 3; }
+    /* Scene 5 UI Morphs — measured coords: UI morphs cy=107.5, button cy=222 (zero starburst collision!) */
+    #s5-h-wrap { position: absolute; left: 322px; top: 108px; transform: translate(-50%,-50%); overflow: hidden; }
+    #s5-h { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 46px; font-weight: 800; color: #0A140D; letter-spacing: -0.04em; white-space: nowrap; }
+    #s5-exit-ring { position: absolute; left: 320px; top: 222px; border-radius: 50%; transform: translate(-50%,-50%); background: #06110A; display: none; align-items: center; justify-content: center; z-index: 14; }
+    #s5-burst { position: absolute; left: 320px; top: 222px; transform: translate(-50%,-50%); pointer-events: none; z-index: 3; }
     #s5-btn {
-      position: absolute; left: 320px; top: 214px; transform: translate(-50%,-50%);
+      position: absolute; left: 320px; top: 222px; transform: translate(-50%,-50%);
       height: 84px; border-radius: 42px; background: #0B1910; color: #fff;
       display: flex; align-items: center; justify-content: center; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 30px; font-weight: 700;
-      box-shadow: 0 16px 36px rgba(10,20,13,0.32); overflow: hidden; white-space: nowrap; z-index: 4;
+      box-shadow: inset 0 2px 3px rgba(255,255,255,0.18), 0 14px 32px rgba(10,20,13,0.32); overflow: hidden; white-space: nowrap; z-index: 4;
     }
     #s5-cursor { position: absolute; pointer-events: none; z-index: 6; }
 
-    /* Scene 6+7 Unified Sound Ribbon -> Animated Bar Chart Morph! */
-    #s6-h-wrap { position: absolute; left: 320px; top: 68px; transform: translate(-50%,-50%); overflow: hidden; z-index: 5; }
+    /* Scene 6+7 Unified Sound Ribbon -> Animated Bar Chart Morph! (Measured: S6 cy=81.5, S7 cy=68.5, yBase=282) */
+    #s6-h-wrap { position: absolute; left: 320px; top: 81px; transform: translate(-50%,-50%); overflow: hidden; z-index: 5; }
     #s6-h { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 40px; font-weight: 800; color: #fff; letter-spacing: -0.035em; white-space: nowrap; }
     #s6-canvas { position: absolute; inset: 0; }
     #s7-exit-boom { position: absolute; left: 598px; top: 132px; border-radius: 50%; transform: translate(-50%,-50%); background: #C6F97D; display: none; align-items: center; justify-content: center; z-index: 14; pointer-events: none; }
 
     /* Scene 7 Animated Charts */
-    #s7-h { position: absolute; left: 40px; top: 38px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 40px; font-weight: 800; color: #fff; letter-spacing: -0.04em; }
-    #s7-u { position: absolute; right: 40px; top: 26px; text-align: right; }
-    #s7-u .lbl { font-size: 13px; color: #e4e4e7; display: block; margin-bottom: 1px; font-weight: 600; }
-    #s7-u .num { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 36px; font-weight: 800; color: #B4FA42; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; line-height: 1; }
+    #s7-h { position: absolute; left: 56px; top: 48px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 38px; font-weight: 800; color: #fff; letter-spacing: -0.04em; }
+    #s7-u { position: absolute; right: 56px; top: 32px; text-align: right; }
+    #s7-u .lbl { font-size: 12px; color: #e4e4e7; display: block; margin-bottom: 1px; font-weight: 600; }
+    #s7-u .num { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 34px; font-weight: 800; color: #B4FA42; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; line-height: 1; }
     #s7-canvas { position: absolute; inset: 0; }
-    #s7-days { position: absolute; left: 40px; right: 40px; bottom: 14px; display: flex; justify-content: space-between; font-size: 12px; color: rgba(255,255,255,0.45); font-weight: 600; }
+    #s7-days { position: absolute; left: 46px; right: 46px; bottom: 40px; display: flex; justify-content: space-between; font-size: 11px; color: rgba(255,255,255,0.48); font-weight: 600; }
 
-    /* Scene 8 Export to + Dark Iris Exit */
-    #s8-h { position: absolute; left: 320px; top: 84px; transform: translate(-50%,-50%); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 38px; font-weight: 800; color: #0A140D; letter-spacing: -0.035em; }
+    /* Scene 8 Export to + Dark Iris Exit (Measured: Export to cy=97, cards cy=221) */
+    #s8-h { position: absolute; left: 321px; top: 97px; transform: translate(-50%,-50%); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 38px; font-weight: 800; color: #0A140D; letter-spacing: -0.035em; }
     #s8-exit-iris { position: absolute; left: 320px; top: 180px; border-radius: 50%; transform: translate(-50%,-50%); background: #06110A; display: none; align-items: center; justify-content: center; z-index: 14; }
     .file-card {
-      position: absolute; top: 224px; width: 126px; height: 142px; border-radius: 16px;
+      position: absolute; top: 221px; width: 126px; height: 142px; border-radius: 16px;
       display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 16px 16px 22px;
       font-family: 'Plus Jakarta Sans', sans-serif; font-size: 23px; font-weight: 800;
       box-shadow: 0 16px 36px rgba(10,20,13,0.18);
@@ -116,11 +116,11 @@
     }
     .file-card .fc-lbl { width: 100%; text-align: center; }
 
-    /* Scene 9 Final Lockup */
-    #s9-h { position: absolute; left: 320px; top: 196px; transform: translate(-50%,-50%); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 64px; font-weight: 800; color: #fff; letter-spacing: -0.045em; white-space: nowrap; }
-    #s9-sub { position: absolute; left: 320px; top: 250px; transform: translate(-50%,-50%); font-size: 18px; color: #d4d4d8; white-space: nowrap; }
+    /* Scene 9 Final Lockup (Measured: knot cy=93.5, h cy=193, sub cy=245, cli cy=295) */
+    #s9-h { position: absolute; left: 321px; top: 193px; transform: translate(-50%,-50%); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 62px; font-weight: 800; color: #fff; letter-spacing: -0.045em; white-space: nowrap; }
+    #s9-sub { position: absolute; left: 320px; top: 245px; transform: translate(-50%,-50%); font-size: 18px; color: #d4d4d8; white-space: nowrap; }
     #s9-cli {
-      position: absolute; left: 320px; top: 300px; transform: translate(-50%,-50%);
+      position: absolute; left: 320px; top: 295px; transform: translate(-50%,-50%);
       padding: 11px 24px; border-radius: 99px; background: #B4FA42; color: #06110A;
       font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 700; white-space: nowrap;
     }
@@ -448,13 +448,15 @@
       // T3 (f126..f130): Dark iris expands straight out of the pretzel at (494,184) wiping to S4 while pretzel flies up-right!
       const dot = document.getElementById('s3-dot');
       const bloomP = eOut(prog(f, 91, 98));
-      const dotShrink = eOut(prog(f, 91, 95));
+      const dotShrink = eOut(prog(f, 91, 94));
+      const kx = lerp(344, 494, bloomP) + lerp(0, 44, eOut(prog(f, 127, 130)));
+      const ky = lerp(179, 184, bloomP) - lerp(0, 92, eOut(prog(f, 127, 130)));
       if (f <= 94) {
-        const dsz = lerp(88, 0, dotShrink);
+        const dsz = f < 91 ? lerp(104, 114, prog(f, 88, 90)) : lerp(114, 0, dotShrink);
         dot.style.display = dsz > 1 ? 'block' : 'none';
-        dot.style.left = lerp(350, 320, eOut(prog(f, 88, 91))) + 'px';
-        dot.style.width = dsz + 'px';
-        dot.style.height = dsz + 'px';
+        dot.style.left = (f < 91 ? 344.5 : kx) + 'px';
+        dot.style.top = (f < 91 ? 178.5 : ky) + 'px';
+        dot.style.width = dsz + 'px'; dot.style.height = dsz + 'px';
       }
       const txtIn = eOut(prog(f, 93, 99));
       const txtOut = eOut(prog(f, 125, 129));
@@ -464,9 +466,7 @@
 
       if (f >= 91) {
         const exitP = eOut(prog(f, 127, 130));
-        const kx = lerp(320, 494, bloomP) + lerp(0, 44, exitP);
-        const ky = lerp(180, 184, bloomP) - lerp(0, 92, exitP);
-        const krad = lerp(24, 126, bloomP) - lerp(0, 56, exitP);
+        const krad = lerp(42, 126, bloomP) - lerp(0, 56, exitP);
         drawTrefoil(kx, ky, krad, 0.22 + Math.sin(f * 0.06) * 0.14, (f - 91) * 0.04, Math.PI + 0.52);
       }
       if (f >= 127) {
@@ -551,14 +551,14 @@
         const h = f < 199 ? lerp(82, 84, stretchP) : lerp(84, 86, collapseP);
         const isCheck = f >= 209;
         const checkPop = eOut(prog(f, 209, 214));
-        btn.style.top = lerp(180, 214, stretchP) + 'px';
+        btn.style.top = lerp(180, 222, stretchP) + 'px';
         btn.style.width = w + 'px';
         btn.style.height = h + 'px';
         btn.style.borderRadius = (h / 2) + 'px';
-        btn.style.background = isCheck ? '#B4FA42' : '#0B1910';
-        btn.style.color = isCheck ? '#0A140D' : '#ffffff';
-        btn.style.border = isCheck ? '7px solid #0A140D' : 'none';
-        const popScale = isCheck ? (1 + Math.sin(checkPop * Math.PI) * 0.1) : ((f >= 197 && f <= 200) ? 0.94 : 1);
+        btn.style.background = '#0B1910';
+        btn.style.color = '#ffffff';
+        btn.style.border = 'none';
+        const popScale = isCheck ? (1 + Math.sin(checkPop * Math.PI) * 0.08) : ((f >= 197 && f <= 200) ? 0.94 : 1);
         btn.style.transform = `translate(-50%,-50%) scale(${popScale.toFixed(3)})`;
 
         if (f < 185) {
@@ -567,26 +567,27 @@
           btn.innerHTML = `<span style="opacity:${eOut(prog(f, 185, 189)).toFixed(2)}">Publish &rarr;</span>`;
         } else if (f < 209) {
           const deg = ((f - 201) * 52) % 360;
-          btn.innerHTML = `<svg width="36" height="36" viewBox="0 0 36 36" style="transform:rotate(${deg}deg)"><circle cx="18" cy="18" r="12" fill="none" stroke="rgba(180,250,66,0.22)" stroke-width="3.2"/><path d="M18 6 A12 12 0 0 1 30 18" fill="none" stroke="#B4FA42" stroke-width="3.2" stroke-linecap="round"/></svg>`;
+          const arcEnd = lerp(65, 220, prog(f, 201, 208));
+          btn.innerHTML = `<svg width="68" height="68" viewBox="0 0 68 68" style="transform:rotate(${deg}deg)"><circle cx="34" cy="34" r="26" fill="none" stroke="#B4FA42" stroke-width="3" stroke-dasharray="${arcEnd.toFixed(1)} 200" stroke-linecap="round"/></svg>`;
         } else {
-          const dash = (48 * (1 - eOut(prog(f, 209, 213)))).toFixed(1);
-          btn.innerHTML = `<svg width="42" height="42" viewBox="0 0 36 36"><path d="M9 19 L15.5 25.5 L27 12" fill="none" stroke="#0A140D" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="48" stroke-dashoffset="${dash}"/></svg>`;
+          // Exact f209-f218: lime disc expands center-out inside glossy dark bezel + bold check!
+          const discR = lerp(12, 34, eOut(prog(f, 209, 212))) - lerp(0, 12, prog(f, 217, 218));
+          const chkS = lerp(0.55, 1.0, eOut(prog(f, 209, 212)));
+          btn.innerHTML = `<svg width="86" height="86" viewBox="0 0 86 86"><circle cx="43" cy="43" r="35" fill="none" stroke="#B4FA42" stroke-width="2" opacity="${(1 - prog(f, 210, 212)).toFixed(2)}"/><circle cx="43" cy="43" r="${discR.toFixed(1)}" fill="#B4FA42"/><g transform="translate(43,43) scale(${chkS.toFixed(2)}) translate(-43,-43)"><path d="M29 44 L38.5 53.5 L57 33" fill="none" stroke="#0B1910" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g></svg>`;
         }
-        if (isCheck) {
-          const bp = eOut(prog(f, 209, 218));
-          const r1 = lerp(52, 66, bp), r2 = lerp(58, 84, bp);
-          const fadeOut = 1 - prog(f, 215, 219);
+        if (f >= 210 && f <= 216) {
+          const bp = eOut(prog(f, 210, 216));
+          const r1 = lerp(49, 60, bp), r2 = lerp(57, 70, bp);
+          const fadeOut = 1 - prog(f, 214, 217);
           let rays = '';
           for (let k = 0; k < 12; k++) {
             const ang = (k / 12) * Math.PI * 2 - Math.PI / 2;
             const x1 = (Math.cos(ang) * r1).toFixed(1), y1 = (Math.sin(ang) * r1).toFixed(1);
             const x2 = (Math.cos(ang) * r2).toFixed(1), y2 = (Math.sin(ang) * r2).toFixed(1);
-            rays += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#1E4D1B" stroke-width="3" stroke-linecap="round" opacity="${fadeOut.toFixed(2)}"/>`;
+            rays += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#1E4D1B" stroke-width="2.2" stroke-linecap="round" opacity="${fadeOut.toFixed(2)}"/>`;
           }
           burstSvg.innerHTML = rays;
-        } else {
-          burstSvg.innerHTML = '';
-        }
+        } else { burstSvg.innerHTML = ''; }
         curEl.style.opacity = (f >= 188 && f <= 201) ? 1 : 0;
         curEl.style.left = lerp(470, 424, eOut(prog(f, 188, 198))) + 'px';
         curEl.style.top = lerp(268, 224, eOut(prog(f, 188, 198))) + 'px';
@@ -611,11 +612,11 @@
 
       s6Ctx.clearRect(0, 0, 640, 360);
       const N = 68;
-      const xStart = 42, xEnd = 598, yBase = 316;
+      const xStart = 54, xEnd = 593, yBase = 282;
       const sampleChartY = (t) => {
-        const base = lerp(300, 126, Math.pow(t, 0.92));
-        const bump = Math.sin(t * Math.PI * 6.5) * 14 * (0.4 + t * 0.6) - Math.cos(t * Math.PI * 3.1) * 9;
-        return Math.min(304, Math.max(118, base + bump));
+        const base = lerp(268, 114, Math.pow(t, 0.92));
+        const bump = Math.sin(t * Math.PI * 6.5) * 12 * (0.4 + t * 0.6) - Math.cos(t * Math.PI * 3.1) * 8;
+        return Math.min(272, Math.max(106, base + bump));
       };
       const activeBars = f < 268 ? -1 : Math.floor(chartP * (N - 1));
 
