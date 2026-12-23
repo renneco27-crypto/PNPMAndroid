@@ -72,12 +72,13 @@ Write `<work_dir>/output.html` directly (real interactive HTML, NOT a static SVG
 
 ---
 
-### Step 4 — Mandatory Automatic Visual Comparison & Self-Fix Pass (Only When This Skill Is Invoked)
+### Step 4 — Mandatory Automatic Visual Comparison & 50% Onion-Skin Self-Fix Pass (Only When This Skill Is Invoked)
 Before presenting `output.html` to the user, **automatically** run a visual QA pass (scoped strictly to `ui-reconstruct` invocations):
-1. **Render & Inspect Side-by-Side:** Open/screenshot `<work_dir>/output.html` (via the `browser` subagent or headless browser screenshot) and re-read `<work_dir>/panels/panel_*.png` side-by-side.
-2. **Audit & Auto-Fix Every Discrepancy:**
-   - **Section Transitions & Folder-Tab Caps:** Verify curved transitions between adjacent sections (e.g., hero-to-white-sheet folder-tab cap *and* inner card folder-tab tops) match the reference without dropping either layer.
+1. **Render & Generate 50% Opacity Color-Coded Onion-Skin Overlay:** Screenshot `<work_dir>/output.html` at the exact reference dimensions via headless Edge/Chromium (`channel="msedge"`), then composite a **side-by-side (`REF | HTML | 50% ONION`)** image (`Red = Reference`, `Cyan = HTML`, `Black = Exact Pixel Match`) so every shifted card, font size mismatch, or missing border jumps out immediately.
+2. **Inspect BOTH Raw & Onion-Skin Views (`read_file`):**
+   - **Zoom into both raw and onion views** for 3D shaded objects, curves, and complex backgrounds (use Three.js/WebGL for real 3D shaded objects, and copy/embed the original image plate into `assets/` for photoreal/overly complex crowds or photography).
+   - **Section Transitions & Folder-Tab Caps:** Verify curved transitions between adjacent sections match the reference without dropping either layer.
    - **Leaking / Overflowing Divs:** Ensure no card uses negative margins or heights that poke into a hero or parent container.
-   - **Icon & Logo Fidelity:** Compare every icon (Home house icon with door cutout, Learners, Scan Paper, Grades, chevrons) and verify the brand logo uses the transparent Nano Banana PNG (or user-provided logo).
+   - **Icon & Logo Fidelity:** Compare every icon and verify brand logos use transparent PNGs (or user-provided logos).
 3. **Swap in Nano Banana Assets:** Embed any completed background `image-generator` picture/logo before finishing.
-4. Only deliver `output.html` once the side-by-side visual check passes cleanly.
+4. Only deliver `output.html` once the side-by-side + 50% onion-skin check passes cleanly.

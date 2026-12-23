@@ -28,57 +28,64 @@
     .lime-bg { background: linear-gradient(135deg, #D9FD9E 0%, #B7F464 100%); color: #0A140D; }
 
     /* Scene 1 */
-    #s1-brand { position: absolute; left: 44px; top: 88px; display: flex; align-items: center; gap: 10px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; font-weight: 700; color: #ffffff; letter-spacing: -0.025em; }
-    #s1-h1 { position: absolute; left: 44px; top: 138px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 50px; font-weight: 700; line-height: 1.06; letter-spacing: -0.035em; color: #fff; }
+    #s1-brand { position: absolute; left: 42px; top: 82px; display: flex; align-items: center; gap: 9px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px; font-weight: 700; color: #ffffff; letter-spacing: -0.02em; }
+    #s1-h1 { position: absolute; left: 42px; top: 128px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 46px; font-weight: 700; line-height: 1.08; letter-spacing: -0.03em; color: #fff; }
     #s1-line1 { display: block; overflow: hidden; }
     #s1-line2 { display: block; color: #B4FA42; overflow: hidden; }
-    #s1-wipe-line { position: absolute; left: 0; top: 186px; width: 640px; height: 1.5px; background: linear-gradient(90deg, transparent, rgba(180,250,66,0.65), transparent); opacity: 0; }
+    #s1-wipe-line { position: absolute; left: 0; top: 184px; width: 640px; height: 1.5px; background: linear-gradient(90deg, transparent, rgba(180,250,66,0.65), transparent); opacity: 0; }
 
-    /* Scene 2 Prompt Bar — 3D perspective tilt + glowing lime caret */
+    /* Scene 2 Prompt Bar — expands from pretzel handoff + cursor click + send-button iris explosion! */
     #s2 { perspective: 900px; }
     #s2-bar {
-      position: absolute; left: 320px; top: 184px;
-      width: 516px; height: 78px; border-radius: 99px;
+      position: absolute; left: 68px; top: 184px;
+      width: 504px; height: 74px; border-radius: 99px;
       background: linear-gradient(135deg, rgba(18, 36, 24, 0.92), rgba(10, 22, 15, 0.94));
       border: 1.5px solid rgba(255,255,255,0.28);
-      display: flex; align-items: center; padding: 0 12px 0 24px; gap: 16px;
+      display: flex; align-items: center; padding: 0 11px 0 22px; gap: 14px;
       box-shadow: 0 20px 52px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.18);
-      transform-origin: center;
+      transform-origin: left center; overflow: hidden;
     }
-    #s2-txt-wrap { flex: 1; display: flex; align-items: center; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 32px; font-weight: 600; color: #fff; white-space: nowrap; letter-spacing: -0.025em; }
-    #s2-caret { display: inline-block; width: 2.5px; height: 34px; background: #B4FA42; margin-left: 2px; border-radius: 2px; box-shadow: 0 0 10px rgba(180,250,66,0.9); }
-    #s2-send { width: 54px; height: 54px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #D9FD9E, #9DF236); color: #06110A; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 0 22px rgba(180,250,66,0.45); }
+    #s2-txt-wrap { flex: 1; display: flex; align-items: center; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 27px; font-weight: 600; color: #fff; white-space: nowrap; letter-spacing: -0.025em; }
+    #s2-caret { display: inline-block; width: 2.5px; height: 30px; background: #B4FA42; margin-left: 2px; border-radius: 2px; box-shadow: 0 0 10px rgba(180,250,66,0.9); }
+    #s2-send { width: 50px; height: 50px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #D9FD9E, #9DF236); color: #06110A; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 0 22px rgba(180,250,66,0.45); }
+    #s2-cursor { position: absolute; pointer-events: none; z-index: 10; opacity: 0; }
+    #s2-boom { position: absolute; left: 536px; top: 184px; border-radius: 50%; transform: translate(-50%,-50%); background: radial-gradient(circle, #D9FD9E 40%, #C6F97D 100%); display: none; align-items: center; justify-content: center; z-index: 12; pointer-events: none; }
+    #s3-dot { position: absolute; left: 320px; top: 180px; width: 88px; height: 88px; border-radius: 50%; background: #06110A; transform: translate(-50%,-50%); display: none; z-index: 10; }
 
     /* Scene 3 3D Animation */
-    #s3-txt { position: absolute; left: 42px; top: 108px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; color: #0A140D; line-height: 0.96; letter-spacing: -0.04em; }
-    #s3-txt .big { font-size: 82px; display: block; }
-    #s3-txt .sm { font-size: 38px; color: #1A3A22; display: block; margin-top: 2px; }
+    #s3 { background: linear-gradient(125deg, #ECFEDB 0%, #CFF992 55%, #B2F25D 100%); }
+    #s3-txt { position: absolute; left: 42px; top: 104px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; color: #0A140D; line-height: 0.94; letter-spacing: -0.04em; }
+    #s3-txt .big { font-size: 92px; display: block; }
+    #s3-txt .sm { font-size: 46px; color: #1A3A22; display: block; margin-top: 4px; }
     .sparkle { position: absolute; font-size: 30px; font-weight: 700; color: #0A140D; line-height: 1; }
 
-    /* Scene 4 Kinetic Type Marquee */
-    #s4-row1, #s4-row2 {
+    /* Scene 4 Kinetic Type Marquee — solid foreground stays centered, hollow ghost track drifts! */
+    #s4-trefoil { position: absolute; left: 538px; top: 92px; transform: translate(-50%,-50%); display: none; z-index: 6; }
+    .s4-ghost-row {
       position: absolute; left: 0; white-space: nowrap;
-      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 118px; font-weight: 800; letter-spacing: -0.045em; line-height: 1;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 122px; font-weight: 800; letter-spacing: -0.045em; line-height: 1;
+      color: transparent; -webkit-text-stroke: 1.8px rgba(255,255,255,0.22);
     }
-    #s4-row1 { top: 36px; }
-    #s4-row2 { top: 172px; }
-    .ghost { color: transparent; -webkit-text-stroke: 1.8px rgba(255,255,255,0.24); }
+    #s4-fg1 { position: absolute; left: 320px; top: 34px; transform: translateX(-50%); white-space: nowrap; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 122px; font-weight: 800; letter-spacing: -0.045em; line-height: 1; z-index: 4; }
+    #s4-fg2 { position: absolute; left: 266px; top: 170px; transform: translateX(-50%); white-space: nowrap; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 122px; font-weight: 800; letter-spacing: -0.045em; line-height: 1; color: #B4FA42; z-index: 4; }
     .solid-w { color: #ffffff; }
-    .solid-l { color: #A6F750; }
+    .solid-l { color: #B4FA42; }
 
-    /* Scene 5 UI Morphs + 12-Ray Starburst Checkmark */
-    #s5-h { position: absolute; left: 320px; top: 88px; transform: translate(-50%,-50%); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 46px; font-weight: 800; color: #0A140D; letter-spacing: -0.04em; }
+    /* Scene 5 UI Morphs + 12-Ray Starburst Checkmark + Dark Ring Iris Exit */
+    #s5-dot { position: absolute; left: 320px; top: 180px; width: 88px; height: 88px; border-radius: 50%; background: #06110A; transform: translate(-50%,-50%); display: none; z-index: 12; }
+    #s5-exit-ring { position: absolute; left: 320px; top: 214px; border-radius: 50%; transform: translate(-50%,-50%); background: #06110A; display: none; align-items: center; justify-content: center; z-index: 14; }
+    #s5-h { position: absolute; left: 320px; top: 112px; transform: translate(-50%,-50%); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 44px; font-weight: 800; color: #0A140D; letter-spacing: -0.04em; }
     #s5-burst { position: absolute; left: 320px; top: 214px; transform: translate(-50%,-50%); pointer-events: none; z-index: 3; }
     #s5-btn {
       position: absolute; left: 320px; top: 214px; transform: translate(-50%,-50%);
-      height: 82px; border-radius: 41px; background: #0B1910; color: #fff;
-      display: flex; align-items: center; justify-content: center; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 28px; font-weight: 700;
+      height: 84px; border-radius: 42px; background: #0B1910; color: #fff;
+      display: flex; align-items: center; justify-content: center; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 30px; font-weight: 700;
       box-shadow: 0 16px 36px rgba(10,20,13,0.32); overflow: hidden; white-space: nowrap; z-index: 4;
     }
     #s5-cursor { position: absolute; pointer-events: none; z-index: 6; }
 
     /* Scene 6 Sound Design */
-    #s6-h { position: absolute; left: 320px; top: 52px; transform: translate(-50%,-50%); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 40px; font-weight: 800; color: #fff; letter-spacing: -0.035em; white-space: nowrap; }
+    #s6-h { position: absolute; left: 320px; top: 68px; transform: translate(-50%,-50%); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 40px; font-weight: 800; color: #fff; letter-spacing: -0.035em; white-space: nowrap; }
     #s6-canvas { position: absolute; inset: 0; }
 
     /* Scene 7 Animated Charts */
@@ -89,10 +96,11 @@
     #s7-canvas { position: absolute; inset: 0; }
     #s7-days { position: absolute; left: 40px; right: 40px; bottom: 14px; display: flex; justify-content: space-between; font-size: 12px; color: rgba(255,255,255,0.45); font-weight: 600; }
 
-    /* Scene 8 Export to */
-    #s8-h { position: absolute; left: 320px; top: 64px; transform: translate(-50%,-50%); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 36px; font-weight: 800; color: #0A140D; letter-spacing: -0.035em; }
+    /* Scene 8 Export to + Dark Iris Exit */
+    #s8-h { position: absolute; left: 320px; top: 84px; transform: translate(-50%,-50%); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 38px; font-weight: 800; color: #0A140D; letter-spacing: -0.035em; }
+    #s8-exit-iris { position: absolute; left: 320px; top: 180px; border-radius: 50%; transform: translate(-50%,-50%); background: #06110A; display: none; align-items: center; justify-content: center; z-index: 14; }
     .file-card {
-      position: absolute; top: 218px; width: 126px; height: 142px; border-radius: 16px;
+      position: absolute; top: 224px; width: 126px; height: 142px; border-radius: 16px;
       display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 16px 16px 22px;
       font-family: 'Plus Jakarta Sans', sans-serif; font-size: 23px; font-weight: 800;
       box-shadow: 0 16px 36px rgba(10,20,13,0.18);
@@ -101,12 +109,12 @@
     .file-card .fc-lbl { width: 100%; text-align: center; }
 
     /* Scene 9 Final Lockup */
-    #s9-h { position: absolute; left: 320px; top: 170px; transform: translate(-50%,-50%); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 66px; font-weight: 800; color: #fff; letter-spacing: -0.045em; white-space: nowrap; }
-    #s9-sub { position: absolute; left: 320px; top: 230px; transform: translate(-50%,-50%); font-size: 19px; color: #d4d4d8; white-space: nowrap; }
+    #s9-h { position: absolute; left: 320px; top: 196px; transform: translate(-50%,-50%); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 64px; font-weight: 800; color: #fff; letter-spacing: -0.045em; white-space: nowrap; }
+    #s9-sub { position: absolute; left: 320px; top: 250px; transform: translate(-50%,-50%); font-size: 18px; color: #d4d4d8; white-space: nowrap; }
     #s9-cli {
-      position: absolute; left: 320px; top: 286px; transform: translate(-50%,-50%);
-      padding: 12px 26px; border-radius: 99px; background: #A6F750; color: #06110A;
-      font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 700; white-space: nowrap;
+      position: absolute; left: 320px; top: 300px; transform: translate(-50%,-50%);
+      padding: 11px 24px; border-radius: 99px; background: #B4FA42; color: #06110A;
+      font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 700; white-space: nowrap;
     }
 
     /* Shared Iris Wipe Overlay & 3D Knot Canvas */
@@ -154,24 +162,32 @@
       <div class="sc dark-bg" id="s2">
         <canvas id="s2-bg" width="640" height="360" style="position:absolute;inset:0;"></canvas>
         <div id="s2-bar">
-          <svg width="34" height="34" viewBox="0 0 28 28" fill="none" style="flex-shrink:0;"><circle cx="14" cy="9.5" r="5" stroke="#B4FA42" stroke-width="3.2"/><circle cx="9.8" cy="17.2" r="5" stroke="#B4FA42" stroke-width="3.2"/><circle cx="18.2" cy="17.2" r="5" stroke="#B4FA42" stroke-width="3.2"/></svg>
+          <svg width="32" height="32" viewBox="0 0 28 28" fill="none" style="flex-shrink:0;"><circle cx="14" cy="9.5" r="5" stroke="#B4FA42" stroke-width="3.2"/><circle cx="9.8" cy="17.2" r="5" stroke="#B4FA42" stroke-width="3.2"/><circle cx="18.2" cy="17.2" r="5" stroke="#B4FA42" stroke-width="3.2"/></svg>
           <span id="s2-txt-wrap"><span id="s2-txt"></span><span id="s2-caret"></span></span>
-          <div id="s2-send"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#06110A" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></div>
+          <div id="s2-send"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#06110A" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></div>
         </div>
+        <svg id="s2-cursor" width="32" height="40" viewBox="0 0 24 30"><path d="M2 2 L2 23 L7.5 18 L12.5 27 L16 25.2 L11 16.5 L18.5 16.5 Z" fill="#111" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <div id="s2-boom"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#06110A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></div>
       </div>
       <div class="sc lime-bg" id="s3">
+        <div id="s3-dot"></div>
         <div id="s3-txt"><span class="big">3D</span><span class="sm">animation</span></div>
         <div class="sparkle" style="left:434px;top:36px;">✳</div>
         <div class="sparkle" style="left:542px;top:300px;">✳</div>
       </div>
       <div class="sc dark-bg" id="s4">
-        <div id="s4-row1"><span class="ghost">Kinetic* </span><span class="solid-w">Kinetic</span><span class="solid-l">*</span><span class="ghost"> Kinetic*</span></div>
-        <div id="s4-row2"><span class="ghost">type </span><span class="solid-l">type</span><span class="ghost"> type type</span></div>
+        <svg id="s4-trefoil" width="72" height="72" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="9.5" r="5" stroke="#B4FA42" stroke-width="3.4"/><circle cx="9.8" cy="17.2" r="5" stroke="#B4FA42" stroke-width="3.4"/><circle cx="18.2" cy="17.2" r="5" stroke="#B4FA42" stroke-width="3.4"/></svg>
+        <div class="s4-ghost-row" id="s4-g1" style="top:34px;">Kinetic* Kinetic* Kinetic* Kinetic*</div>
+        <div class="s4-ghost-row" id="s4-g2" style="top:170px;">type type type type type type</div>
+        <div id="s4-fg1"><span class="solid-w">Kinetic</span><span class="solid-l">*</span></div>
+        <div id="s4-fg2">type</div>
       </div>
       <div class="sc lime-bg" id="s5">
+        <div id="s5-dot"></div>
         <div id="s5-h">UI morphs</div>
         <svg id="s5-burst" width="210" height="210" viewBox="-105 -105 210 210"></svg>
         <div id="s5-btn">Publish →</div>
+        <div id="s5-exit-ring"><div style="width:26px;height:26px;border-radius:50%;background:#B4FA42;display:flex;align-items:center;justify-content:center;color:#06110A;font-weight:900;font-size:15px;">✓</div></div>
         <svg id="s5-cursor" width="34" height="42" viewBox="0 0 24 30" style="left:406px;top:218px;">
           <path d="M2 2 L2 23 L7.5 18 L12.5 27 L16 25.2 L11 16.5 L18.5 16.5 Z" fill="#111" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>
         </svg>
@@ -197,6 +213,7 @@
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0A140D" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
           <span class="fc-lbl">WebM</span>
         </div>
+        <div id="s8-exit-iris"><svg width="64" height="64" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="9.5" r="5" stroke="#B4FA42" stroke-width="3.2"/><circle cx="9.8" cy="17.2" r="5" stroke="#B4FA42" stroke-width="3.2"/><circle cx="18.2" cy="17.2" r="5" stroke="#B4FA42" stroke-width="3.2"/></svg></div>
       </div>
       <div class="sc dark-bg" id="s9">
         <div id="s9-h">Open Mograph</div>
@@ -290,41 +307,51 @@
   function renderFrame(f) {
     f = Math.max(0, Math.min(449, Math.round(f)));
     let active = 0;
-    if (f <= 39) active = 0; else if (f <= 84) active = 1; else if (f <= 133) active = 2;
-    else if (f <= 181) active = 3; else if (f <= 223) active = 4; else if (f <= 270) active = 5;
-    else if (f <= 311) active = 6; else if (f <= 354) active = 7; else active = 8;
+    if (f <= 39) active = 0; else if (f <= 87) active = 1; else if (f <= 129) active = 2;
+    else if (f <= 177) active = 3; else if (f <= 225) active = 4; else if (f <= 267) active = 5;
+    else if (f <= 309) active = 6; else if (f <= 357) active = 7; else active = 8;
 
     scs.forEach((el, i) => el.style.display = i === active ? 'block' : 'none');
     clearKnot();
     iris.style.display = 'none'; iris.style.width = '0px'; iris.style.height = '0px'; iris.style.boxShadow = 'none';
+    document.getElementById('s2-boom').style.display = 'none';
+    document.getElementById('s3-dot').style.display = 'none';
+    document.getElementById('s5-dot').style.display = 'none';
+    document.getElementById('s5-exit-ring').style.display = 'none';
+    document.getElementById('s8-exit-iris').style.display = 'none';
 
     if (active === 0) {
-      // Exact Scene 1 choreography from f000..f039 native strip!
+      // Exact Sheet 1 choreography (f000..f039): peak-up △ 3D pretzel + f000..f036 text/underline/wipe!
       const introP = eOut(prog(f, 0, 12));
-      const line2P = eOut(prog(f, 2, 7));
-      const ulIn = eOut(prog(f, 7, 15));
-      const ulOut = eOut(prog(f, 30, 35));
-      const exitP = eOut(prog(f, 32, 38));
+      const line2P = eOut(prog(f, 2, 6));
+      const ulIn = eOut(prog(f, 7, 14));
+      const ulOut = eOut(prog(f, 30, 34));
+      const exitP = eOut(prog(f, 32, 36));
 
-      document.getElementById('s1-brand').style.opacity = lerp(1, 0.35, exitP);
+      document.getElementById('s1-brand').style.opacity = lerp(1, 0.72, exitP);
       document.getElementById('s1-line1').style.opacity = 1 - exitP;
-      document.getElementById('s1-line1').style.transform = `translateY(${lerp(0, -14, exitP).toFixed(1)}px)`;
+      document.getElementById('s1-line1').style.transform = `translateY(${lerp(0, -10, exitP).toFixed(1)}px)`;
       document.getElementById('s1-line2').style.opacity = line2P * (1 - exitP);
-      document.getElementById('s1-line2').style.transform = `translateY(${lerp(18, 0, line2P) - lerp(0, 14, exitP)}px)`;
+      document.getElementById('s1-line2').style.transform = `translateY(${lerp(16, 0, line2P) - lerp(0, 10, exitP)}px)`;
       const ulDraw = ulIn * (1 - ulOut);
       document.getElementById('s1-ul').setAttribute('stroke-dashoffset', (310 * (1 - ulDraw)).toFixed(1));
       document.getElementById('s1-wipe-line').style.opacity = exitP * (1 - prog(f, 37, 39));
 
-      // 3D Pretzel starts zoomed in at f000, settles into open 3-lobe triangle at f012, then glides left at f034..39
-      const kx = lerp(528, 488, introP) - lerp(0, 68, exitP);
-      const ky = lerp(180, 188, introP);
-      const krad = lerp(188, 126, introP);
-      const rx = lerp(0.55, 0.14, introP) + Math.sin(f * 0.08) * 0.06;
-      const ry = lerp(0.82, 0.18, introP) + (f - 12) * 0.012;
-      const rz = lerp(-0.35, 0.52, introP);
+      // Peak-up △ 3-lobe orientation (rz = Math.PI + 0.52 flips the single apex lobe to 12 o'clock!)
+      const kx = lerp(522, 488, introP) - lerp(0, 68, exitP);
+      const ky = lerp(176, 186, introP);
+      const krad = lerp(178, 124, introP);
+      const rx = lerp(0.50, 0.14, introP) + Math.sin(f * 0.08) * 0.05;
+      const ry = lerp(0.75, 0.14, introP) + (f - 12) * 0.01;
+      const rz = lerp(Math.PI - 0.15, Math.PI + 0.52, introP);
       drawTrefoil(kx, ky, krad, rx, ry, rz);
     } else if (active === 1) {
-      // Dense diagonal topographic contour mesh + 3D tilted prompt bar + glowing lime caret!
+      // Exact Sheet 1-2 choreography (f040..f087):
+      // f040..f046: 3D pretzel shrinks & flies left to x=196..104 over topographic waves!
+      // f046..f051: Prompt pill expands left->right from pretzel icon!
+      // f050..f066: Types "Make a launch video." while tilting flat!
+      // f072..f079: Cursor enters & clicks lime ↑ send button!
+      // f081..f087: Send button explodes into giant lime radial circle wiping screen to #C6F97D!
       s2Ctx.clearRect(0, 0, 640, 360);
       for (let k = 0; k < 30; k++) {
         s2Ctx.strokeStyle = `rgba(166,247,80,${0.06 + (k % 5) * 0.025})`;
@@ -339,98 +366,185 @@
         }
         s2Ctx.stroke();
       }
-      const enterP = eOut(prog(f, 40, 48));
-      const tiltDeg = lerp(-5.5, -1.8, eOut(prog(f, 40, 74)));
-      const rotY = lerp(-12, -3, eOut(prog(f, 40, 74)));
-      const pressScale = (f >= 74 && f <= 80) ? 0.965 : 1;
-      document.getElementById('s2-bar').style.transform =
-        `translate(-50%,-50%) scale(${(lerp(0.86, 1, enterP) * pressScale).toFixed(3)}) rotate(${tiltDeg.toFixed(2)}deg) rotateY(${rotY.toFixed(1)}deg)`;
-      const txt = 'Make a launch video.';
-      const shownLen = Math.floor(prog(f, 44, 68) * txt.length);
-      document.getElementById('s2-txt').textContent = txt.slice(0, shownLen);
-      document.getElementById('s2-caret').style.opacity = f < 73 ? (Math.floor(f / 4) % 2 === 0 || shownLen < txt.length ? 1 : 0.25) : 0;
-      document.getElementById('s2-send').style.transform = (f >= 74 && f <= 80) ? 'scale(0.84)' : 'scale(1)';
+      const bar = document.getElementById('s2-bar');
+      const curEl = document.getElementById('s2-cursor');
+      const boom = document.getElementById('s2-boom');
+
+      if (f <= 45) {
+        bar.style.opacity = 0;
+        const hp = eOut(prog(f, 40, 45));
+        drawTrefoil(lerp(360, 120, hp), 184, lerp(96, 48, hp), 0.25, f * 0.08, Math.PI + 0.52);
+      } else {
+        const expP = eOut(prog(f, 46, 52));
+        bar.style.opacity = 1;
+        bar.style.width = lerp(320, 504, expP) + 'px';
+        const tiltDeg = lerp(-2.4, 0, eOut(prog(f, 48, 64)));
+        bar.style.transform = `translateY(-50%) rotate(${tiltDeg.toFixed(2)}deg)`;
+        const txt = 'Make a launch video.';
+        const shownLen = Math.floor(prog(f, 49, 66) * txt.length);
+        document.getElementById('s2-txt').textContent = txt.slice(0, shownLen);
+        document.getElementById('s2-caret').style.opacity = f < 80 ? (shownLen > 0 ? 1 : 0.4) : 0;
+        document.getElementById('s2-send').style.opacity = eOut(prog(f, 47, 52));
+        document.getElementById('s2-send').style.transform = (f >= 77 && f <= 80) ? 'scale(0.84)' : 'scale(1)';
+      }
+
+      // Cursor enters f070..f078 & clicks ↑ send button
+      if (f >= 69 && f <= 81) {
+        const cp = eOut(prog(f, 69, 77));
+        curEl.style.opacity = f <= 79 ? 1 : 0;
+        curEl.style.left = lerp(572, 536, cp) + 'px';
+        curEl.style.top = lerp(246, 188, cp) + 'px';
+        curEl.style.transform = `scale(${f >= 77 && f <= 79 ? 0.85 : 1})`;
+      } else {
+        curEl.style.opacity = 0;
+      }
+
+      // Send button lime radial explosion (f081..f087)
+      if (f >= 81) {
+        const bp = eOut(prog(f, 81, 87));
+        const sz = lerp(54, 1300, bp);
+        boom.style.display = 'flex';
+        boom.style.width = sz + 'px';
+        boom.style.height = sz + 'px';
+        boom.querySelector('svg').style.opacity = 1 - prog(f, 84, 87);
+      }
     } else if (active === 2) {
-      drawTrefoil(494, 184, 128, 0.22 + Math.sin(f * 0.06) * 0.14, (f - 85) * 0.035, 0.52);
-      if (f >= 85 && f < 94) { const sz = lerp(40, 860, eOut(prog(f, 85, 94))); iris.style.display = 'block'; iris.style.width = sz + 'px'; iris.style.height = sz + 'px'; iris.style.background = 'transparent'; iris.style.boxShadow = '0 0 0 800px #06110A'; }
+      // Exact Sheet 2-3 choreography (f088..f133): f088..f093 dark center dot before 3D animation pops in!
+      const showContent = f >= 94;
+      document.getElementById('s3-txt').style.opacity = showContent ? eOut(prog(f, 94, 100)) : 0;
+      document.querySelectorAll('#s3 .sparkle').forEach(el => el.style.opacity = showContent ? 1 : 0);
+      if (!showContent) {
+        const dot = document.getElementById('s3-dot');
+        const dp = eOut(prog(f, 88, 93));
+        const dsz = lerp(120, 74, dp);
+        dot.style.display = 'block';
+        dot.style.width = dsz + 'px';
+        dot.style.height = dsz + 'px';
+      } else {
+        drawTrefoil(494, 184, 126, 0.22 + Math.sin(f * 0.06) * 0.14, (f - 94) * 0.035, Math.PI + 0.52);
+      }
     } else if (active === 3) {
-      const dx = (f - 155) * 4.5;
-      document.getElementById('s4-row1').style.transform = `translateX(${-355 - dx}px)`;
-      document.getElementById('s4-row2').style.transform = `translateX(${-128 + dx * 0.9}px)`;
+      // Exact Sheet 3-4 choreography (f130..f177):
+      // f130..f136: Dark canvas with lime trefoil in top-right (538, 92) morphing into *!
+      // f137..f177: Foreground "Kinetic*" & "type" locked center while hollow ghost rows drift!
+      const tf = document.getElementById('s4-trefoil');
+      const g1 = document.getElementById('s4-g1'), g2 = document.getElementById('s4-g2');
+      const fg1 = document.getElementById('s4-fg1'), fg2 = document.getElementById('s4-fg2');
+      if (f <= 135) {
+        tf.style.display = 'block';
+        g1.style.opacity = 0; g2.style.opacity = 0; fg1.style.opacity = 0; fg2.style.opacity = 0;
+      } else {
+        tf.style.display = 'none';
+        const inP = eOut(prog(f, 136, 143));
+        const outP = eOut(prog(f, 171, 177));
+        const vis = inP * (1 - outP);
+        const dx = (f - 144) * 2.2;
+        g1.style.opacity = vis; g2.style.opacity = vis;
+        g1.style.transform = `translateX(${-180 - dx}px)`;
+        g2.style.transform = `translateX(${-120 + dx * 0.85}px)`;
+        fg1.style.opacity = vis;
+        fg1.style.transform = `translate(-50%, ${(lerp(24, 0, inP) - lerp(0, 32, outP)).toFixed(1)}px)`;
+        fg2.style.opacity = vis;
+        fg2.style.transform = `translate(-50%, ${(lerp(24, 0, inP) - lerp(0, 26, outP)).toFixed(1)}px)`;
+      }
     } else if (active === 4) {
-      // Publish -> Spinner -> Thick Dark-Bordered Lime Checkmark Circle + 12-Ray Starburst!
+      // Exact Sheet 4-5 choreography (f178..f225):
+      // f178..f182: Dark center dot on lime canvas!
+      // f183..f199: "UI morphs" + "Publish →" pill + cursor clicks!
+      // f200..f207: Pill collapses to 154px oval -> 86px circle with rotating lime spinner arc!
+      // f208..f218: Snaps to thick dark-ringed lime checkmark + 12-ray starburst!
+      // f219..f225: Dark ring expands into giant dark circle wiping to S6!
+      const s5Dot = document.getElementById('s5-dot');
+      const s5H = document.getElementById('s5-h');
       const btn = document.getElementById('s5-btn');
       const curEl = document.getElementById('s5-cursor');
       const burstSvg = document.getElementById('s5-burst');
-      const m = eOut(prog(f, 202, 210));
-      const w = lerp(286, 86, m);
-      const isCheck = f >= 214;
-      const checkPop = eOut(prog(f, 214, 221));
-      btn.style.width = w + 'px';
-      btn.style.height = lerp(74, 86, m) + 'px';
-      btn.style.borderRadius = (lerp(74, 86, m) / 2) + 'px';
-      btn.style.background = isCheck ? '#B4FA42' : '#0B1910';
-      btn.style.color = isCheck ? '#0A140D' : '#ffffff';
-      btn.style.border = isCheck ? '7px solid #0A140D' : 'none';
-      const popScale = isCheck ? (1 + Math.sin(checkPop * Math.PI) * 0.12) : ((f >= 199 && f <= 203) ? 0.94 : 1);
-      btn.style.transform = `translate(-50%,-50%) scale(${popScale.toFixed(3)})`;
-      if (f < 205) {
-        btn.innerHTML = 'Publish &rarr;';
-      } else if (f < 214) {
-        const deg = ((f - 205) * 42) % 360;
-        btn.innerHTML = `<svg width="32" height="32" viewBox="0 0 36 36" style="transform:rotate(${deg}deg)"><circle cx="18" cy="18" r="12" fill="none" stroke="rgba(180,250,66,0.25)" stroke-width="3.5"/><path d="M18 6 A12 12 0 0 1 30 18" fill="none" stroke="#B4FA42" stroke-width="3.5" stroke-linecap="round"/></svg>`;
+      const exitRing = document.getElementById('s5-exit-ring');
+
+      if (f <= 182) {
+        s5Dot.style.display = 'block';
+        s5H.style.opacity = 0; btn.style.opacity = 0; curEl.style.opacity = 0; burstSvg.innerHTML = '';
+      } else if (f >= 220) {
+        s5H.style.opacity = 0; btn.style.opacity = 0; curEl.style.opacity = 0; burstSvg.innerHTML = '';
+        const ep = eOut(prog(f, 220, 225));
+        const rsz = lerp(120, 920, ep);
+        exitRing.style.display = 'flex';
+        exitRing.style.width = rsz + 'px';
+        exitRing.style.height = rsz + 'px';
       } else {
-        const dash = (48 * (1 - eOut(prog(f, 214, 219)))).toFixed(1);
-        btn.innerHTML = `<svg width="42" height="42" viewBox="0 0 36 36"><path d="M9 19 L15.5 25.5 L27 12" fill="none" stroke="#0A140D" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="48" stroke-dashoffset="${dash}"/></svg>`;
-      }
-      // 12-ray starburst radiating outward on checkmark pop
-      if (isCheck) {
-        const bp = eOut(prog(f, 214, 223));
-        const r1 = lerp(50, 66, bp), r2 = lerp(56, 84, bp);
-        let rays = '';
-        for (let k = 0; k < 12; k++) {
-          const ang = (k / 12) * Math.PI * 2 - Math.PI / 2;
-          const x1 = (Math.cos(ang) * r1).toFixed(1), y1 = (Math.sin(ang) * r1).toFixed(1);
-          const x2 = (Math.cos(ang) * r2).toFixed(1), y2 = (Math.sin(ang) * r2).toFixed(1);
-          rays += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#1E4D1B" stroke-width="3" stroke-linecap="round" opacity="${(1 - bp * 0.35).toFixed(2)}"/>`;
+        s5H.style.opacity = eOut(prog(f, 183, 189));
+        btn.style.opacity = eOut(prog(f, 183, 189));
+        const m = eOut(prog(f, 199, 207));
+        const w = lerp(318, 88, m);
+        const isCheck = f >= 208;
+        const checkPop = eOut(prog(f, 208, 214));
+        btn.style.width = w + 'px';
+        btn.style.height = '88px';
+        btn.style.borderRadius = '44px';
+        btn.style.background = isCheck ? '#B4FA42' : '#0B1910';
+        btn.style.color = isCheck ? '#0A140D' : '#ffffff';
+        btn.style.border = isCheck ? '7px solid #0A140D' : 'none';
+        const popScale = isCheck ? (1 + Math.sin(checkPop * Math.PI) * 0.1) : ((f >= 197 && f <= 200) ? 0.94 : 1);
+        btn.style.transform = `translate(-50%,-50%) scale(${popScale.toFixed(3)})`;
+        if (f < 201) {
+          btn.innerHTML = 'Publish &rarr;';
+        } else if (f < 208) {
+          const deg = ((f - 201) * 52) % 360;
+          btn.innerHTML = `<svg width="36" height="36" viewBox="0 0 36 36" style="transform:rotate(${deg}deg)"><circle cx="18" cy="18" r="12" fill="none" stroke="rgba(180,250,66,0.22)" stroke-width="3.2"/><path d="M18 6 A12 12 0 0 1 30 18" fill="none" stroke="#B4FA42" stroke-width="3.2" stroke-linecap="round"/></svg>`;
+        } else {
+          const dash = (48 * (1 - eOut(prog(f, 208, 213)))).toFixed(1);
+          btn.innerHTML = `<svg width="42" height="42" viewBox="0 0 36 36"><path d="M9 19 L15.5 25.5 L27 12" fill="none" stroke="#0A140D" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="48" stroke-dashoffset="${dash}"/></svg>`;
         }
-        burstSvg.innerHTML = rays;
-      } else {
-        burstSvg.innerHTML = '';
+        if (isCheck) {
+          const bp = eOut(prog(f, 208, 218));
+          const r1 = lerp(52, 66, bp), r2 = lerp(58, 84, bp);
+          const fadeOut = 1 - prog(f, 214, 219);
+          let rays = '';
+          for (let k = 0; k < 12; k++) {
+            const ang = (k / 12) * Math.PI * 2 - Math.PI / 2;
+            const x1 = (Math.cos(ang) * r1).toFixed(1), y1 = (Math.sin(ang) * r1).toFixed(1);
+            const x2 = (Math.cos(ang) * r2).toFixed(1), y2 = (Math.sin(ang) * r2).toFixed(1);
+            rays += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#1E4D1B" stroke-width="3" stroke-linecap="round" opacity="${fadeOut.toFixed(2)}"/>`;
+          }
+          burstSvg.innerHTML = rays;
+        } else {
+          burstSvg.innerHTML = '';
+        }
+        curEl.style.opacity = (f >= 188 && f <= 201) ? 1 : 0;
+        curEl.style.left = lerp(470, 424, eOut(prog(f, 188, 198))) + 'px';
+        curEl.style.top = lerp(268, 224, eOut(prog(f, 188, 198))) + 'px';
       }
-      curEl.style.opacity = f <= 206 ? 1 : 0;
-      curEl.style.left = lerp(440, 404, eOut(prog(f, 186, 200))) + 'px';
-      curEl.style.top = lerp(255, 216, eOut(prog(f, 186, 200))) + 'px';
     } else if (active === 5) {
+      // S6 Sound design: f260..f267 title fades out cleanly as wave settles!
+      document.getElementById('s6-h').style.opacity = eOut(prog(f, 226, 232)) * (1 - prog(f, 260, 265));
       s6Ctx.clearRect(0, 0, 640, 360);
+      const settle = 1 - prog(f, 260, 267) * 0.55;
       for (let i = 0; i < 82; i++) {
         const x = i * 7.9;
         const t = i / 82;
-        const centerY = 212 + Math.sin(t * Math.PI * 3.1 + f * 0.08) * 34;
+        const centerY = 216 + Math.sin(t * Math.PI * 3.1 + f * 0.08) * 34 * settle;
         const env = 0.25 + 0.75 * Math.abs(Math.sin(t * Math.PI * 2.4 - f * 0.06));
-        const h = 18 + env * 78;
+        const h = (18 + env * 78) * settle;
         const grd = s6Ctx.createLinearGradient(x, centerY - h * 0.6, x, centerY + h * 0.5);
         grd.addColorStop(0, '#D9FD9E'); grd.addColorStop(0.5, '#68D366'); grd.addColorStop(1, '#0F3D24');
         s6Ctx.fillStyle = grd;
         s6Ctx.fillRect(x, centerY - h * 0.55, 4.2, h);
       }
     } else if (active === 6) {
-      // Smooth cubic-spline neon curve + 68 dense rounded vertical emerald bars + unlit right stubs + hollow-center glowing ring!
-      const p = eOut(prog(f, 271, 307));
-      document.getElementById('s7-num').textContent = Math.round(2912 + p * (24816 - 2912)).toLocaleString();
+      // Exact Sheet 6-7 timing (f268..f309): linear sweep f268->f300 matching 1,242 -> 6,108 -> 10,423 -> 16,821 -> 22,411 -> 24,816!
+      const p = prog(f, 268, 300);
+      document.getElementById('s7-num').textContent = Math.round(p * 24816).toLocaleString();
       s7Ctx.clearRect(0, 0, 640, 360);
 
       const N = 68;
       const xStart = 42, xEnd = 598, yBase = 316;
       const sampleY = (t) => {
-        // Organic rising wave matching REF: gentle dips on Tue, Thu, Fri before climbing
         const base = lerp(300, 126, Math.pow(t, 0.92));
         const bump = Math.sin(t * Math.PI * 6.5) * 14 * (0.4 + t * 0.6) - Math.cos(t * Math.PI * 3.1) * 9;
         return Math.min(304, Math.max(118, base + bump));
       };
       const activeBars = Math.max(2, Math.floor(p * (N - 1)));
 
-      // 1. Dense vertical emerald bars (active bars rise to curve; inactive right bars sit as faint baseline stubs)
       for (let i = 0; i < N; i++) {
         const t = i / (N - 1);
         const x = lerp(xStart, xEnd, t);
@@ -453,7 +567,6 @@
         }
       }
 
-      // 2. Smooth neon lime curve over active bars
       s7Ctx.strokeStyle = '#B4FA42';
       s7Ctx.lineWidth = 3.2;
       s7Ctx.lineJoin = 'round';
@@ -466,7 +579,6 @@
       }
       s7Ctx.stroke();
 
-      // 3. Glowing hollow-center lime beacon ring at leading tip
       const ht = activeBars / (N - 1);
       const hx = lerp(xStart, xEnd, ht), hy = sampleY(ht);
       const halo = s7Ctx.createRadialGradient(hx, hy, 2, hx, hy, 28);
@@ -479,16 +591,38 @@
       s7Ctx.fillStyle = '#06110A';
       s7Ctx.beginPath(); s7Ctx.arc(hx, hy, 3, 0, Math.PI * 2); s7Ctx.fill();
     } else if (active === 7) {
-      const p = eOut(prog(f, 314, 328));
-      document.getElementById('fc-gif').style.cssText = `background:#fff;color:#0A140D;left:${lerp(260, 146, p)}px;transform:translate(-50%,-50%) rotate(${lerp(0,-4,p)}deg);`;
-      document.getElementById('fc-mp4').style.cssText = `background:#0A140D;color:#A6F750;left:320px;z-index:2;transform:translate(-50%,-50%) scale(${lerp(0.9,1.03,p)});`;
-      document.getElementById('fc-webm').style.cssText = `background:#fff;color:#0A140D;left:${lerp(380, 494, p)}px;transform:translate(-50%,-50%) rotate(${lerp(0,4,p)}deg);`;
+      // Exact Sheet 7-8 choreography (f310..f357):
+      // f310..f315: Small MP4 seed card pops in -> f316..f319 MP4 grows + "Export to" appears -> f319..f326 GIF & WebM fan out -> f352..f357 dark iris exit!
+      const s8H = document.getElementById('s8-h');
+      const fcGif = document.getElementById('fc-gif');
+      const fcMp4 = document.getElementById('fc-mp4');
+      const fcWebm = document.getElementById('fc-webm');
+      const exitIris = document.getElementById('s8-exit-iris');
+
+      if (f >= 352) {
+        s8H.style.opacity = 0; fcGif.style.opacity = 0; fcMp4.style.opacity = 0; fcWebm.style.opacity = 0;
+        const ep = eOut(prog(f, 352, 357));
+        const sz = lerp(180, 920, ep);
+        exitIris.style.display = 'flex';
+        exitIris.style.width = sz + 'px';
+        exitIris.style.height = sz + 'px';
+      } else {
+        s8H.style.opacity = eOut(prog(f, 316, 322));
+        const mp4Scale = lerp(0.32, 1.02, eOut(prog(f, 310, 319)));
+        const fanP = eOut(prog(f, 319, 326));
+        const sideOp = prog(f, 319, 322);
+        fcMp4.style.cssText = `background:#0A140D;color:#B4FA42;left:320px;z-index:2;opacity:1;transform:translate(-50%,-50%) scale(${mp4Scale.toFixed(3)});`;
+        fcGif.style.cssText = `background:#fff;color:#0A140D;left:${lerp(320, 146, fanP)}px;opacity:${sideOp};transform:translate(-50%,-50%) rotate(${lerp(0,-4,fanP)}deg);`;
+        fcWebm.style.cssText = `background:#fff;color:#0A140D;left:${lerp(320, 494, fanP)}px;opacity:${sideOp};transform:translate(-50%,-50%) rotate(${lerp(0,4,fanP)}deg);`;
+      }
     } else {
-      const p = eOut(prog(f, 356, 376));
-      drawTrefoil(320, lerp(160, 74, p), lerp(82, 46, p), 0.18, (f - 356) * 0.025, 0.52);
-      document.getElementById('s9-h').style.opacity = eOut(prog(f, 360, 372));
-      document.getElementById('s9-sub').style.opacity = eOut(prog(f, 366, 376));
-      document.getElementById('s9-cli').style.opacity = eOut(prog(f, 372, 382));
+      // Exact Sheet 8-10 choreography (f358..f449):
+      // f358..f363: 3D pretzel centered at (320, 180) -> rises to (320, 96) f363..f372 as text reveals!
+      const riseP = eOut(prog(f, 362, 372));
+      drawTrefoil(320, lerp(180, 96, riseP), lerp(96, 48, riseP), 0.16, (f - 358) * 0.04, Math.PI + 0.52);
+      document.getElementById('s9-h').style.opacity = eOut(prog(f, 365, 373));
+      document.getElementById('s9-sub').style.opacity = eOut(prog(f, 370, 377));
+      document.getElementById('s9-cli').style.opacity = eOut(prog(f, 374, 381));
     }
 
     document.getElementById('slider').value = f;
