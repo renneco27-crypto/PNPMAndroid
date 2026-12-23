@@ -34,10 +34,10 @@
     #s2 { background: linear-gradient(180deg, #F55B52, #DC3E35); perspective: 900px; }
     .mq-row { position: absolute; left: -60px; white-space: nowrap; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 54px; font-weight: 800; color: transparent; -webkit-text-stroke: 1.5px rgba(255,255,255,0.22); }
     #s2-icon {
-      position: absolute; left: 320px; top: 180px; width: 92px; height: 92px; border-radius: 22px;
-      background: #111216; border: 2px solid rgba(255,255,255,0.18);
+      position: absolute; left: 320px; top: 180px; width: 136px; height: 136px; border-radius: 30px;
+      background: #111216; border: 2.5px solid rgba(255,255,255,0.22);
       display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 18px 44px rgba(0,0,0,0.38);
+      box-shadow: 0 20px 48px rgba(0,0,0,0.42);
     }
 
     /* S3 Giant Search -> Verse */
@@ -52,7 +52,8 @@
 
     /* S4 3D Multi-Screen Passthrough + One Button */
     #s4 { background: #090B10; perspective: 1000px; }
-    #s4-h { position: absolute; left: 320px; bottom: 22px; transform: translateX(-50%); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 26px; font-weight: 800; color: #fff; white-space: nowrap; z-index: 20; }
+    #s4-top { position: absolute; left: 320px; top: 34px; transform: translateX(-50%); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 38px; font-weight: 800; color: #fff; white-space: nowrap; z-index: 20; letter-spacing: -0.03em; }
+    #s4-h { position: absolute; left: 320px; bottom: 20px; transform: translateX(-50%); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 30px; font-weight: 800; color: #fff; white-space: nowrap; z-index: 20; letter-spacing: -0.03em; }
     .scr-div {
       position: absolute; border-radius: 10px; border: 1.5px solid rgba(255,255,255,0.18);
       background: linear-gradient(135deg, #25194A, #121526); padding: 10px;
@@ -62,11 +63,11 @@
     }
     .scr-div.sermon { background: linear-gradient(135deg, #103A2A, #0B1B18); border-color: #2BB673; }
     #s4-btn {
-      position: absolute; left: 320px; top: 180px; transform: translate(-50%,-50%);
-      width: 112px; height: 112px; border-radius: 18px; background: #2BB673; color: #fff;
-      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 19px; font-weight: 800;
+      position: absolute; left: 320px; top: 192px; transform: translate(-50%,-50%);
+      width: 136px; height: 136px; border-radius: 20px; background: #2BB673; color: #fff;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 24px; font-weight: 800;
       display: flex; align-items: center; justify-content: center; z-index: 15;
-      box-shadow: 0 14px 36px rgba(43,182,115,0.45);
+      box-shadow: 0 16px 40px rgba(43,182,115,0.48);
     }
 
     /* S5 Stream Deck + Phone */
@@ -121,7 +122,7 @@
         <div class="mq-row" id="mq1" style="top:18px;">SONGS SCRIPTURE CONTROL MEDIA SHOW SONGS SCRIPTURE</div>
         <div class="mq-row" id="mq2" style="top:140px;">LIVE DISPLAY STREAM STAGE DECK REMOTE LIVE DISPLAY</div>
         <div class="mq-row" id="mq3" style="top:262px;">PRESENTATIONS WORSHIP TIMERS CUES PRESENTATIONS</div>
-        <div id="s2-icon"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 13h6"/><polygon points="15 12 19 14.5 15 17" fill="#F04E45" stroke="none"/></svg></div>
+        <div id="s2-icon"><svg width="78" height="78" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 13h6"/><polygon points="15 12 19 14.5 15 17" fill="#F04E45" stroke="none"/></svg></div>
       </div>
       <div class="sc" id="s3">
         <div id="s3-bar"><span id="s3-typed"></span><span style="color:#F4C95D;">|</span></div>
@@ -138,11 +139,12 @@
         <div class="scr-div" id="sd2" style="right:48px;top:46px;width:136px;height:82px;">BROWSER OUT</div>
         <div class="scr-div" id="sd3" style="left:76px;top:198px;width:158px;height:88px;">STAGE DISPLAY · 24:59</div>
         <div class="scr-div" id="sd4" style="right:76px;top:198px;width:158px;height:88px;">LIVE STREAM · NDI</div>
+        <div id="s4-top">One button.</div>
         <div id="s4-btn">Sermon</div>
-        <div id="s4-h">One button. Changes them all.</div>
+        <div id="s4-h">Changes them all.</div>
       </div>
       <div class="sc" id="s5">
-        <div style="position:absolute;left:48px;top:64px;font-family:'Plus Jakarta Sans',sans-serif;font-size:28px;font-weight:800;">Deck &amp; Phone</div>
+        <div style="position:absolute;left:94px;top:46px;font-family:'Plus Jakarta Sans',sans-serif;font-size:38px;font-weight:800;letter-spacing:-0.03em;">Deck</div>
         <div id="s5-deck"></div>
         <div id="s5-phone">
           <div style="font-size:10px;font-weight:800;color:#F04E45;">LIVE REMOTE</div>
@@ -154,15 +156,17 @@
             <div style="height:36px;border-radius:8px;background:#A855F7;"></div>
           </div>
         </div>
+        <div style="position:absolute;right:56px;bottom:14px;font-family:'Plus Jakarta Sans',sans-serif;font-size:36px;font-weight:800;letter-spacing:-0.03em;">Phone</div>
       </div>
       <div class="sc" id="s6"><div id="s6-grid"></div></div>
       <div class="sc" id="s7">
-        <div style="width:62px;height:62px;border-radius:16px;background:#111216;border:1.5px solid rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 13h6"/><polygon points="15 12 19 14.5 15 17" fill="#F04E45" stroke="none"/></svg>
+        <div style="width:86px;height:86px;border-radius:20px;background:#111216;border:2px solid rgba(255,255,255,0.22);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 36px rgba(0,0,0,0.5);">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 13h6"/><polygon points="15 12 19 14.5 15 17" fill="#F04E45" stroke="none"/></svg>
         </div>
-        <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:34px;font-weight:800;letter-spacing:-0.03em;">Church Pro Playback</div>
-        <div style="font-size:12px;color:#9ca3af;">Every part of your service, in one app.</div>
+        <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:44px;font-weight:800;letter-spacing:-0.035em;margin-top:4px;">Church Pro Playback</div>
+        <div style="font-size:13px;color:#d4d4d8;">Every part of your service, in one app.</div>
         <div id="s7-cta">▶ Get started now</div>
+        <div style="font-size:10px;color:#9ca3af;">For Windows</div>
       </div>
     </div>
   </div>
@@ -184,16 +188,16 @@
 
   const bGrid = document.getElementById('s6-grid');
   const bCards = [
-    ['Live show', 'Service program · Countdown timers · Fail-safe'],
-    ['Songs', 'Chords & transpose · Arrangements · Lines before/after'],
-    ['Scripture', 'Type a verse, send it live · Two translations'],
-    ['Media', 'Video & picture backgrounds · Audio player'],
-    ['Presentations', 'PowerPoint with animations · PDF slides'],
-    ['Screens', 'NDI & OMT outputs · Stage displays · Lower thirds'],
-    ['Control', 'Deck controls · MIDI, OSC & Phone remote'],
-    ['Team', 'Recording & snapshots · Guided help'],
+    ['Live show', '#F87171', 'Service program · Countdown timers · Fail-safe'],
+    ['Songs', '#60A5FA', 'Chords & transpose · Arrangements · Lines before/after'],
+    ['Scripture', '#FBBF24', 'Type a verse, send it live · Two translations'],
+    ['Media', '#C084FC', 'Video & picture backgrounds · Audio player'],
+    ['Presentations', '#FB923C', 'PowerPoint with animations · PDF slides'],
+    ['Screens', '#38BDF8', 'NDI & OMT outputs · Stage displays · Lower thirds'],
+    ['Control', '#4ADE80', 'Deck controls · MIDI, OSC & Phone remote'],
+    ['Team', '#A78BFA', 'Recording & snapshots · Guided help'],
   ];
-  const bEls = bCards.map(([h, p]) => { const d = document.createElement('div'); d.className = 'bento'; d.innerHTML = `<h4>${h}</h4><p>${p}</p>`; bGrid.appendChild(d); return d; });
+  const bEls = bCards.map(([h, col, p]) => { const d = document.createElement('div'); d.className = 'bento'; d.innerHTML = `<h4 style="color:${col}">${h}</h4><p>${p}</p>`; bGrid.appendChild(d); return d; });
 
   const scs = [1,2,3,4,5,6,7].map(i => document.getElementById('s' + i));
   const sds = [0,1,2,3,4].map(i => document.getElementById('sd' + i));
@@ -234,7 +238,8 @@
       });
       const bScale = (f >= 275 && f <= 283) ? 0.9 : lerp(0.4, 1, eOut(prog(f, 248, 266)));
       document.getElementById('s4-btn').style.transform = `translate(-50%,-50%) scale(${bScale.toFixed(3)})`;
-      document.getElementById('s4-h').textContent = clicked ? 'Changes them all.' : 'One button.';
+      document.getElementById('s4-top').style.opacity = clicked ? 0 : 1;
+      document.getElementById('s4-h').style.opacity = clicked ? 1 : 0;
     } else if (act === 4) {
       const p = eOut(prog(f, 330, 354));
       document.getElementById('s5-phone').style.transform = `translateY(${lerp(80, 0, p).toFixed(1)}px)`;
