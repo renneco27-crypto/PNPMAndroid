@@ -50,7 +50,8 @@
     #s2-send { width: 50px; height: 50px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #D9FD9E, #9DF236); color: #06110A; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 0 22px rgba(180,250,66,0.45); }
     #s2-cursor { position: absolute; pointer-events: none; z-index: 10; opacity: 0; }
     #s2-boom { position: absolute; left: 536px; top: 184px; border-radius: 50%; transform: translate(-50%,-50%); background: radial-gradient(circle, #D9FD9E 40%, #C6F97D 100%); display: none; align-items: center; justify-content: center; z-index: 12; pointer-events: none; }
-    #s3-dot { position: absolute; left: 320px; top: 180px; width: 88px; height: 88px; border-radius: 50%; background: #06110A; transform: translate(-50%,-50%); display: none; z-index: 10; }
+    /* Shared Top-Level Transition Dot (z-index 25, NEVER clipped by hidden scene parents!) */
+    #transDot { position: absolute; left: 344.5px; top: 178.5px; width: 0; height: 0; border-radius: 50%; background: #06110A; transform: translate(-50%,-50%); display: none; z-index: 25; pointer-events: none; }
 
     /* Scene 3 3D Animation — masked text reveal + dark iris exit from pretzel */
     #s3 { background: linear-gradient(125deg, #ECFEDB 0%, #CFF992 55%, #B2F25D 100%); }
@@ -178,7 +179,6 @@
         <div id="s2-boom"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#06110A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></div>
       </div>
       <div class="sc lime-bg" id="s3">
-        <div id="s3-dot"></div>
         <div id="s3-txt">
           <span class="clip"><span class="big" id="s3-big">3D</span></span>
           <span class="clip"><span class="sm" id="s3-sm">animation</span></span>
@@ -233,14 +233,12 @@
         <div id="s9-cli">&gt; npx skills add Chrixtia/open-mograph</div>
       </div>
       <canvas id="knotCanvas" width="640" height="360"></canvas>
+      <div id="transDot"></div>
       <div id="irisOverlay"></div>
     </div>
   </div>
   <div class="ctrl">
     <button class="btn pri" id="btnPlay">⏸ Pause</button>
-    <button class="btn" id="btnPrev">← -1f</button>
-    <button class="btn" id="btnNext">+1f →</button>
-    <button class="btn" id="btnSpeed">1.0×</button>
     <input type="range" id="slider" min="0" max="449" value="0" />
     <span id="readout">f000 / 449 · 0.00s</span>
   </div>
@@ -351,7 +349,7 @@
     clearKnot();
     iris.style.display = 'none'; iris.style.width = '0px'; iris.style.height = '0px'; iris.style.boxShadow = 'none';
     document.getElementById('s2-boom').style.display = 'none';
-    document.getElementById('s3-dot').style.display = 'none';
+    document.getElementById('transDot').style.display = 'none';
     document.getElementById('s3-exit-iris').style.display = 'none';
     document.getElementById('s4-exit-boom').style.display = 'none';
     document.getElementById('s5-exit-ring').style.display = 'none';
@@ -437,31 +435,31 @@
         curEl.style.opacity = 0;
       }
 
-      // Send button lime radial explosion (f081..f087) + smooth inner dark dot bloom (f085..f087)
+      // Send button lime radial explosion (f081..f087) + VISIBLE top-level #transDot bloom (f085..f087)!
       if (f >= 81) {
         const bp = eOut(prog(f, 81, 87));
         const sz = lerp(54, 1300, bp);
         boom.style.display = 'flex';
-        boom.style.left = lerp(536, 344.5, prog(f, 84, 87)) + 'px';
-        boom.style.top = lerp(184, 178.5, prog(f, 84, 87)) + 'px';
+        boom.style.left = lerp(536, 344.5, prog(f, 83, 87)) + 'px';
+        boom.style.top = lerp(184, 178.5, prog(f, 83, 87)) + 'px';
         boom.style.width = sz + 'px'; boom.style.height = sz + 'px';
         boom.querySelector('svg').style.opacity = 1 - prog(f, 83, 86);
         const dotP = eOut(prog(f, 85, 87));
         if (dotP > 0) {
           const dsz = lerp(0, 108, dotP);
-          const d = document.getElementById('s3-dot');
+          const d = document.getElementById('transDot');
           d.style.display = 'block'; d.style.left = '344.5px'; d.style.top = '178.5px';
           d.style.width = dsz + 'px'; d.style.height = dsz + 'px';
         }
       }
     } else if (active === 2) {
-      // Smooth T2 (f088..f099): black dot holds 108->114px (f088-f090), then smoothly shrinks 114->0px as 3D pretzel blooms from rad=0->126!
-      const dot = document.getElementById('s3-dot');
-      const bloomP = eOut(prog(f, 90, 99));
-      const dotShrink = eOut(prog(f, 91, 95));
-      const kx = lerp(344.5, 494, bloomP) + lerp(0, 44, eOut(prog(f, 127, 130)));
-      const ky = lerp(178.5, 184, bloomP) - lerp(0, 92, eOut(prog(f, 127, 130)));
-      if (f <= 95) {
+      // Smooth continuous T2 (f088..f100): #transDot holds 108->114px (f088-f090), then shrinks smoothly 114->0px (f091-f096) as 3D pretzel blooms out!
+      const dot = document.getElementById('transDot');
+      const bloomP = eOut(prog(f, 90, 100));
+      const dotShrink = eOut(prog(f, 91, 96));
+      const kx = lerp(344.5, 494, bloomP) + lerp(0, 44, eOut(prog(f, 126, 130)));
+      const ky = lerp(178.5, 184, bloomP) - lerp(0, 92, eOut(prog(f, 126, 130)));
+      if (f <= 96) {
         const dsz = f < 91 ? lerp(108, 114, prog(f, 88, 90)) : lerp(114, 0, dotShrink);
         dot.style.display = dsz > 1 ? 'block' : 'none';
         dot.style.left = (f < 91 ? 344.5 : kx) + 'px';
@@ -748,20 +746,15 @@
   new ResizeObserver(() => st.style.transform = `scale(${sf.clientWidth / 640})`).observe(sf);
   st.style.transform = `scale(${sf.clientWidth / 640})`;
 
-  let cur = 0, playing = true, speed = 1.0, last = null;
+  let cur = 0, playing = true, last = null;
   const params = new URLSearchParams(location.search);
   if (params.has('frame')) { cur = Number(params.get('frame')) || 0; playing = false; }
   const btn = document.getElementById('btnPlay');
-  const btnSpeed = document.getElementById('btnSpeed');
-  const speeds = [1.0, 0.5, 0.25];
   btn.onclick = () => { playing = !playing; btn.textContent = playing ? '⏸ Pause' : '▶ Play'; last = null; };
-  document.getElementById('btnPrev').onclick = () => { playing = false; btn.textContent = '▶ Play'; cur = Math.max(0, Math.round(cur) - 1); renderFrame(cur); };
-  document.getElementById('btnNext').onclick = () => { playing = false; btn.textContent = '▶ Play'; cur = Math.min(449, Math.round(cur) + 1); renderFrame(cur); };
-  btnSpeed.onclick = () => { speed = speeds[(speeds.indexOf(speed) + 1) % speeds.length]; btnSpeed.textContent = speed.toFixed(2).replace(/0$/, '') + '×'; };
   document.getElementById('slider').oninput = e => { playing = false; btn.textContent = '▶ Play'; cur = Number(e.target.value); renderFrame(cur); };
   pills.forEach(p => p.onclick = () => { cur = Number(p.dataset.f); renderFrame(cur); });
   function tick(ts) {
-    if (playing) { if (last !== null) { cur = (cur + ((ts - last)/1000) * 30 * speed) % 450; } last = ts; renderFrame(cur); }
+    if (playing) { if (last !== null) { cur = (cur + ((ts - last)/1000) * 30) % 450; } last = ts; renderFrame(cur); }
     requestAnimationFrame(tick);
   }
   renderFrame(cur); requestAnimationFrame(tick);
