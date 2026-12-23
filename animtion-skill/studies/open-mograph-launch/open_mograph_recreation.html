@@ -61,17 +61,18 @@
     .sparkle { position: absolute; font-size: 30px; font-weight: 700; color: #0A140D; line-height: 1; }
     #s3-exit-iris { position: absolute; left: 494px; top: 184px; border-radius: 50%; transform: translate(-50%,-50%); background: #06110A; display: none; z-index: 8; pointer-events: none; }
 
-    /* Scene 4 Kinetic Type — 3D rotateX stand-up per letter (lying flat -> upright!) + asterisk lime explosion */
+    /* Scene 4 Kinetic Type — single-row marquee (no ghost overlap behind solid words) + 3D rotateX stand-up! */
     #s4 { perspective: 700px; }
     #s4-trefoil { position: absolute; left: 538px; top: 92px; transform: translate(-50%,-50%); display: none; z-index: 6; }
-    .s4-ghost-row {
-      position: absolute; left: 0; white-space: nowrap;
-      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 122px; font-weight: 800; letter-spacing: -0.045em; line-height: 1;
-      color: transparent; -webkit-text-stroke: 1.8px rgba(255,255,255,0.22);
+    .s4-row {
+      position: absolute; left: 50%; white-space: nowrap; transform-style: preserve-3d;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 132px; font-weight: 800; letter-spacing: -0.045em; line-height: 1;
     }
-    #s4-fg1 { position: absolute; left: 320px; top: 34px; transform: translateX(-50%); white-space: nowrap; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 122px; font-weight: 800; letter-spacing: -0.045em; line-height: 1; z-index: 4; transform-style: preserve-3d; }
-    #s4-fg2 { position: absolute; left: 266px; top: 170px; transform: translateX(-50%); white-space: nowrap; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 122px; font-weight: 800; letter-spacing: -0.045em; line-height: 1; color: #B4FA42; z-index: 4; transform-style: preserve-3d; }
+    #s4-r1 { top: 28px; }
+    #s4-r2 { top: 168px; }
+    .s4-gh { color: transparent; -webkit-text-stroke: 1.8px rgba(255,255,255,0.24); }
     .k-ch { display: inline-block; transform-origin: 50% 85%; backface-visibility: visible; }
+    .k-ast { display: inline-flex; align-items: center; justify-content: center; width: 84px; height: 84px; vertical-align: middle; margin-left: 6px; margin-bottom: 14px; transform-origin: 50% 50%; }
     #s4-exit-boom { position: absolute; left: 530px; top: 96px; border-radius: 50%; transform: translate(-50%,-50%); background: #C6F97D; display: none; align-items: center; justify-content: center; z-index: 12; pointer-events: none; }
     .solid-w { color: #ffffff; }
     .solid-l { color: #B4FA42; }
@@ -142,7 +143,7 @@
       <button class="pill active" data-f="20">S1 Hero</button>
       <button class="pill" data-f="60">S2 Prompt</button>
       <button class="pill" data-f="110">S3 3D</button>
-      <button class="pill" data-f="155">S4 Kinetic</button>
+      <button class="pill" data-f="134">S4 Kinetic</button>
       <button class="pill" data-f="200">S5 Morph</button>
       <button class="pill" data-f="245">S6 Sound</button>
       <button class="pill" data-f="280">S7 Charts</button>
@@ -188,10 +189,8 @@
       </div>
       <div class="sc dark-bg" id="s4">
         <svg id="s4-trefoil" width="72" height="72" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="9.5" r="5" stroke="#B4FA42" stroke-width="3.4"/><circle cx="9.8" cy="17.2" r="5" stroke="#B4FA42" stroke-width="3.4"/><circle cx="18.2" cy="17.2" r="5" stroke="#B4FA42" stroke-width="3.4"/></svg>
-        <div class="s4-ghost-row" id="s4-g1" style="top:34px;">Kinetic* Kinetic* Kinetic* Kinetic*</div>
-        <div class="s4-ghost-row" id="s4-g2" style="top:170px;">type type type type type type</div>
-        <div id="s4-fg1"></div>
-        <div id="s4-fg2"></div>
+        <div class="s4-row" id="s4-r1"><span class="s4-gh">Kinetic* </span><span id="s4-fg1"></span><span class="s4-gh"> Kinetic*</span></div>
+        <div class="s4-row" id="s4-r2"><span class="s4-gh">type type </span><span id="s4-fg2"></span><span class="s4-gh"> type type</span></div>
         <div id="s4-exit-boom"><div style="width:30px;height:30px;border-radius:50%;background:#06110A;"></div></div>
       </div>
       <div class="sc lime-bg" id="s5">
@@ -260,8 +259,13 @@
   // Build individual 3D stand-up letter spans for S4 ("Kinetic*" and "type")
   const fg1Chars = [...'Kinetic*'].map((ch, idx) => {
     const sp = document.createElement('span');
-    sp.className = 'k-ch ' + (ch === '*' ? 'solid-l' : 'solid-w');
-    sp.textContent = ch;
+    if (ch === '*') {
+      sp.className = 'k-ast';
+      sp.innerHTML = '<svg width="80" height="80" viewBox="-40 -40 80 80"><g stroke="#B4FA42" stroke-width="7.5" stroke-linecap="round"><line x1="0" y1="-30" x2="0" y2="30"/><line x1="-30" y1="0" x2="30" y2="0"/><line x1="-21" y1="-21" x2="21" y2="21"/><line x1="-21" y1="21" x2="21" y2="-21"/></g></svg>';
+    } else {
+      sp.className = 'k-ch solid-w';
+      sp.textContent = ch;
+    }
     document.getElementById('s4-fg1').appendChild(sp);
     return sp;
   });
@@ -475,7 +479,7 @@
       // T3 (f131..f144): Trefoil at (538,92) morphs into * while letters of "Kinetic" & "type" STAND UP from lying flat (rotateX 88deg -> 0deg)!
       // T4 (f174..f178): Lime * asterisk explodes into giant lime circle leaving center dark dot!
       const tf = document.getElementById('s4-trefoil');
-      const g1 = document.getElementById('s4-g1'), g2 = document.getElementById('s4-g2');
+      const r1 = document.getElementById('s4-r1'), r2 = document.getElementById('s4-r2');
       const boom = document.getElementById('s4-exit-boom');
 
       if (f <= 137) {
@@ -483,32 +487,32 @@
         const spin = prog(f, 131, 137);
         tf.style.transform = `translate(-50%,-50%) scale(${lerp(1, 0.8, spin).toFixed(2)}) rotate(${(spin * 140).toFixed(1)}deg)`;
         tf.style.opacity = 1 - prog(f, 135, 138);
-      } else {
-        tf.style.display = 'none';
-      }
+      } else { tf.style.display = 'none'; }
 
-      const ghostIn = eOut(prog(f, 138, 144));
-      const dx = (f - 144) * 2.2;
-      g1.style.opacity = ghostIn; g2.style.opacity = ghostIn;
-      g1.style.transform = `translateX(${-180 - dx}px)`;
-      g2.style.transform = `translateX(${-120 + dx * 0.85}px)`;
+      const drift = (f - 154) * 1.1;
+      const ghOp = eOut(prog(f, 138, 144));
+      r1.querySelectorAll('.s4-gh').forEach(el => el.style.opacity = ghOp);
+      r2.querySelectorAll('.s4-gh').forEach(el => el.style.opacity = ghOp);
+      r1.style.transform = `translateX(calc(-50% - ${drift.toFixed(1)}px))`;
+      r2.style.transform = `translateX(calc(-50% + ${(drift * 0.8 - 28).toFixed(1)}px))`;
 
-      // Per-letter 3D stand-up from lying flat (rotateX(88deg) -> 0deg) + stagger exit!
       fg1Chars.forEach((sp, i) => {
-        const st = 135 + i * 0.9;
-        const up = eOut(prog(f, st, st + 5.5));
-        const out = eOut(prog(f, 171 + i * 0.4, 176 + i * 0.4));
+        if (i === 7) {
+          const astIn = eOut(prog(f, 137, 141));
+          sp.style.opacity = astIn;
+          sp.style.transform = `scale(${lerp(0.4, 1, astIn).toFixed(2)}) rotate(${((f - 137) * 8).toFixed(1)}deg)`;
+          return;
+        }
+        const st = 134 + i * 0.9, up = eOut(prog(f, st, st + 5.5)), out = eOut(prog(f, 171 + i * 0.4, 176 + i * 0.4));
         const ang = lerp(88, 0, up) - lerp(0, 75, out);
         sp.style.opacity = up * (1 - out);
-        sp.style.transform = `rotateX(${ang.toFixed(1)}deg) translateY(${(lerp(22, 0, up) - lerp(0, 28, out)).toFixed(1)}px)`;
+        sp.style.transform = `translateY(${(lerp(56, 0, up) - lerp(0, 42, out)).toFixed(1)}px) rotateX(${ang.toFixed(1)}deg)`;
       });
       fg2Chars.forEach((sp, i) => {
-        const st = 137 + i * 1.1;
-        const up = eOut(prog(f, st, st + 5.5));
-        const out = eOut(prog(f, 172 + i * 0.5, 176.5 + i * 0.5));
+        const st = 136 + i * 1.1, up = eOut(prog(f, st, st + 5.5)), out = eOut(prog(f, 172 + i * 0.5, 176.5 + i * 0.5));
         const ang = lerp(88, 0, up) - lerp(0, 75, out);
         sp.style.opacity = up * (1 - out);
-        sp.style.transform = `rotateX(${ang.toFixed(1)}deg) translateY(${(lerp(22, 0, up) - lerp(0, 28, out)).toFixed(1)}px)`;
+        sp.style.transform = `translateY(${(lerp(56, 0, up) - lerp(0, 42, out)).toFixed(1)}px) rotateX(${ang.toFixed(1)}deg)`;
       });
 
       if (f >= 175) {
