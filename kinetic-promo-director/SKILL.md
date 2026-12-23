@@ -64,9 +64,18 @@ Never rely on self-generated Web Audio sine/triangle oscillators for background 
 ## 6. Full HD Cinema Framing + Bing/Edge Neural Voiceover (`scripts/promo_studio.py`)
 To make every launch film feel like a polished movie-theater / keynote presentation:
 1. **1080p Cinema Matte Framing:** Never fill the video frame edge-to-edge so UI looks oversized. Scale the active 16:9 stage to **`1600×900`** centered inside a **`1920×1080` Full HD** dark matte theater canvas (`#0A0A0C`) with crisp top/bottom (`90px`) and left/right (`160px`) padding.
-2. **Bing / Microsoft Edge Neural Narrator (`edge-tts`):** Pass a JSON script (`voiceover: [{"frame": N, "text": "..."}]`) to `scripts/promo_studio.py` using a warm, confident male neural voice (`en-US-AndrewNeural`, `en-US-ChristopherNeural`, or `en-US-GuyNeural`). Duck the real Mixkit music bed to `0.14` (`-17 dB`) beneath the voiceover.
+2. **Persistent Cached Bing / Microsoft Edge Neural Narrator (`edge-tts`):** Pass a JSON script (`voiceover: [{"frame": N, "text": "..."}]`) to `scripts/promo_studio.py` using a warm, confident male neural voice (`en-US-AndrewNeural`, `en-US-ChristopherNeural`, or `en-US-GuyNeural`).
+   - **Never save voiceover clips in a temp folder or re-query TTS on every play/render.** `promo_studio.py` permanently records and caches each clip under `<promo_dir>/assets/audio/voiceover/vo_00.mp3 .. vo_NN.mp3` alongside `vo_manifest.json` (keyed by `voice|rate|text` SHA-256). Subsequent runs hit the local cache instantly unless a line changes (`--force-tts` overrides).
+   - **Wire the recorded `.mp3` clips directly into `promo/index.html`:** Preload `assets/audio/voiceover/vo_XX.mp3` as local HTML5 `<audio>` elements, connect each via `createMediaElementSource` to both `audioCtx.destination` and `audioDest` (so in-browser playback AND `● Launch Film (.MP4)` capture the full neural voiceover offline), duck the BGM bed to `0.14`, and stop active voiceover on pause/scrub/act-jump.
 3. **One-Command Reusable Studio Export:**
 ```powershell
+# Pre-record & cache Bing Neural voiceover MP3s for HTML playback (zero re-queries later):
+python "C:\Users\yuze2\.gemini\config\skills\kinetic-promo-director\scripts\promo_studio.py" `
+  --html "<promo/index.html>" `
+  --script "<promo/voiceover_script.json>" `
+  --tts-only
+
+# Full 1080p cinema-framed MP4 render using the cached neural voiceover + BGM + foley:
 python "C:\Users\yuze2\.gemini\config\skills\kinetic-promo-director\scripts\promo_studio.py" `
   --html "<promo/index.html>" `
   --script "<promo/voiceover_script.json>" `
