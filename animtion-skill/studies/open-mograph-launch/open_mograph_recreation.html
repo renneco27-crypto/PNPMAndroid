@@ -49,7 +49,8 @@
     #s2-caret { display: inline-block; width: 2.5px; height: 30px; background: #B4FA42; margin-left: 2px; border-radius: 2px; box-shadow: 0 0 10px rgba(180,250,66,0.9); }
     #s2-send { width: 50px; height: 50px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #D9FD9E, #9DF236); color: #06110A; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 0 22px rgba(180,250,66,0.45); }
     #s2-cursor { position: absolute; pointer-events: none; z-index: 10; opacity: 0; }
-    #s2-boom { position: absolute; left: 536px; top: 184px; border-radius: 50%; transform: translate(-50%,-50%); background: radial-gradient(circle, #D9FD9E 40%, #C6F97D 100%); display: none; align-items: center; justify-content: center; z-index: 12; pointer-events: none; }
+    #s2-boom { position: absolute; left: 536px; top: 184px; border-radius: 50%; transform: translate(-50%,-50%); background: radial-gradient(circle, #E2FFB5 0%, #D9FD9E 75%, #C6F97D 100%); display: none; align-items: center; justify-content: center; z-index: 12; pointer-events: none; box-shadow: inset 0 0 0 4px rgba(176,245,84,0.45); }
+    #s2-boom-core { position: absolute; left: 50%; top: 50%; width: 96px; height: 96px; border-radius: 50%; transform: translate(-50%,-50%); background: radial-gradient(circle at 42% 38%, #C4FF52 0%, #98F42E 68%, #7BE022 100%); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 28px rgba(152,244,46,0.45); }
     /* Shared Top-Level Transition Dot (z-index 25, NEVER clipped by hidden scene parents!) */
     #transDot { position: absolute; left: 344.5px; top: 178.5px; width: 0; height: 0; border-radius: 50%; background: #06110A; transform: translate(-50%,-50%); display: none; z-index: 25; pointer-events: none; }
 
@@ -177,7 +178,7 @@
           <div id="s2-send"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#06110A" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></div>
         </div>
         <svg id="s2-cursor" width="32" height="40" viewBox="0 0 24 30"><path d="M2 2 L2 23 L7.5 18 L12.5 27 L16 25.2 L11 16.5 L18.5 16.5 Z" fill="#111" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg>
-        <div id="s2-boom"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#06110A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></div>
+        <div id="s2-boom"><div id="s2-boom-core"><svg id="s2-boom-arr" width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#0A140D" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div>
       </div>
       <div class="sc lime-bg" id="s3">
         <div id="s3-txt">
@@ -436,47 +437,82 @@
         curEl.style.opacity = 0;
       }
 
-      // Exact 15fps Sheet 6 timing: lime explosion starts f083 (260px at f084, 960px at f086), #transDot glides 415->344.5!
+      // Exact measured f083-f087 double-circle explosion + bold rotating → + #transDot table!
       if (f >= 83) {
-        const bp = Math.pow(prog(f, 83, 87), 1.45);
-        const sz = lerp(54, 1360, bp);
+        const outerSzTbl = [[83, 56, 536, 184], [84, 240, 488, 174], [85, 510, 444, 166], [86, 860, 428, 158], [87.2, 1340, 412, 155]];
+        const sample4 = (tbl, fr) => {
+          if (fr <= tbl[0][0]) return tbl[0].slice(1);
+          for (let i = 0; i < tbl.length - 1; i++) {
+            const a = tbl[i], b = tbl[i + 1];
+            if (fr <= b[0]) { const t = (fr - a[0]) / (b[0] - a[0]); return [lerp(a[1], b[1], t), lerp(a[2], b[2], t), lerp(a[3], b[3], t)]; }
+          }
+          return tbl[tbl.length - 1].slice(1);
+        };
+        const [sz, bx, by] = sample4(outerSzTbl, f);
         boom.style.display = 'flex';
-        boom.style.left = lerp(536, 360, prog(f, 83, 87)) + 'px';
-        boom.style.top = lerp(184, 178.5, prog(f, 83, 87)) + 'px';
+        boom.style.left = bx + 'px'; boom.style.top = by + 'px';
         boom.style.width = sz + 'px'; boom.style.height = sz + 'px';
-        boom.querySelector('svg').style.opacity = 1 - prog(f, 84.5, 86);
-        const dotP = eOut(prog(f, 85.2, 87.5));
+        // Bright glowing lime inner circle holding the bold rotating arrow (f83-f85.8) then cradling the black dot (f86-f87.2)
+        const core = document.getElementById('s2-boom-core');
+        const arr = document.getElementById('s2-boom-arr');
+        const coreSz = f <= 86.2 ? lerp(52, 128, eOut(prog(f, 83, 86))) : lerp(128, 62, prog(f, 86.2, 87.4));
+        core.style.width = coreSz + 'px'; core.style.height = coreSz + 'px';
+        core.style.opacity = f <= 87.3 ? (1 - prog(f, 86.8, 87.3)) : 0;
+        const arrAng = lerp(-90, 0, eOut(prog(f, 83, 85.2)));
+        arr.style.transform = `rotate(${arrAng.toFixed(1)}deg)`;
+        arr.style.opacity = f < 85.6 ? 1 : (1 - prog(f, 85.5, 86.0));
+        const dotP = prog(f, 85.7, 87.0);
         if (dotP > 0) {
-          const dsz = lerp(0, 96, dotP);
+          const dsz = lerp(18, 57, eOut(dotP));
           const d = document.getElementById('transDot');
-          d.style.display = 'block'; d.style.left = lerp(420, 376, prog(f, 85.5, 87.5)) + 'px'; d.style.top = '178.5px';
+          d.style.display = 'block';
+          d.style.left = lerp(428, 421, dotP) + 'px';
+          d.style.top = lerp(158, 154.5, dotP) + 'px';
           d.style.width = dsz + 'px'; d.style.height = dsz + 'px';
         }
       }
     } else if (active === 2) {
-      // Smooth continuous T2 (f088..f100): #transDot glides 376->344.5 (f088-f090), then shrinks 114->0px as 3D pretzel blooms!
+      // Exact pixel-measured T2 table (f088-f095): dot arcs LEFT (421->326.5), then pretzel blooms RIGHT (352->494)!
       const dot = document.getElementById('transDot');
-      const bloomP = eOut(prog(f, 90, 100));
-      const dotShrink = eOut(prog(f, 91, 96));
-      const kx = lerp(344.5, 494, bloomP) + lerp(0, 44, eOut(prog(f, 128, 132)));
-      const ky = lerp(178.5, 184, bloomP) - lerp(0, 88, eOut(prog(f, 128.5, 132)));
-      if (f <= 96) {
-        const dsz = f < 91 ? lerp(96, 114, prog(f, 88, 90)) : lerp(114, 0, dotShrink);
+      const sampleTbl = (tbl, fr) => {
+        if (fr <= tbl[0][0]) return tbl[0].slice(1);
+        for (let i = 0; i < tbl.length - 1; i++) {
+          const a = tbl[i], b = tbl[i + 1];
+          if (fr <= b[0]) { const t = (fr - a[0]) / (b[0] - a[0]); return a.slice(1).map((v, k) => lerp(v, b[k + 1], t)); }
+        }
+        return tbl[tbl.length - 1].slice(1);
+      };
+      const dotTbl = [
+        [87, 421.0, 154.5, 57], [88, 395.5, 165.5, 98], [89, 370.0, 174.5, 111],
+        [90, 344.5, 178.5, 110], [91, 326.5, 179.5, 108], [92, 342.5, 179.5, 76],
+        [93, 370.0, 182.0, 44], [94, 396.0, 184.0, 12], [94.6, 408.0, 184.0, 0]
+      ];
+      if (f <= 94.6) {
+        const [dx, dy, dsz] = sampleTbl(dotTbl, f);
         dot.style.display = dsz > 1 ? 'block' : 'none';
-        dot.style.left = (f < 91 ? lerp(374, 344.5, prog(f, 88, 90)) : kx) + 'px';
-        dot.style.top = (f < 91 ? 178.5 : ky) + 'px';
+        dot.style.left = dx + 'px'; dot.style.top = dy + 'px';
         dot.style.width = dsz + 'px'; dot.style.height = dsz + 'px';
       }
-      const txtIn = eOut(prog(f, 93, 99));
+      const knotTbl = [
+        [91.0, 336, 180, 18], [92.0, 353, 186, 62], [93.0, 372, 184, 86],
+        [94.0, 404, 184, 108], [95.0, 434, 182, 118], [97.0, 476, 184, 124], [100.0, 494, 184, 126]
+      ];
+      const [kx0, ky0, kr0] = sampleTbl(knotTbl, f);
+      const exitP = eOut(prog(f, 128, 131));
+      const kx = kx0 + lerp(0, 44, exitP);
+      const ky = ky0 - lerp(0, 88, eOut(prog(f, 128.5, 131)));
+      const txtIn = eOut(prog(f, 92.5, 98));
       const txtOut = eOut(prog(f, 125, 129));
       document.getElementById('s3-big').style.transform = `translateY(${lerp(90, 0, txtIn) + lerp(0, 90, txtOut)}px)`;
-      document.getElementById('s3-sm').style.transform = `translateY(${lerp(60, 0, eOut(prog(f, 95, 100))) + lerp(0, 60, txtOut)}px)`;
-      document.querySelectorAll('#s3 .sparkle').forEach(el => el.style.opacity = eOut(prog(f, 92, 97)) * (1 - txtOut));
-
-      if (f >= 90) {
-        const exitP = eOut(prog(f, 127, 130));
-        const krad = lerp(6, 126, bloomP) - lerp(0, 56, exitP);
-        drawTrefoil(kx, ky, krad, 0.22 + Math.sin(f * 0.06) * 0.14, (f - 90) * 0.04, Math.PI + 0.52);
+      document.getElementById('s3-sm').style.transform = `translateY(${lerp(60, 0, eOut(prog(f, 94.5, 99.5))) + lerp(0, 60, txtOut)}px)`;
+      document.querySelectorAll('#s3 .sparkle').forEach((el, idx) => {
+        el.style.opacity = eOut(prog(f, 92, 97)) * (1 - txtOut);
+        const shiftX = kx0 - 494;
+        el.style.transform = `translateX(${(shiftX * 0.72).toFixed(1)}px)`;
+      });
+      if (f >= 91.0) {
+        const krad = kr0 - lerp(0, 56, exitP);
+        drawTrefoil(kx, ky, krad, 0.22 + Math.sin(f * 0.06) * 0.14, (f - 91) * 0.04, Math.PI + 0.52);
       }
       if (f >= 127) {
         const ex = document.getElementById('s3-exit-iris');
@@ -744,8 +780,9 @@
       document.getElementById('s9-cli').style.opacity = eOut(prog(f, 374, 381));
     }
 
-    document.getElementById('slider').value = f;
-    document.getElementById('readout').textContent = `f${String(f).padStart(3,'0')} / 449 · ${(f/30).toFixed(2)}s`;
+    const fDisp = Math.floor(f);
+    document.getElementById('slider').value = fDisp;
+    document.getElementById('readout').textContent = `f${String(fDisp).padStart(3,'0')} / 449 · ${(f/30).toFixed(2)}s`;
     const pillIdx = (active === 5 && f >= 268) ? 6 : active;
     pills.forEach((p, i) => p.classList.toggle('active', i === pillIdx));
   }
