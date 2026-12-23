@@ -67,10 +67,10 @@
     #s4-trefoil { position: absolute; left: 538px; top: 92px; transform: translate(-50%,-50%); display: none; z-index: 6; }
     .s4-row {
       position: absolute; left: 50%; white-space: nowrap; transform-style: preserve-3d;
-      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 132px; font-weight: 800; letter-spacing: -0.045em; line-height: 1;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 138px; font-weight: 800; letter-spacing: -0.04em; line-height: 1;
     }
-    #s4-r1 { top: 28px; }
-    #s4-r2 { top: 168px; }
+    #s4-r1 { top: 38px; }
+    #s4-r2 { top: 170px; }
     .s4-gh { color: transparent; -webkit-text-stroke: 1.8px rgba(255,255,255,0.24); }
     .k-ch { display: inline-block; transform-origin: 50% 85%; backface-visibility: visible; }
     .k-ast { display: inline-flex; align-items: center; justify-content: center; width: 84px; height: 84px; vertical-align: middle; margin-left: 6px; margin-bottom: 14px; transform-origin: 50% 50%; }
@@ -88,6 +88,7 @@
       height: 84px; border-radius: 42px; background: #0B1910; color: #fff;
       display: flex; align-items: center; justify-content: center; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 30px; font-weight: 700;
       box-shadow: inset 0 2px 3px rgba(255,255,255,0.18), 0 14px 32px rgba(10,20,13,0.32); overflow: hidden; white-space: nowrap; z-index: 4;
+      font-size: 34px;
     }
     #s5-cursor { position: absolute; pointer-events: none; z-index: 6; }
 
@@ -457,8 +458,8 @@
       const dot = document.getElementById('transDot');
       const bloomP = eOut(prog(f, 90, 100));
       const dotShrink = eOut(prog(f, 91, 96));
-      const kx = lerp(344.5, 494, bloomP) + lerp(0, 44, eOut(prog(f, 128, 131)));
-      const ky = lerp(178.5, 184, bloomP) - lerp(0, 92, eOut(prog(f, 128, 131)));
+      const kx = lerp(344.5, 494, bloomP) + lerp(0, 44, eOut(prog(f, 128, 132)));
+      const ky = lerp(178.5, 184, bloomP) - lerp(0, 88, eOut(prog(f, 128.5, 132)));
       if (f <= 96) {
         const dsz = f < 91 ? lerp(96, 114, prog(f, 88, 90)) : lerp(114, 0, dotShrink);
         dot.style.display = dsz > 1 ? 'block' : 'none';
@@ -501,8 +502,8 @@
       const ghOp = eOut(prog(f, 138, 144));
       r1.querySelectorAll('.s4-gh').forEach(el => el.style.opacity = ghOp);
       r2.querySelectorAll('.s4-gh').forEach(el => el.style.opacity = ghOp);
-      r1.style.transform = `translateX(calc(-50% - ${drift.toFixed(1)}px))`;
-      r2.style.transform = `translateX(calc(-50% + ${(drift * 0.8 - 28).toFixed(1)}px))`;
+      r1.style.transform = `translateX(calc(-50% - ${(drift + 34).toFixed(1)}px))`;
+      r2.style.transform = `translateX(calc(-50% + ${(drift * 0.8 - 84).toFixed(1)}px))`;
 
       fg1Chars.forEach((sp, i) => {
         if (i === 7) {
@@ -572,7 +573,7 @@
         if (f < 185) {
           btn.innerHTML = '';
         } else if (f < 201) {
-          btn.innerHTML = `<span style="opacity:${eOut(prog(f, 185, 189)).toFixed(2)}">Publish &rarr;</span>`;
+          btn.innerHTML = `<span style="opacity:${eOut(prog(f, 185, 189)).toFixed(2)};font-size:32px;font-weight:700;letter-spacing:-0.02em;">Publish <span style="color:#B4FA42;">&rarr;</span></span>`;
         } else if (f < 209) {
           const deg = ((f - 201) * 52) % 360;
           const arcEnd = lerp(65, 220, prog(f, 201, 208));
@@ -596,9 +597,11 @@
           }
           burstSvg.innerHTML = rays;
         } else { burstSvg.innerHTML = ''; }
-        curEl.style.opacity = (f >= 188 && f <= 201) ? 1 : 0;
-        curEl.style.left = lerp(470, 424, eOut(prog(f, 188, 198))) + 'px';
-        curEl.style.top = lerp(268, 224, eOut(prog(f, 188, 198))) + 'px';
+        curEl.style.opacity = (f >= 187 && f <= 201) ? 1 : 0;
+        const cp = eOut(prog(f, 187, 198));
+        curEl.style.width = '40px'; curEl.style.height = '48px';
+        curEl.style.left = lerp(590, 424, cp) + 'px';
+        curEl.style.top = lerp(296, 224, cp) + 'px';
       }
     } else if (active === 5) {
       // UNIFIED S6 (Sound design) -> T6 (Wave drops & flattens into bar chart baseline!) -> S7 (Animated charts) -> T7 (Beacon ring explodes to S8!)
@@ -689,18 +692,18 @@
         s6Ctx.fillStyle = '#06110A'; s6Ctx.beginPath(); s6Ctx.arc(hx, hy, 3, 0, Math.PI * 2); s6Ctx.fill();
       }
 
-      // T7 (f307..f311): Beacon ring at (598, 132) explodes into giant lime circle leaving dark seed square!
-      if (f >= 307) {
-        const bp = eOut(prog(f, 307, 311));
+      // Exact Sheet 20 timing: T7 lime explosion eases in from f307.2 -> 240px at f308 -> 940px at f310!
+      if (f >= 307.2) {
+        const bp = Math.pow(prog(f, 307.2, 311.5), 1.65);
         const boom = document.getElementById('s7-exit-boom');
-        const sz = lerp(40, 1450, bp);
+        const sz = lerp(165, 1460, bp);
         boom.style.display = 'flex';
-        boom.style.left = lerp(598, 390, bp) + 'px';
-        boom.style.top = lerp(132, 160, bp) + 'px';
+        boom.style.left = lerp(572, 420, prog(f, 307.2, 311.5)) + 'px';
+        boom.style.top = lerp(120, 152, prog(f, 307.2, 311.5)) + 'px';
         boom.style.width = sz + 'px'; boom.style.height = sz + 'px';
       }
     } else if (active === 7) {
-      // T7->S8 (f312..f355): Dark seed card glides to center (320,224), morphs into MP4, fans out GIF & WebM -> T8 dark iris exit!
+      // Exact Sheet 20 choreography: f312-f315 dark rounded square with trefoil glides (390,178)->(320,224), flips into MP4 card at f316!
       const s8H = document.getElementById('s8-h');
       const fcGif = document.getElementById('fc-gif');
       const fcMp4 = document.getElementById('fc-mp4');
@@ -715,16 +718,22 @@
         exitIris.style.width = sz + 'px';
         exitIris.style.height = sz + 'px';
       } else {
-        s8H.style.opacity = eOut(prog(f, 316, 322));
+        const hMask = eOut(prog(f, 316, 322));
+        s8H.style.opacity = 1;
+        s8H.style.clipPath = `inset(${((1 - hMask) * 100).toFixed(1)}% 0 0 0)`;
         const glideP = eOut(prog(f, 312, 318));
-        const mp4Scale = lerp(0.35, 1.02, glideP);
-        const fanIn = eOut(prog(f, 318, 325));
+        const isSeed = f < 315.5;
+        const mp4Scale = isSeed ? lerp(0.46, 0.62, prog(f, 312, 315.5)) : lerp(0.68, 1.02, eOut(prog(f, 315.5, 319)));
+        const fanIn = eOut(prog(f, 318.5, 325));
         const fanOut = eOut(prog(f, 348, 351));
         const fanP = fanIn * (1 - fanOut);
-        const sideOp = prog(f, 318, 321) * (1 - fanOut);
-        fcMp4.style.cssText = `background:#0A140D;color:#B4FA42;left:${lerp(384, 320, glideP)}px;top:${lerp(168, 224, glideP)}px;z-index:2;opacity:1;transform:translate(-50%,-50%) scale(${mp4Scale.toFixed(3)});`;
-        fcGif.style.cssText = `background:#fff;color:#0A140D;left:${lerp(320, 146, fanP)}px;top:224px;opacity:${sideOp};transform:translate(-50%,-50%) rotate(${lerp(0,-4,fanP)}deg);`;
-        fcWebm.style.cssText = `background:#fff;color:#0A140D;left:${lerp(320, 494, fanP)}px;top:224px;opacity:${sideOp};transform:translate(-50%,-50%) rotate(${lerp(0,4,fanP)}deg);`;
+        const sideOp = prog(f, 318.5, 321) * (1 - fanOut);
+        fcMp4.innerHTML = isSeed
+          ? `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;"><svg width="46" height="46" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="9.5" r="5" stroke="#B4FA42" stroke-width="3.2"/><circle cx="9.8" cy="17.2" r="5" stroke="#B4FA42" stroke-width="3.2"/><circle cx="18.2" cy="17.2" r="5" stroke="#B4FA42" stroke-width="3.2"/></svg></div>`
+          : `<svg width="22" height="22" viewBox="0 0 24 24" fill="#A6F750"><polygon points="6,4 20,12 6,20"/></svg><span class="fc-lbl">MP4</span>`;
+        fcMp4.style.cssText = `background:#0A140D;color:#B4FA42;left:${lerp(378, 320, glideP)}px;top:${lerp(178, 224, glideP)}px;z-index:2;opacity:1;${isSeed ? 'clip-path:none;border-radius:18px;padding:0;justify-content:center;align-items:center;' : ''}transform:translate(-50%,-50%) scale(${mp4Scale.toFixed(3)});`;
+        fcGif.style.cssText = `background:#fff;color:#0A140D;left:${lerp(320, 146, fanP)}px;top:221px;opacity:${sideOp};transform:translate(-50%,-50%) rotate(${lerp(0,-4,fanP)}deg);`;
+        fcWebm.style.cssText = `background:#fff;color:#0A140D;left:${lerp(320, 494, fanP)}px;top:221px;opacity:${sideOp};transform:translate(-50%,-50%) rotate(${lerp(0,4,fanP)}deg);`;
       }
     } else {
       // T8->S9 (f356..f449): Centered 3D pretzel blooms from trefoil icon -> rises to (320,96) as final lockup reveals!
