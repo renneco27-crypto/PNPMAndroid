@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Open Mograph — Frame-by-Frame Video-to-HTML Recreation (450f @ 30fps)</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -206,43 +207,66 @@
   const lerp = (a, b, t) => a + (b - a) * t;
 
   const scs = [1,2,3,4,5,6,7,8,9].map(i => document.getElementById('s' + i));
-  const knotCtx = document.getElementById('knotCanvas').getContext('2d');
+  const knotCanvas = document.getElementById('knotCanvas');
   const s2Ctx = document.getElementById('s2-bg').getContext('2d');
   const s6Ctx = document.getElementById('s6-canvas').getContext('2d');
   const s7Ctx = document.getElementById('s7-canvas').getContext('2d');
   const iris = document.getElementById('irisOverlay');
   const pills = [...document.querySelectorAll('.pill')];
 
+  // Real Three.js WebGL 3D Glossy Glass/Metallic Trefoil Pretzel Knot!
+  let glRenderer = null, glScene = null, glCam = null, glKnot = null, glRim = null;
+  if (window.THREE) {
+    try {
+      glRenderer = new THREE.WebGLRenderer({ canvas: knotCanvas, alpha: true, antialias: true, preserveDrawingBuffer: true });
+      glRenderer.setSize(640, 360, false);
+      glRenderer.setPixelRatio(2);
+      glRenderer.toneMapping = THREE.ACESFilmicToneMapping;
+      glRenderer.toneMappingExposure = 1.25;
+      glScene = new THREE.Scene();
+      glCam = new THREE.PerspectiveCamera(34, 640 / 360, 0.1, 100);
+      glCam.position.set(0, 0, 7.5);
+
+      const geo = new THREE.TorusKnotGeometry(1.0, 0.36, 220, 40, 2, 3);
+      const mat = new THREE.MeshPhysicalMaterial({
+        color: 0x76e035,
+        emissive: 0x163d12,
+        emissiveIntensity: 0.45,
+        roughness: 0.14,
+        metalness: 0.22,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.06,
+        reflectivity: 1.0,
+      });
+      glKnot = new THREE.Mesh(geo, mat);
+      glScene.add(glKnot);
+
+      const amb = new THREE.AmbientLight(0xd9fd9e, 0.85);
+      const key = new THREE.DirectionalLight(0xf6ffdb, 2.6);
+      key.position.set(-3.5, 4.5, 5.5);
+      glRim = new THREE.DirectionalLight(0x4ade80, 2.2);
+      glRim.position.set(4.5, -2.5, 3.0);
+      const topSpec = new THREE.PointLight(0xffffff, 2.2, 20);
+      topSpec.position.set(1.2, 3.8, 4.2);
+      glScene.add(amb, key, glRim, topSpec);
+    } catch (_) { glRenderer = null; }
+  }
+
+  function clearKnot() {
+    if (glRenderer) { glKnot.visible = false; glRenderer.render(glScene, glCam); }
+  }
+
   function drawTrefoil(cx, cy, rad, spinZ) {
-    knotCtx.clearRect(0, 0, 640, 360);
-    if (rad <= 2) return;
-    const pts = [];
-    const cosZ = Math.cos(spinZ), sinZ = Math.sin(spinZ);
-    for (let i = 0; i <= 160; i++) {
-      const t = (i / 160) * Math.PI * 2;
-      const x0 = Math.sin(t) + 2 * Math.sin(2 * t);
-      const y0 = -(Math.cos(t) - 2 * Math.cos(2 * t));
-      const z0 = -Math.sin(3 * t);
-      const rx = x0 * cosZ - y0 * sinZ;
-      const ry = x0 * sinZ + y0 * cosZ;
-      pts.push({ x: cx + rx * rad * 0.34, y: cy + ry * rad * 0.34, z: z0 });
-    }
-    const segs = [];
-    for (let i = 0; i < pts.length - 1; i++) {
-      segs.push({ p0: pts[i], p1: pts[i + 1], z: (pts[i].z + pts[i + 1].z) * 0.5 });
-    }
-    segs.sort((a, b) => a.z - b.z);
-    knotCtx.lineCap = 'round';
-    for (const s of segs) {
-      const depth = (s.z + 1.2) / 2.4;
-      const w = rad * (0.20 + depth * 0.08);
-      knotCtx.strokeStyle = `hsl(${96 + depth * 30}, 82%, ${26 + depth * 40}%)`;
-      knotCtx.lineWidth = w;
-      knotCtx.beginPath(); knotCtx.moveTo(s.p0.x, s.p0.y); knotCtx.lineTo(s.p1.x, s.p1.y); knotCtx.stroke();
-      knotCtx.strokeStyle = `rgba(235, 255, 190, ${0.18 + depth * 0.35})`;
-      knotCtx.lineWidth = w * 0.32;
-      knotCtx.beginPath(); knotCtx.moveTo(s.p0.x, s.p0.y - w * 0.14); knotCtx.lineTo(s.p1.x, s.p1.y - w * 0.14); knotCtx.stroke();
-    }
+    if (!glRenderer || !glKnot || rad <= 2) { clearKnot(); return; }
+    glKnot.visible = true;
+    // Map stage pixel (cx, cy) into camera world coordinates at z=0
+    const worldH = 2 * Math.tan((34 * Math.PI) / 360) * 7.5;
+    const worldW = worldH * (640 / 360);
+    glKnot.position.set(((cx / 640) - 0.5) * worldW, (0.5 - (cy / 360)) * worldH, 0);
+    const s = (rad / 132) * 0.94;
+    glKnot.scale.set(s, s, s);
+    glKnot.rotation.set(0.35 + Math.sin(spinZ) * 0.28, spinZ * 1.15, spinZ * 0.55);
+    glRenderer.render(glScene, glCam);
   }
 
   function renderFrame(f) {
@@ -253,7 +277,7 @@
     else if (f <= 311) active = 6; else if (f <= 354) active = 7; else active = 8;
 
     scs.forEach((el, i) => el.style.display = i === active ? 'block' : 'none');
-    knotCtx.clearRect(0, 0, 640, 360);
+    clearKnot();
     iris.style.display = 'none'; iris.style.width = '0px'; iris.style.height = '0px'; iris.style.boxShadow = 'none';
 
     if (active === 0) {

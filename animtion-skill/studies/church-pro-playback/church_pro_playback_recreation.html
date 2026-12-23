@@ -24,11 +24,18 @@
     #stage { width: 640px; height: 360px; position: absolute; top: 0; left: 0; transform-origin: top left; overflow: hidden; background: #0A143C; }
     .sc { position: absolute; inset: 0; }
 
-    /* S1 Countdown Pullback */
-    #s1 { background: radial-gradient(circle at 50% 45%, #122469, #070D26); display: flex; align-items: center; justify-content: center; }
-    #s1-card { text-align: center; transform-origin: center; }
-    #s1-lbl { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; font-weight: 800; letter-spacing: 0.08em; color: #93c5fd; }
-    #s1-clk { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 72px; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; letter-spacing: -0.04em; }
+    /* S1 Countdown Pullback with real Sanctuary Crowd + Worship Band photo plate */
+    #s1 { background: #070D26; overflow: hidden; }
+    #s1-scene { position: absolute; inset: 0; transform-origin: 50% 24%; }
+    #s1-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    #s1-led {
+      position: absolute; left: 50%; top: 14.5%; transform: translateX(-50%);
+      width: 176px; height: 92px; background: #0C1A4D;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      box-shadow: 0 0 24px rgba(12,26,77,0.85);
+    }
+    #s1-lbl { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 7.5px; font-weight: 800; letter-spacing: 0.14em; color: #93c5fd; margin-bottom: 2px; }
+    #s1-clk { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 26px; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; letter-spacing: -0.04em; line-height: 1; }
 
     /* S2 Red Marquee + 3D Icon Flip */
     #s2 { background: linear-gradient(180deg, #F55B52, #DC3E35); perspective: 900px; }
@@ -117,7 +124,15 @@
   </div>
   <div class="stage-wrap" id="stageFrame">
     <div id="stage">
-      <div class="sc" id="s1"><div id="s1-card"><div id="s1-lbl">SUNDAY SERVICE</div><div id="s1-clk">09:59:54</div></div></div>
+      <div class="sc" id="s1">
+        <div id="s1-scene">
+          <img id="s1-bg" src="assets/s1_church_stage.png" alt="Live church sanctuary crowd and worship band" />
+          <div id="s1-led">
+            <div id="s1-lbl">SUNDAY SERVICE</div>
+            <div id="s1-clk">09:59:54</div>
+          </div>
+        </div>
+      </div>
       <div class="sc" id="s2">
         <div class="mq-row" id="mq1" style="top:18px;">SONGS SCRIPTURE CONTROL MEDIA SHOW SONGS SCRIPTURE</div>
         <div class="mq-row" id="mq2" style="top:140px;">LIVE DISPLAY STREAM STAGE DECK REMOTE LIVE DISPLAY</div>
@@ -208,12 +223,12 @@
     let act = 0;
     if (f <= 74) act = 0; else if (f <= 149) act = 1; else if (f <= 229) act = 2;
     else if (f <= 329) act = 3; else if (f <= 399) act = 4; else if (f <= 479) act = 5; else act = 6;
-    scs.forEach((el, i) => el.style.display = i === act ? (i === 0 || i === 6 ? 'flex' : 'block') : 'none');
+    scs.forEach((el, i) => el.style.display = i === act ? (i === 6 ? 'flex' : 'block') : 'none');
 
     if (act === 0) {
-      const p = eOut(prog(f, 0, 68));
-      document.getElementById('s1-clk').textContent = `09:59:${54 + Math.min(5, Math.floor(f / 14))}`;
-      document.getElementById('s1-card').style.transform = `scale(${lerp(2.3, 0.92, p).toFixed(3)})`;
+      const p = eOut(prog(f, 0, 52));
+      document.getElementById('s1-clk').textContent = `09:59:${54 + Math.min(5, Math.floor(f / 12))}`;
+      document.getElementById('s1-scene').style.transform = `scale(${lerp(3.6, 1.0, p).toFixed(3)})`;
     } else if (act === 1) {
       const p = eOut(prog(f, 75, 108));
       const dx = (f - 75) * 2.4;

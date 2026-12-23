@@ -22,16 +22,18 @@ python "C:\Users\yuze2\.gemini\config\skills\ui-reconstruct\scripts\video_recons
 
 ---
 
-### Step 2 — Zoom Into High-Frequency Transition Strips (30 fps)
-Never guess how a morph, collapse, waveform, or scene fade behaves from a 5 fps overview sheet. Cut native-fps strips for every critical transition window:
+### Step 2 — Zoom Into High-Frequency Transition Strips (30 fps) & Both-Skin Inspection
+Never guess how a morph, collapse, waveform, 3D shader, or scene fade behaves from a 5 fps overview sheet. Cut native-fps strips and **zoom into BOTH the raw reference frame AND the onion-skin overlay** (`--crop` / full-res frame read) for every hero object and critical transition:
 ```powershell
 python "C:\Users\yuze2\.gemini\config\skills\ui-reconstruct\scripts\video_reconstruct.py" strip "<work_dir>" --start 376 --end 398 --step 2 --name s3_to_s4
 ```
-For waveforms, cursors, or micro-icons, pass `--crop x0,y0,x1,y1` to zoom in cleanly:
+For waveforms, cursors, 3D objects, or micro-icons, pass `--crop x0,y0,x1,y1` to zoom in cleanly:
 ```powershell
 python "C:\Users\yuze2\.gemini\config\skills\ui-reconstruct\scripts\video_reconstruct.py" strip "<work_dir>" --start 400 --end 528 --step 8 --name stereo_wave --crop 0,280,640,330
 ```
-Inspect every strip via `read_file`.
+Inspect every zoomed strip via `read_file` to determine the true rendering medium:
+- **3D Shaded / Glossy Objects** (e.g., glass/metallic trefoil knots, 3D spheres, lit extrusions): Never fake with flat 2D strokes — render with **Three.js / WebGL** (`MeshPhysicalMaterial`, clearcoat, studio directional + rim lighting).
+- **Photoreal / Overly Complex Scenes** (e.g., live crowds, bands on stage, real photography, complex environments that CSS/SVG cannot faithfully recreate): **Copy the native reference frame (or cropped image) into `<study>/assets/` and composite it directly in the HTML** behind the crisp recreated UI/typography overlays. Never replace a real crowd/photo with an empty gradient.
 
 ---
 
@@ -76,9 +78,10 @@ python "C:\Users\yuze2\.gemini\config\skills\ui-reconstruct\scripts\video_recons
   --frames 60,102,134,220,260,280,302,384,392,416,438,486,576,660,780 `
   --selector "#stageFrame" --channel msedge
 ```
-Inspect `<work_dir>/onion_verify/onion_skin_sheet_*.png` via `read_file`:
+Inspect **both** the raw side-by-side frames (`REF` vs `HTML`) **and** the 50% color-coded `ONION` column in `<work_dir>/onion_verify/onion_skin_sheet_*.png` via `read_file` (zooming into any 3D/shaded object to verify depth, material speculars, and silhouette — not just flat 2D overlap):
 - **Red/Magenta ghost** = element present in Reference Video but missing or shifted in HTML.
 - **Cyan ghost** = element present in HTML but missing or shifted in Reference Video (e.g., leaked layer from an earlier scene!).
 - **Solid Black** = exact pixel overlap.
+- **Continuous Playback Check**: Always test stepping sequentially across every transition/iris/mask frame (not only jumping to `?frame=N`) so no stateful overlay (`box-shadow`, `clip-path`, `opacity`) leaks into later scenes.
 
 Fix every visible red/cyan misalignment and re-run `onion` until the overlay locks cleanly across all scenes.
