@@ -8,10 +8,12 @@ The LLM reads the extracted sheets, measurements JSON, and onion-skin diffs
 to author 100% of the deterministic, interactive HTML/CSS/JS recreation.
 
 Subcommands:
-  extract   Probe video, dump native-fps frames, build overview sheets + scene cuts
-  strip     Generate a zoomed native-fps transition strip for a frame range / ROI
-  measure   Measure exact pixel bands, diff bboxes (e.g. cursors), and smooth curves
-  onion     Capture HTML via window.renderFrame(f) and build 50% onion-skin sheets
+  extract      Probe video, dump native-fps frames, build overview sheets + scene cuts
+  strip        Generate a zoomed native-fps transition strip for a frame range / ROI
+  measure      Measure exact pixel bands, diff bboxes (e.g. cursors), and smooth curves
+  track-table  Emit ready-to-paste [frame, cx, cy, w, h] JS lookup table across a window
+  plot-coords  Draw visual 50/100px coordinate-grid overlay PNGs with bboxes & motion paths
+  onion        Capture HTML via window.renderFrame(f), build 50% onion-skin sheets + Pink-Ghost % table
 """
 
 import argparse
@@ -272,6 +274,156 @@ def cmd_measure(args):
     print(f"[measure] Saved: {out_path}")
 
 
+def border_bg_color(arr_rgb: np.ndarray) -> np.ndarray:
+    """Estimate a frame's dominant background RGB from its outer 6px border median."""
+    h, w, _ = arr_rgb.shape
+    p = min(6, max(1, h // 20), max(1, w // 20))
+    border = np.concatenate([
+        arr_rgb[:p, :, :].reshape(-1, 3),
+        arr_rgb[-p:, :, :].reshape(-1, 3),
+        arr_rgb[:, :p, :].reshape(-1, 3),
+        arr_rgb[:, -p:, :].reshape(-1, 3),
+    ], axis=0)
+    return np.median(border, axis=0)
+
+
+def foreground_mask(arr_rgb: np.ndarray, mode: str = "auto", thresh: float = 34.0) -> np.ndarray:
+    """Return boolean mask of foreground pixels using border-median bg or fixed mode."""
+    im = arr_rgb.astype(np.float32)
+    if mode == "dark":
+        return im.mean(axis=2) < 48.0
+    if mode == "light":
+        return im.mean(axis=2) > 190.0
+    if mode == "green":
+        return (im[:, :, 1] - im[:, :, 0] > 38.0) & (im[:, :, 1] > 90.0)
+    bg = border_bg_color(im)
+    dist = np.linalg.norm(im - bg[None, None, :], axis=2)
+    return dist > thresh
+
+
+def draw_coord_grid(im: Image.Image, step_minor: int = 50, step_major: int = 100) -> Image.Image:
+    """Overlay crisp 50px minor / 100px major ruler grid with pixel coordinate ticks."""
+    out = im.convert("RGBA")
+    ov = Image.new("RGBA", out.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(ov)
+    w, h = out.size
+    for x in range(0, w, step_minor):
+        major = (x % step_major == 0)
+        col = (0, 255, 210, 120 if major else 55)
+        d.line([(x, 0), (x, h)], fill=col, width=1)
+        if major:
+            d.rectangle([x + 1, 1, x + 28, 13], fill=(0, 0, 0, 180))
+            d.text((x + 3, 2), str(x), fill=(0, 255, 210, 255))
+    for y in range(0, h, step_minor):
+        major = (y % step_major == 0)
+        col = (0, 255, 210, 120 if major else 55)
+        d.line([(0, y), (w, y)], fill=col, width=1)
+        if major and y > 0:
+            d.rectangle([1, y + 1, 28, y + 13], fill=(0, 0, 0, 180))
+            d.text((3, y + 2), str(y), fill=(0, 255, 210, 255))
+    return Image.alpha_composite(out, ov).convert("RGB")
+
+
+def cmd_track_table(args):
+    work_dir = Path(args.work_dir).resolve()
+    native_dir = work_dir / "frames_native"
+    roi = tuple(int(v) for v in args.roi.split(",")) if args.roi else None
+    rows = []
+    for f_idx in range(args.start, args.end + 1, args.step):
+        fp = native_dir / f"f_{f_idx + 1:04d}.png"
+        if not fp.exists():
+            continue
+        arr = np.array(Image.open(fp).convert("RGB"))
+        ox, oy = 0, 0
+        if roi:
+            x0, y0, x1, y1 = roi
+            arr = arr[y0:y1, x0:x1]
+            ox, oy = x0, y0
+        m = foreground_mask(arr, mode=args.mode, thresh=args.thresh)
+        ys, xs = np.where(m)
+        if len(xs) >= args.min_pixels:
+            bx0, bx1 = int(xs.min()) + ox, int(xs.max()) + ox
+            by0, by1 = int(ys.min()) + oy, int(ys.max()) + oy
+            cx = round((bx0 + bx1) / 2.0, 1)
+            cy = round((by0 + by1) / 2.0, 1)
+            rows.append([f_idx, cx, cy, bx1 - bx0 + 1, by1 - by0 + 1])
+
+    out_path = work_dir / f"track_table_{args.name}.json"
+    out_path.write_text(json.dumps({"mode": args.mode, "roi": roi, "table": rows}, indent=2), encoding="utf-8")
+    print(f"[track-table] {args.name}: {len(rows)} frames tracked -> {out_path}")
+    print("JS sampleTbl array:")
+    print(json.dumps(rows))
+
+
+def cmd_plot_coords(args):
+    work_dir = Path(args.work_dir).resolve()
+    native_dir = work_dir / "frames_native"
+    plots_dir = work_dir / "plots"
+    plots_dir.mkdir(parents=True, exist_ok=True)
+    frames = [int(x.strip()) for x in args.frames.split(",")]
+    roi = tuple(int(v) for v in args.roi.split(",")) if args.roi else None
+
+    trajectory = []
+    cols = min(len(frames), args.cols)
+    rows_n = (len(frames) + cols - 1) // cols
+    meta = json.loads((work_dir / "video_manifest.json").read_text(encoding="utf-8"))["meta"]
+    fw, fh = meta["width"], meta["height"]
+    sheet = Image.new("RGB", (cols * fw, rows_n * fh), (16, 16, 20))
+    plot_data = []
+
+    for idx, f_idx in enumerate(frames):
+        fp = native_dir / f"f_{f_idx + 1:04d}.png"
+        if not fp.exists():
+            continue
+        raw = Image.open(fp).convert("RGB")
+        arr = np.array(raw)
+        ox, oy = 0, 0
+        sub = arr
+        if roi:
+            x0, y0, x1, y1 = roi
+            sub = arr[y0:y1, x0:x1]
+            ox, oy = x0, y0
+
+        m = foreground_mask(sub, mode=args.mode, thresh=args.thresh)
+        plotted = draw_coord_grid(raw, step_minor=50, step_major=100)
+        d = ImageDraw.Draw(plotted)
+        ys, xs = np.where(m)
+        if roi:
+            d.rectangle([roi[0], roi[1], roi[2], roi[3]], outline=(255, 220, 0), width=1)
+        if len(xs) >= args.min_pixels:
+            bx0, bx1 = int(xs.min()) + ox, int(xs.max()) + ox
+            by0, by1 = int(ys.min()) + oy, int(ys.max()) + oy
+            cx, cy = (bx0 + bx1) / 2.0, (by0 + by1) / 2.0
+            bw, bh = bx1 - bx0 + 1, by1 - by0 + 1
+            trajectory.append((cx, cy, f_idx))
+            plot_data.append({"frame": f_idx, "cx": round(cx, 1), "cy": round(cy, 1), "w": bw, "h": bh, "bbox": [bx0, by0, bx1, by1]})
+            d.rectangle([bx0, by0, bx1, by1], outline=(255, 70, 160), width=2)
+            # Draw crosshair at exact centroid
+            d.line([(cx - 10, cy), (cx + 10, cy)], fill=(255, 230, 0), width=2)
+            d.line([(cx, cy - 10), (cx, cy + 10)], fill=(255, 230, 0), width=2)
+            lbl = f"f{f_idx:03d} ({cx:.0f},{cy:.0f}) {bw}x{bh}"
+            ly = max(16, by0 - 16)
+            d.rectangle([bx0, ly, bx0 + len(lbl) * 6 + 6, ly + 14], fill=(0, 0, 0))
+            d.text((bx0 + 3, ly + 2), lbl, fill=(255, 230, 0))
+
+        # Draw accumulated motion trajectory polyline
+        if len(trajectory) >= 2:
+            pts = [(p[0], p[1]) for p in trajectory]
+            d.line(pts, fill=(0, 255, 180), width=2)
+            for px, py, pf in trajectory:
+                d.ellipse([px - 3, py - 3, px + 3, py + 3], fill=(0, 255, 180))
+
+        r, c = divmod(idx, cols)
+        sheet.paste(plotted, (c * fw, r * fh))
+
+    out_png = plots_dir / f"{args.name}.png"
+    out_json = plots_dir / f"{args.name}.json"
+    sheet.save(out_png)
+    out_json.write_text(json.dumps(plot_data, indent=2), encoding="utf-8")
+    print(f"[plot-coords] Saved visual plot PNG: {out_png}")
+    print(f"[plot-coords] Saved coordinate JSON: {out_json}")
+
+
 def cmd_onion(args):
     from playwright.sync_api import sync_playwright
 
@@ -322,18 +474,31 @@ def cmd_onion(args):
             ref = Image.open(native_dir / f"f_{f_idx + 1:04d}.png").convert("RGB").resize((tw, th), Image.LANCZOS)
             htm = Image.open(verify_dir / f"html_{f_idx:03d}.png").convert("RGB").resize((tw, th), Image.LANCZOS)
 
-            r_gray = np.array(ref, dtype=np.float32).mean(axis=2)
-            h_gray = np.array(htm, dtype=np.float32).mean(axis=2)
+            r_arr = np.array(ref, dtype=np.float32)
+            h_arr = np.array(htm, dtype=np.float32)
+            r_gray = r_arr.mean(axis=2)
+            h_gray = h_arr.mean(axis=2)
             ref_ink = 255.0 - r_gray
             htm_ink = 255.0 - h_gray
 
-            # Ink IoU score (for ink pixels > 25)
-            r_bin = ref_ink > 25
-            h_bin = htm_ink > 25
-            union = int((r_bin | h_bin).sum())
-            inter = int((r_bin & h_bin).sum())
-            iou = round(inter / union, 3) if union > 0 else 1.0
-            scores.append({"frame": f_idx, "inkIoU": iou})
+            # Foreground-only Pink/Cyan Ghost Error % (ignores flat dark/lime/white backgrounds!)
+            r_fg = foreground_mask(r_arr, mode="auto", thresh=34.0)
+            h_fg = foreground_mask(h_arr, mode="auto", thresh=34.0)
+            fg_union = int((r_fg | h_fg).sum())
+            fg_inter = int((r_fg & h_fg).sum())
+            pink_only = int((r_fg & ~h_fg).sum())
+            cyan_only = int((h_fg & ~r_fg).sum())
+            fg_iou = round(fg_inter / fg_union, 3) if fg_union > 0 else 1.0
+            pink_pct = round(100.0 * pink_only / fg_union, 1) if fg_union > 0 else 0.0
+            cyan_pct = round(100.0 * cyan_only / fg_union, 1) if fg_union > 0 else 0.0
+            fg_err = round(100.0 * (pink_only + cyan_only) / fg_union, 1) if fg_union > 0 else 0.0
+            scores.append({
+                "frame": f_idx,
+                "fgIoU": fg_iou,
+                "pinkGhostPct": pink_pct,
+                "cyanGhostPct": cyan_pct,
+                "fgErrorPct": fg_err,
+            })
 
             # Color-coded 50% onion-skin: Red=Ref only, Cyan=HTML only, Black=Overlap
             onion = np.zeros((th, tw, 3), dtype=np.float32)
@@ -349,7 +514,7 @@ def cmd_onion(args):
             labels = [
                 (4, f"REF f{f_idx:03d}", (0, 255, 180)),
                 (tw + 12, f"HTML f{f_idx:03d}", (255, 220, 0)),
-                (tw * 2 + 20, f"50% ONION f{f_idx:03d} (IoU:{iou:.2f})", (255, 160, 255)),
+                (tw * 2 + 20, f"ONION f{f_idx:03d} FG:{fg_iou:.2f} P:{pink_pct:.0f}% C:{cyan_pct:.0f}%", (255, 160, 255)),
             ]
             for cx, lbl, col in labels:
                 draw.rectangle([cx, y + 3, cx + len(lbl) * 6 + 8, y + 18], fill=(0, 0, 0))
@@ -360,8 +525,13 @@ def cmd_onion(args):
         print(f"[onion] Saved: {out_sheet}")
 
     (verify_dir / "onion_scores.json").write_text(json.dumps(scores, indent=2), encoding="utf-8")
-    avg_iou = round(sum(s["inkIoU"] for s in scores) / max(1, len(scores)), 3)
-    print(f"[onion] Mean ink IoU across {len(scores)} frames: {avg_iou}")
+    avg_iou = round(sum(s["fgIoU"] for s in scores) / max(1, len(scores)), 3)
+    avg_err = round(sum(s["fgErrorPct"] for s in scores) / max(1, len(scores)), 1)
+    print(f"[onion] Foreground-only Mean IoU: {avg_iou} | Mean Pink+Cyan Ghost Error: {avg_err}% across {len(scores)} frames")
+    worst = sorted(scores, key=lambda s: s["fgErrorPct"], reverse=True)[:10]
+    print("[onion] Worst frames (fix these rows first):")
+    for s in worst:
+        print(f"   f{s['frame']:03d} | FG IoU={s['fgIoU']:.3f} | Pink={s['pinkGhostPct']:5.1f}% | Cyan={s['cyanGhostPct']:5.1f}% | TotalErr={s['fgErrorPct']:5.1f}%")
 
 
 def main():
@@ -394,6 +564,29 @@ def main():
     p_mea.add_argument("--diff", action="append", default=[], help="Pair f_cur,f_clean to isolate added element bbox")
     p_mea.add_argument("--track-dark", default=None, help="Track dark moving centroid: start,end,step,x0,y0,x1,y1")
     p_mea.set_defaults(func=cmd_measure)
+
+    p_trk = sub.add_parser("track-table", help="Emit ready-to-paste [frame, cx, cy, w, h] JS table for a motion window")
+    p_trk.add_argument("work_dir", help="Working directory from extract")
+    p_trk.add_argument("--start", type=int, required=True)
+    p_trk.add_argument("--end", type=int, required=True)
+    p_trk.add_argument("--step", type=int, default=1)
+    p_trk.add_argument("--name", default="elem")
+    p_trk.add_argument("--mode", choices=["auto", "dark", "light", "green"], default="auto")
+    p_trk.add_argument("--roi", default=None, help="Optional crop x0,y0,x1,y1")
+    p_trk.add_argument("--thresh", type=float, default=34.0)
+    p_trk.add_argument("--min-pixels", type=int, default=40)
+    p_trk.set_defaults(func=cmd_track_table)
+
+    p_plt = sub.add_parser("plot-coords", help="Draw visual 50/100px coordinate-grid overlay PNG with bboxes & motion paths")
+    p_plt.add_argument("work_dir", help="Working directory from extract")
+    p_plt.add_argument("--frames", required=True, help="Comma-separated frame indices to plot")
+    p_plt.add_argument("--name", default="coords_plot")
+    p_plt.add_argument("--mode", choices=["auto", "dark", "light", "green"], default="auto")
+    p_plt.add_argument("--roi", default=None, help="Optional crop x0,y0,x1,y1")
+    p_plt.add_argument("--thresh", type=float, default=34.0)
+    p_plt.add_argument("--min-pixels", type=int, default=40)
+    p_plt.add_argument("--cols", type=int, default=2)
+    p_plt.set_defaults(func=cmd_plot_coords)
 
     p_oni = sub.add_parser("onion", help="Render HTML via window.renderFrame(f) and build 50% onion-skin sheets")
     p_oni.add_argument("work_dir", help="Working directory from extract")

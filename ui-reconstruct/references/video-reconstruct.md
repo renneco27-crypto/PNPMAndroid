@@ -1,87 +1,94 @@
-# Video-to-HTML Frame-by-Frame Reconstruction (`video_reconstruct.py`)
+# Video-to-HTML Frame-by-Frame Reconstruction (`video_reconstruct.py` + `fit_3d_pose.py`)
 
 Part of `/ui-reconstruct` (**Video Mode**). Use whenever the user provides a reference video (`.mp4`, `.mov`, `.webm`) and wants a pixel-accurate, frame-by-frame interactive HTML/CSS/JS recreation, a frame-tracking JSON, or a motion-design study.
 
-**Locked Rule (same as Image Mode):** `video_reconstruct.py` **never** emits HTML or SVG. It gives the LLM ground-truth frames, pixel bounding boxes, smooth Bezier curve sample points, and **50% opacity color-coded onion-skin verification sheets** (`Red = Reference`, `Cyan = HTML`, `Black = Exact Pixel Match`). The LLM writes 100% of the deterministic, interactive HTML/CSS/JS directly.
+**Locked Rule (same as Image Mode):** `video_reconstruct.py` and `fit_3d_pose.py` **never** emit HTML or SVG. They give the LLM ground-truth frames, visual coordinate-plot overlays, ready-to-paste `(frame, cx, cy, w, h)` lookup tables, fitted 3D `(rotX, rotY, rotZ)` angles, and **50% opacity color-coded onion-skin verification sheets with Foreground Pink/Cyan Ghost Error (%)**. The LLM writes 100% of the deterministic, interactive HTML/CSS/JS directly.
 
-**Script path:**
+**Script paths:**
 ```text
 C:\Users\yuze2\.gemini\config\skills\ui-reconstruct\scripts\video_reconstruct.py
+C:\Users\yuze2\.gemini\config\skills\ui-reconstruct\scripts\fit_3d_pose.py
 ```
 
 ---
 
-## 5-Step Video Reconstruction Workflow
+## 5 Non-Negotiable Hard Rules (Learned From Live QA)
+1. **One HTML at a Time:** Never split focus across two videos/recreations simultaneously. Finish, onion-verify, and lock HTML #1 before touching HTML #2.
+2. **2-Tier FPS Extraction:** Always extract a **`5 fps` overview** first, then cut **mandatory `15–30 fps` (`--step 1` or `--step 2`) strips** for every transition, morph, iris wipe, and micro-animation window.
+3. **Shared Top-Level Morph Layer:** Never put a cross-scene morph element (transition dot, shared icon, iris circle) inside a scene `<div>` that toggles `display: none`. Place shared morph actors at stage root (`z-index: 25+`) so grow/shrink animations are never clipped.
+4. **Continuous Float `f` Playback + 3-Digit HUD Readout:** Inside `window.renderFrame(f)`, do **not** call `Math.round(f)` (which turns 6-frame morphs into choppy jumps on 60–120 Hz screens). Keep `f` as a continuous float for smooth motion, and use `Math.floor(f)` **only** for the slider & HUD readout (`f045 / 449`).
+5. **Hard Visual Medium Gate:** Zoom into **both** the raw `REF` frame **and** the `ONION` overlay before coding:
+   - **3D Shaded / Glossy Objects** → Render with **Three.js / WebGL** (`MeshPhysicalMaterial`, clearcoat, studio rim lights) and fit `(rotX, rotY, rotZ, scale, tube)` using `fit_3d_pose.py`.
+   - **Photoreal / Overly Complex Scenes** (live crowds, bands, photography) → Copy the native frame into `<study>/assets/` and composite it directly behind the recreated UI/type overlays.
+
+---
+
+## 6-Step Video Reconstruction Workflow
 
 ### Step 1 — Extract Native Frames, Overview Contact Sheets & Auto-Detected Cuts
 ```powershell
 python "C:\Users\yuze2\.gemini\config\skills\ui-reconstruct\scripts\video_reconstruct.py" extract "<video.mp4>" -o "<work_dir>" --overview-fps 5
 ```
 - Read `<work_dir>/video_manifest.json` (`width`, `height`, `fps`, `totalFrames`, `suggestedSceneTransitions`).
-- Inspect `<work_dir>/sheets/overview_sheet_*.png` via `read_file` to map every scene, layout push, single-surface morph, collapse, and cross-scene icon handoff.
+- Inspect `<work_dir>/sheets/overview_sheet_*.png` via `read_file` to map every scene, layout push, morph, and cross-scene handoff.
 
 ---
 
-### Step 2 — Zoom Into High-Frequency Transition Strips (30 fps) & Both-Skin Inspection
-Never guess how a morph, collapse, waveform, 3D shader, or scene fade behaves from a 5 fps overview sheet. Cut native-fps strips and **zoom into BOTH the raw reference frame AND the onion-skin overlay** (`--crop` / full-res frame read) for every hero object and critical transition:
+### Step 2 — Cut High-Frequency Strips (`15–30 fps`) & Zoom Both Skins
 ```powershell
-python "C:\Users\yuze2\.gemini\config\skills\ui-reconstruct\scripts\video_reconstruct.py" strip "<work_dir>" --start 376 --end 398 --step 2 --name s3_to_s4
+python "C:\Users\yuze2\.gemini\config\skills\ui-reconstruct\scripts\video_reconstruct.py" strip "<work_dir>" --start 85 --end 95 --step 1 --name t2_exact
 ```
-For waveforms, cursors, 3D objects, or micro-icons, pass `--crop x0,y0,x1,y1` to zoom in cleanly:
-```powershell
-python "C:\Users\yuze2\.gemini\config\skills\ui-reconstruct\scripts\video_reconstruct.py" strip "<work_dir>" --start 400 --end 528 --step 8 --name stereo_wave --crop 0,280,640,330
-```
-Inspect every zoomed strip via `read_file` to determine the true rendering medium:
-- **3D Shaded / Glossy Objects** (e.g., glass/metallic trefoil knots, 3D spheres, lit extrusions): Never fake with flat 2D strokes — render with **Three.js / WebGL** (`MeshPhysicalMaterial`, clearcoat, studio directional + rim lighting).
-- **Photoreal / Overly Complex Scenes** (e.g., live crowds, bands on stage, real photography, complex environments that CSS/SVG cannot faithfully recreate): **Copy the native reference frame (or cropped image) into `<study>/assets/` and composite it directly in the HTML** behind the crisp recreated UI/typography overlays. Never replace a real crowd/photo with an empty gradient.
+Pass `--crop x0,y0,x1,y1` for waveforms, cursors, 3D objects, or micro-icons. Inspect every strip via `read_file` to spot double-circle glows, bold rotating arrows, or subtle ease-in arcs invisible at 5 fps.
 
 ---
 
-### Step 3 — Measure Exact Pixel Geometry, Cursor Sizes & Smooth Bezier Curves
-Never eyeball element widths, heights, Y-push offsets, cursor sizes, or curved trajectories. Measure them directly from the native PNGs:
+### Step 3 — Visual Coordinate Plots (`plot-coords`), Auto Lookup Tables (`track-table`) & Pixel Bands (`measure`)
+Never eyeball coordinates or curved arcs — plot them visually and emit exact JS arrays:
 ```powershell
+# 1. Visual 50/100px ruler grid + labeled bboxes + centroid crosshairs + trajectory polyline PNG:
+python "C:\Users\yuze2\.gemini\config\skills\ui-reconstruct\scripts\video_reconstruct.py" plot-coords "<work_dir>" `
+  --frames 87,89,90,91,92,94 --mode dark --roi 200,90,480,270 --name t2_dot_plot
+
+# 2. Ready-to-paste [frame, cx, cy, w, h] JS sampleTbl array:
+python "C:\Users\yuze2\.gemini\config\skills\ui-reconstruct\scripts\video_reconstruct.py" track-table "<work_dir>" `
+  --start 87 --end 94 --step 1 --mode dark --roi 200,90,480,270 --name t2_dot
+
+# 3. Classic horizontal bands, frame diffs (cursors), and dark centroid tracking:
 python "C:\Users\yuze2\.gemini\config\skills\ui-reconstruct\scripts\video_reconstruct.py" measure "<work_dir>" `
-  --frames 12,30,60,102,134,220,264,564,586,660,780 `
-  --diff 98,90 --diff 594,586 `
-  --track-dark 390,536,2,95,95,545,265
+  --frames 20,66,90,108,156,192,213,246,300,336,400 --diff 98,90
 ```
-- `--frames`: measures exact horizontal/vertical bands (`x0, y0, x1, y1, w, h, cx, cy`) per frame (supports `--bg white` or `--bg dark`).
-- `--diff f_cur,f_clean`: subtracts two frames to measure the exact `w × h` of an added element (like a mouse pointer that changes size between scenes!).
-- `--track-dark start,end,step,x0,y0,x1,y1`: extracts the exact 2-frame `(frame, cx, cy)` curve array for moving dark elements (pucks, dots, icons) so curved Bezier paths never kink or stop robotically.
-
-Read `<work_dir>/measurements.json` before writing a single line of HTML.
+Inspect `<work_dir>/plots/<name>.png` via `read_file` before writing HTML.
 
 ---
 
-### Step 4 — Author Deterministic Frame-Driven HTML (`window.renderFrame(f)`) + Tracking JSON
-**Anti-Typo & Targeted-Edit Rule:**
-- Before writing code, **transcribe every visible text string, icon label, number, and UI state from the contact sheets verbatim** so there are zero typos or invented labels.
-- On follow-up correction passes, **only modify the exact part the user asked to fix** — do not rewrite or alter untouched scenes, timings, or styles.
-
-Build the HTML recreation on a **fixed virtual stage** matching the video's native resolution (`width × height`) scaled responsively via CSS `transform: scale(...)`:
-1. **Pure Frame Function**: Implement `window.renderFrame(f)` so any frame `f ∈ [0, totalFrames - 1]` renders identically whether played forward, scrubbed backward, or jumped directly via `?frame=N`.
-2. **Explicit Scene Visibility**: Always hide outgoing layers explicitly for *all* out-of-range frames (never rely on sequential playback to hide an element from a previous scene).
-3. **Exact Motion Fidelity**:
-   - Use exact pixel `border-radius` (`height / 2`, never `9999px`) for single-surface morphs.
-   - Implement layout pushes (`translateY` / `translateX` + scale re-ranking) using the measured `cy` deltas from `measurements.json`.
-   - Use the measured curve sample table for curved Bezier trajectories.
-   - Add per-icon click/trigger micro-animations and procedural Web Audio SFX when the video demonstrates interactive audio/UI.
-4. **AI Study Controls**: Include Play/Pause (`Space`), `←`/`→` single-frame step, speed (`0.25×`/`0.5×`/`1×`), scene jump pills, and a live Technique HUD.
+### Step 4 — Fit 3D Rotation & Silhouette (`fit_3d_pose.py`) for Every 3D Object
+Whenever a scene contains a 3D shaded object (e.g., trefoil knot, torus, sphere, box), optimize `(rotX, rotY, rotZ, scale, tube)` against its native frame mask instead of guessing angles:
+```powershell
+python "C:\Users\yuze2\.gemini\config\skills\ui-reconstruct\scripts\fit_3d_pose.py" `
+  --ref "<work_dir>\frames_native\f_0020.png" --roi 350,55,620,320 `
+  --geom torusKnot --p 2 --q 3 --mode green --out "<work_dir>\fit_s1_knot"
+```
+Inspect `<work_dir>/fit_s1_knot/fit_3d_verify.png` (`REF MASK | 3D FIT | ONION`) and paste the emitted `threeSnippet` values into your Three.js code.
 
 ---
 
-### Step 5 — Mandatory 50% Opacity Color-Coded Onion-Skin Verification Pass
-Before delivering the HTML to the user, **always** run the onion-skin verifier across key frames from every scene and transition:
+### Step 5 — Author Deterministic Frame-Driven HTML (`window.renderFrame(f)`) + Tracking JSON
+- **Anti-Typo & Targeted-Edit Rule:** Transcribe every visible text string, label, and number from the sheets verbatim. On follow-up fixes, only edit the exact rows/elements requested.
+- Fixed virtual stage (`width × height`) scaled via CSS `transform: scale(...)`.
+- Continuous float `f` inside `window.renderFrame(f)`, with `Math.floor(f)` only for the readout (`f045 / 449`).
+- Shared top-level morph actors (`#transDot`, iris overlays) outside `display: none` scene containers.
+
+---
+
+### Step 6 — Mandatory 50% Onion-Skin Verification + Foreground Pink-Ghost Error (%) Table
 ```powershell
 python "C:\Users\yuze2\.gemini\config\skills\ui-reconstruct\scripts\video_reconstruct.py" onion "<work_dir>" `
   --html "<recreation.html>" `
-  --frames 60,102,134,220,260,280,302,384,392,416,438,486,576,660,780 `
+  --frames 20,66,85,86,87,88,90,92,94,108,144,180,192,213,246,300,310,336,400 `
   --selector "#stageFrame" --channel msedge
 ```
-Inspect **both** the raw side-by-side frames (`REF` vs `HTML`) **and** the 50% color-coded `ONION` column in `<work_dir>/onion_verify/onion_skin_sheet_*.png` via `read_file` (zooming into any 3D/shaded object to verify depth, material speculars, and silhouette — not just flat 2D overlap):
-- **Red/Magenta ghost** = element present in Reference Video but missing or shifted in HTML.
-- **Cyan ghost** = element present in HTML but missing or shifted in Reference Video (e.g., leaked layer from an earlier scene!).
-- **Solid Black** = exact pixel overlap.
-- **Continuous Playback Check**: Always test stepping sequentially across every transition/iris/mask frame (not only jumping to `?frame=N`) so no stateful overlay (`box-shadow`, `clip-path`, `opacity`) leaks into later scenes.
-
-Fix every visible red/cyan misalignment and re-run `onion` until the overlay locks cleanly across all scenes.
+**Do NOT trust flat-background IoU.** Read the printed **Worst Frames table** (`Pink%`, `Cyan%`, `TotalErr%` computed on **foreground pixels only** using border-median background detection) and inspect **every row** of `<work_dir>/onion_verify/onion_skin_sheet_*.png`:
+- **Pink/Magenta ghost** = element present in Reference Video but missing or shifted in HTML.
+- **Cyan ghost** = element present in HTML but missing or shifted in Reference Video.
+- **Solid Black/Neutral** = exact pixel overlap.
+- Fix the worst pink-error rows first and re-run `onion` until every scene and transition locks cleanly.
