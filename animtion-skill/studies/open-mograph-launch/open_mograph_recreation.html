@@ -52,29 +52,34 @@
     #s2-boom { position: absolute; left: 536px; top: 184px; border-radius: 50%; transform: translate(-50%,-50%); background: radial-gradient(circle, #D9FD9E 40%, #C6F97D 100%); display: none; align-items: center; justify-content: center; z-index: 12; pointer-events: none; }
     #s3-dot { position: absolute; left: 320px; top: 180px; width: 88px; height: 88px; border-radius: 50%; background: #06110A; transform: translate(-50%,-50%); display: none; z-index: 10; }
 
-    /* Scene 3 3D Animation */
+    /* Scene 3 3D Animation — masked text reveal + dark iris exit from pretzel */
     #s3 { background: linear-gradient(125deg, #ECFEDB 0%, #CFF992 55%, #B2F25D 100%); }
     #s3-txt { position: absolute; left: 42px; top: 104px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; color: #0A140D; line-height: 0.94; letter-spacing: -0.04em; }
+    #s3-txt .clip { overflow: hidden; display: block; }
     #s3-txt .big { font-size: 92px; display: block; }
     #s3-txt .sm { font-size: 46px; color: #1A3A22; display: block; margin-top: 4px; }
     .sparkle { position: absolute; font-size: 30px; font-weight: 700; color: #0A140D; line-height: 1; }
+    #s3-exit-iris { position: absolute; left: 494px; top: 184px; border-radius: 50%; transform: translate(-50%,-50%); background: #06110A; display: none; z-index: 8; pointer-events: none; }
 
-    /* Scene 4 Kinetic Type Marquee — solid foreground stays centered, hollow ghost track drifts! */
+    /* Scene 4 Kinetic Type — 3D rotateX stand-up per letter (lying flat -> upright!) + asterisk lime explosion */
+    #s4 { perspective: 700px; }
     #s4-trefoil { position: absolute; left: 538px; top: 92px; transform: translate(-50%,-50%); display: none; z-index: 6; }
     .s4-ghost-row {
       position: absolute; left: 0; white-space: nowrap;
       font-family: 'Plus Jakarta Sans', sans-serif; font-size: 122px; font-weight: 800; letter-spacing: -0.045em; line-height: 1;
       color: transparent; -webkit-text-stroke: 1.8px rgba(255,255,255,0.22);
     }
-    #s4-fg1 { position: absolute; left: 320px; top: 34px; transform: translateX(-50%); white-space: nowrap; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 122px; font-weight: 800; letter-spacing: -0.045em; line-height: 1; z-index: 4; }
-    #s4-fg2 { position: absolute; left: 266px; top: 170px; transform: translateX(-50%); white-space: nowrap; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 122px; font-weight: 800; letter-spacing: -0.045em; line-height: 1; color: #B4FA42; z-index: 4; }
+    #s4-fg1 { position: absolute; left: 320px; top: 34px; transform: translateX(-50%); white-space: nowrap; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 122px; font-weight: 800; letter-spacing: -0.045em; line-height: 1; z-index: 4; transform-style: preserve-3d; }
+    #s4-fg2 { position: absolute; left: 266px; top: 170px; transform: translateX(-50%); white-space: nowrap; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 122px; font-weight: 800; letter-spacing: -0.045em; line-height: 1; color: #B4FA42; z-index: 4; transform-style: preserve-3d; }
+    .k-ch { display: inline-block; transform-origin: 50% 85%; backface-visibility: visible; }
+    #s4-exit-boom { position: absolute; left: 530px; top: 96px; border-radius: 50%; transform: translate(-50%,-50%); background: #C6F97D; display: none; align-items: center; justify-content: center; z-index: 12; pointer-events: none; }
     .solid-w { color: #ffffff; }
     .solid-l { color: #B4FA42; }
 
-    /* Scene 5 UI Morphs + 12-Ray Starburst Checkmark + Dark Ring Iris Exit */
-    #s5-dot { position: absolute; left: 320px; top: 180px; width: 88px; height: 88px; border-radius: 50%; background: #06110A; transform: translate(-50%,-50%); display: none; z-index: 12; }
+    /* Scene 5 UI Morphs — dot stretches into Publish pill -> spinner -> checkmark -> dark ring iris exit */
+    #s5-h-wrap { position: absolute; left: 320px; top: 112px; transform: translate(-50%,-50%); overflow: hidden; }
+    #s5-h { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 44px; font-weight: 800; color: #0A140D; letter-spacing: -0.04em; white-space: nowrap; }
     #s5-exit-ring { position: absolute; left: 320px; top: 214px; border-radius: 50%; transform: translate(-50%,-50%); background: #06110A; display: none; align-items: center; justify-content: center; z-index: 14; }
-    #s5-h { position: absolute; left: 320px; top: 112px; transform: translate(-50%,-50%); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 44px; font-weight: 800; color: #0A140D; letter-spacing: -0.04em; }
     #s5-burst { position: absolute; left: 320px; top: 214px; transform: translate(-50%,-50%); pointer-events: none; z-index: 3; }
     #s5-btn {
       position: absolute; left: 320px; top: 214px; transform: translate(-50%,-50%);
@@ -84,9 +89,11 @@
     }
     #s5-cursor { position: absolute; pointer-events: none; z-index: 6; }
 
-    /* Scene 6 Sound Design */
-    #s6-h { position: absolute; left: 320px; top: 68px; transform: translate(-50%,-50%); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 40px; font-weight: 800; color: #fff; letter-spacing: -0.035em; white-space: nowrap; }
+    /* Scene 6+7 Unified Sound Ribbon -> Animated Bar Chart Morph! */
+    #s6-h-wrap { position: absolute; left: 320px; top: 68px; transform: translate(-50%,-50%); overflow: hidden; z-index: 5; }
+    #s6-h { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 40px; font-weight: 800; color: #fff; letter-spacing: -0.035em; white-space: nowrap; }
     #s6-canvas { position: absolute; inset: 0; }
+    #s7-exit-boom { position: absolute; left: 598px; top: 132px; border-radius: 50%; transform: translate(-50%,-50%); background: #C6F97D; display: none; align-items: center; justify-content: center; z-index: 14; pointer-events: none; }
 
     /* Scene 7 Animated Charts */
     #s7-h { position: absolute; left: 40px; top: 38px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 40px; font-weight: 800; color: #fff; letter-spacing: -0.04em; }
@@ -171,20 +178,24 @@
       </div>
       <div class="sc lime-bg" id="s3">
         <div id="s3-dot"></div>
-        <div id="s3-txt"><span class="big">3D</span><span class="sm">animation</span></div>
+        <div id="s3-txt">
+          <span class="clip"><span class="big" id="s3-big">3D</span></span>
+          <span class="clip"><span class="sm" id="s3-sm">animation</span></span>
+        </div>
         <div class="sparkle" style="left:434px;top:36px;">✳</div>
         <div class="sparkle" style="left:542px;top:300px;">✳</div>
+        <div id="s3-exit-iris"></div>
       </div>
       <div class="sc dark-bg" id="s4">
         <svg id="s4-trefoil" width="72" height="72" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="9.5" r="5" stroke="#B4FA42" stroke-width="3.4"/><circle cx="9.8" cy="17.2" r="5" stroke="#B4FA42" stroke-width="3.4"/><circle cx="18.2" cy="17.2" r="5" stroke="#B4FA42" stroke-width="3.4"/></svg>
         <div class="s4-ghost-row" id="s4-g1" style="top:34px;">Kinetic* Kinetic* Kinetic* Kinetic*</div>
         <div class="s4-ghost-row" id="s4-g2" style="top:170px;">type type type type type type</div>
-        <div id="s4-fg1"><span class="solid-w">Kinetic</span><span class="solid-l">*</span></div>
-        <div id="s4-fg2">type</div>
+        <div id="s4-fg1"></div>
+        <div id="s4-fg2"></div>
+        <div id="s4-exit-boom"><div style="width:30px;height:30px;border-radius:50%;background:#06110A;"></div></div>
       </div>
       <div class="sc lime-bg" id="s5">
-        <div id="s5-dot"></div>
-        <div id="s5-h">UI morphs</div>
+        <div id="s5-h-wrap"><div id="s5-h">UI morphs</div></div>
         <svg id="s5-burst" width="210" height="210" viewBox="-105 -105 210 210"></svg>
         <div id="s5-btn">Publish →</div>
         <div id="s5-exit-ring"><div style="width:26px;height:26px;border-radius:50%;background:#B4FA42;display:flex;align-items:center;justify-content:center;color:#06110A;font-weight:900;font-size:15px;">✓</div></div>
@@ -192,13 +203,15 @@
           <path d="M2 2 L2 23 L7.5 18 L12.5 27 L16 25.2 L11 16.5 L18.5 16.5 Z" fill="#111" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>
         </svg>
       </div>
-      <div class="sc dark-bg" id="s6"><div id="s6-h">Sound design</div><canvas id="s6-canvas" width="640" height="360"></canvas></div>
-      <div class="sc dark-bg" id="s7">
+      <div class="sc dark-bg" id="s6">
+        <div id="s6-h-wrap"><div id="s6-h">Sound design</div></div>
         <div id="s7-h">Animated charts</div>
-        <div id="s7-u"><span class="lbl">Users</span><span class="num" id="s7-num">2,912</span></div>
-        <canvas id="s7-canvas" width="640" height="360"></canvas>
+        <div id="s7-u"><span class="lbl">Users</span><span class="num" id="s7-num">0</span></div>
+        <canvas id="s6-canvas" width="640" height="360"></canvas>
         <div id="s7-days"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+        <div id="s7-exit-boom"><div style="width:20px;height:20px;border-radius:5px;background:#06110A;"></div></div>
       </div>
+      <div class="sc dark-bg" id="s7" style="display:none;"><canvas id="s7-canvas" width="640" height="360"></canvas></div>
       <div class="sc lime-bg" id="s8">
         <div id="s8-h">Export to</div>
         <div class="file-card" id="fc-gif" style="background:#fff;color:#0A140D;">
@@ -243,6 +256,22 @@
   const s7Ctx = document.getElementById('s7-canvas').getContext('2d');
   const iris = document.getElementById('irisOverlay');
   const pills = [...document.querySelectorAll('.pill')];
+
+  // Build individual 3D stand-up letter spans for S4 ("Kinetic*" and "type")
+  const fg1Chars = [...'Kinetic*'].map((ch, idx) => {
+    const sp = document.createElement('span');
+    sp.className = 'k-ch ' + (ch === '*' ? 'solid-l' : 'solid-w');
+    sp.textContent = ch;
+    document.getElementById('s4-fg1').appendChild(sp);
+    return sp;
+  });
+  const fg2Chars = [...'type'].map((ch, idx) => {
+    const sp = document.createElement('span');
+    sp.className = 'k-ch solid-l';
+    sp.textContent = ch;
+    document.getElementById('s4-fg2').appendChild(sp);
+    return sp;
+  });
 
   // Real Three.js WebGL 3D Glossy Glass/Metallic Trefoil Pretzel Knot!
   let glRenderer = null, glScene = null, glCam = null, glKnot = null, glRim = null;
@@ -307,17 +336,19 @@
   function renderFrame(f) {
     f = Math.max(0, Math.min(449, Math.round(f)));
     let active = 0;
-    if (f <= 39) active = 0; else if (f <= 87) active = 1; else if (f <= 129) active = 2;
-    else if (f <= 177) active = 3; else if (f <= 225) active = 4; else if (f <= 267) active = 5;
-    else if (f <= 309) active = 6; else if (f <= 357) active = 7; else active = 8;
+    if (f <= 39) active = 0; else if (f <= 87) active = 1; else if (f <= 130) active = 2;
+    else if (f <= 178) active = 3; else if (f <= 223) active = 4; else if (f <= 311) active = 5;
+    else if (f <= 355) active = 7; else active = 8;
 
     scs.forEach((el, i) => el.style.display = i === active ? 'block' : 'none');
     clearKnot();
     iris.style.display = 'none'; iris.style.width = '0px'; iris.style.height = '0px'; iris.style.boxShadow = 'none';
     document.getElementById('s2-boom').style.display = 'none';
     document.getElementById('s3-dot').style.display = 'none';
-    document.getElementById('s5-dot').style.display = 'none';
+    document.getElementById('s3-exit-iris').style.display = 'none';
+    document.getElementById('s4-exit-boom').style.display = 'none';
     document.getElementById('s5-exit-ring').style.display = 'none';
+    document.getElementById('s7-exit-boom').style.display = 'none';
     document.getElementById('s8-exit-iris').style.display = 'none';
 
     if (active === 0) {
@@ -409,96 +440,138 @@
         boom.querySelector('svg').style.opacity = 1 - prog(f, 84, 87);
       }
     } else if (active === 2) {
-      // Exact Sheet 2-3 choreography (f088..f133): f088..f093 dark center dot before 3D animation pops in!
-      const showContent = f >= 94;
-      document.getElementById('s3-txt').style.opacity = showContent ? eOut(prog(f, 94, 100)) : 0;
-      document.querySelectorAll('#s3 .sparkle').forEach(el => el.style.opacity = showContent ? 1 : 0);
-      if (!showContent) {
-        const dot = document.getElementById('s3-dot');
-        const dp = eOut(prog(f, 88, 93));
-        const dsz = lerp(120, 74, dp);
-        dot.style.display = 'block';
+      // T2 (f088..f098): Black circle at center shrinks AS the 3D pretzel blooms OUT of it & glides to x=494!
+      // T3 (f126..f130): Dark iris expands straight out of the pretzel at (494,184) wiping to S4 while pretzel flies up-right!
+      const dot = document.getElementById('s3-dot');
+      const bloomP = eOut(prog(f, 91, 98));
+      const dotShrink = eOut(prog(f, 91, 95));
+      if (f <= 94) {
+        const dsz = lerp(88, 0, dotShrink);
+        dot.style.display = dsz > 1 ? 'block' : 'none';
+        dot.style.left = lerp(350, 320, eOut(prog(f, 88, 91))) + 'px';
         dot.style.width = dsz + 'px';
         dot.style.height = dsz + 'px';
-      } else {
-        drawTrefoil(494, 184, 126, 0.22 + Math.sin(f * 0.06) * 0.14, (f - 94) * 0.035, Math.PI + 0.52);
+      }
+      const txtIn = eOut(prog(f, 93, 99));
+      const txtOut = eOut(prog(f, 125, 129));
+      document.getElementById('s3-big').style.transform = `translateY(${lerp(90, 0, txtIn) + lerp(0, 90, txtOut)}px)`;
+      document.getElementById('s3-sm').style.transform = `translateY(${lerp(60, 0, eOut(prog(f, 95, 100))) + lerp(0, 60, txtOut)}px)`;
+      document.querySelectorAll('#s3 .sparkle').forEach(el => el.style.opacity = eOut(prog(f, 92, 97)) * (1 - txtOut));
+
+      if (f >= 91) {
+        const exitP = eOut(prog(f, 127, 130));
+        const kx = lerp(320, 494, bloomP) + lerp(0, 44, exitP);
+        const ky = lerp(180, 184, bloomP) - lerp(0, 92, exitP);
+        const krad = lerp(24, 126, bloomP) - lerp(0, 56, exitP);
+        drawTrefoil(kx, ky, krad, 0.22 + Math.sin(f * 0.06) * 0.14, (f - 91) * 0.04, Math.PI + 0.52);
+      }
+      if (f >= 127) {
+        const ex = document.getElementById('s3-exit-iris');
+        const ep = eOut(prog(f, 127, 130));
+        const sz = lerp(120, 1350, ep);
+        ex.style.display = 'block'; ex.style.width = sz + 'px'; ex.style.height = sz + 'px';
       }
     } else if (active === 3) {
-      // Exact Sheet 3-4 choreography (f130..f177):
-      // f130..f136: Dark canvas with lime trefoil in top-right (538, 92) morphing into *!
-      // f137..f177: Foreground "Kinetic*" & "type" locked center while hollow ghost rows drift!
+      // T3 (f131..f144): Trefoil at (538,92) morphs into * while letters of "Kinetic" & "type" STAND UP from lying flat (rotateX 88deg -> 0deg)!
+      // T4 (f174..f178): Lime * asterisk explodes into giant lime circle leaving center dark dot!
       const tf = document.getElementById('s4-trefoil');
       const g1 = document.getElementById('s4-g1'), g2 = document.getElementById('s4-g2');
-      const fg1 = document.getElementById('s4-fg1'), fg2 = document.getElementById('s4-fg2');
-      if (f <= 135) {
+      const boom = document.getElementById('s4-exit-boom');
+
+      if (f <= 137) {
         tf.style.display = 'block';
-        g1.style.opacity = 0; g2.style.opacity = 0; fg1.style.opacity = 0; fg2.style.opacity = 0;
+        const spin = prog(f, 131, 137);
+        tf.style.transform = `translate(-50%,-50%) scale(${lerp(1, 0.8, spin).toFixed(2)}) rotate(${(spin * 140).toFixed(1)}deg)`;
+        tf.style.opacity = 1 - prog(f, 135, 138);
       } else {
         tf.style.display = 'none';
-        const inP = eOut(prog(f, 136, 143));
-        const outP = eOut(prog(f, 171, 177));
-        const vis = inP * (1 - outP);
-        const dx = (f - 144) * 2.2;
-        g1.style.opacity = vis; g2.style.opacity = vis;
-        g1.style.transform = `translateX(${-180 - dx}px)`;
-        g2.style.transform = `translateX(${-120 + dx * 0.85}px)`;
-        fg1.style.opacity = vis;
-        fg1.style.transform = `translate(-50%, ${(lerp(24, 0, inP) - lerp(0, 32, outP)).toFixed(1)}px)`;
-        fg2.style.opacity = vis;
-        fg2.style.transform = `translate(-50%, ${(lerp(24, 0, inP) - lerp(0, 26, outP)).toFixed(1)}px)`;
+      }
+
+      const ghostIn = eOut(prog(f, 138, 144));
+      const dx = (f - 144) * 2.2;
+      g1.style.opacity = ghostIn; g2.style.opacity = ghostIn;
+      g1.style.transform = `translateX(${-180 - dx}px)`;
+      g2.style.transform = `translateX(${-120 + dx * 0.85}px)`;
+
+      // Per-letter 3D stand-up from lying flat (rotateX(88deg) -> 0deg) + stagger exit!
+      fg1Chars.forEach((sp, i) => {
+        const st = 135 + i * 0.9;
+        const up = eOut(prog(f, st, st + 5.5));
+        const out = eOut(prog(f, 171 + i * 0.4, 176 + i * 0.4));
+        const ang = lerp(88, 0, up) - lerp(0, 75, out);
+        sp.style.opacity = up * (1 - out);
+        sp.style.transform = `rotateX(${ang.toFixed(1)}deg) translateY(${(lerp(22, 0, up) - lerp(0, 28, out)).toFixed(1)}px)`;
+      });
+      fg2Chars.forEach((sp, i) => {
+        const st = 137 + i * 1.1;
+        const up = eOut(prog(f, st, st + 5.5));
+        const out = eOut(prog(f, 172 + i * 0.5, 176.5 + i * 0.5));
+        const ang = lerp(88, 0, up) - lerp(0, 75, out);
+        sp.style.opacity = up * (1 - out);
+        sp.style.transform = `rotateX(${ang.toFixed(1)}deg) translateY(${(lerp(22, 0, up) - lerp(0, 28, out)).toFixed(1)}px)`;
+      });
+
+      if (f >= 175) {
+        const bp = eOut(prog(f, 175, 178));
+        const sz = lerp(60, 1350, bp);
+        boom.style.display = 'flex';
+        boom.style.left = lerp(530, 320, bp) + 'px';
+        boom.style.top = lerp(96, 180, bp) + 'px';
+        boom.style.width = sz + 'px'; boom.style.height = sz + 'px';
       }
     } else if (active === 4) {
-      // Exact Sheet 4-5 choreography (f178..f225):
-      // f178..f182: Dark center dot on lime canvas!
-      // f183..f199: "UI morphs" + "Publish →" pill + cursor clicks!
-      // f200..f207: Pill collapses to 154px oval -> 86px circle with rotating lime spinner arc!
-      // f208..f218: Snaps to thick dark-ringed lime checkmark + 12-ray starburst!
-      // f219..f225: Dark ring expands into giant dark circle wiping to S6!
-      const s5Dot = document.getElementById('s5-dot');
+      // T4 (f179..f188): Center black dot (84x84) stretches smoothly into "Publish ->" pill (318x84)!
+      // T5 (f199..f223): Pill collapses -> spinner -> dark-ringed lime checkmark + 12-ray burst -> dark ring expands to fill screen!
       const s5H = document.getElementById('s5-h');
       const btn = document.getElementById('s5-btn');
       const curEl = document.getElementById('s5-cursor');
       const burstSvg = document.getElementById('s5-burst');
       const exitRing = document.getElementById('s5-exit-ring');
 
-      if (f <= 182) {
-        s5Dot.style.display = 'block';
-        s5H.style.opacity = 0; btn.style.opacity = 0; curEl.style.opacity = 0; burstSvg.innerHTML = '';
-      } else if (f >= 220) {
-        s5H.style.opacity = 0; btn.style.opacity = 0; curEl.style.opacity = 0; burstSvg.innerHTML = '';
-        const ep = eOut(prog(f, 220, 225));
-        const rsz = lerp(120, 920, ep);
+      if (f >= 219) {
+        s5H.style.transform = `translateY(${lerp(0, 56, eOut(prog(f, 218, 221)))}px)`;
+        btn.style.opacity = 0; curEl.style.opacity = 0; burstSvg.innerHTML = '';
+        const ep = eOut(prog(f, 219, 223));
+        const rsz = lerp(110, 920, ep);
         exitRing.style.display = 'flex';
         exitRing.style.width = rsz + 'px';
         exitRing.style.height = rsz + 'px';
       } else {
-        s5H.style.opacity = eOut(prog(f, 183, 189));
-        btn.style.opacity = eOut(prog(f, 183, 189));
-        const m = eOut(prog(f, 199, 207));
-        const w = lerp(318, 88, m);
-        const isCheck = f >= 208;
-        const checkPop = eOut(prog(f, 208, 214));
+        const stretchP = eOut(prog(f, 182, 188));
+        const collapseP = eOut(prog(f, 200, 207));
+        const hIn = eOut(prog(f, 183, 189));
+        s5H.style.transform = `translateY(${lerp(56, 0, hIn)}px)`;
+        btn.style.opacity = 1;
+
+        const w = f < 199 ? lerp(82, 318, stretchP) : lerp(318, 86, collapseP);
+        const h = f < 199 ? lerp(82, 84, stretchP) : lerp(84, 86, collapseP);
+        const isCheck = f >= 209;
+        const checkPop = eOut(prog(f, 209, 214));
+        btn.style.top = lerp(180, 214, stretchP) + 'px';
         btn.style.width = w + 'px';
-        btn.style.height = '88px';
-        btn.style.borderRadius = '44px';
+        btn.style.height = h + 'px';
+        btn.style.borderRadius = (h / 2) + 'px';
         btn.style.background = isCheck ? '#B4FA42' : '#0B1910';
         btn.style.color = isCheck ? '#0A140D' : '#ffffff';
         btn.style.border = isCheck ? '7px solid #0A140D' : 'none';
         const popScale = isCheck ? (1 + Math.sin(checkPop * Math.PI) * 0.1) : ((f >= 197 && f <= 200) ? 0.94 : 1);
         btn.style.transform = `translate(-50%,-50%) scale(${popScale.toFixed(3)})`;
-        if (f < 201) {
-          btn.innerHTML = 'Publish &rarr;';
-        } else if (f < 208) {
+
+        if (f < 185) {
+          btn.innerHTML = '';
+        } else if (f < 201) {
+          btn.innerHTML = `<span style="opacity:${eOut(prog(f, 185, 189)).toFixed(2)}">Publish &rarr;</span>`;
+        } else if (f < 209) {
           const deg = ((f - 201) * 52) % 360;
           btn.innerHTML = `<svg width="36" height="36" viewBox="0 0 36 36" style="transform:rotate(${deg}deg)"><circle cx="18" cy="18" r="12" fill="none" stroke="rgba(180,250,66,0.22)" stroke-width="3.2"/><path d="M18 6 A12 12 0 0 1 30 18" fill="none" stroke="#B4FA42" stroke-width="3.2" stroke-linecap="round"/></svg>`;
         } else {
-          const dash = (48 * (1 - eOut(prog(f, 208, 213)))).toFixed(1);
+          const dash = (48 * (1 - eOut(prog(f, 209, 213)))).toFixed(1);
           btn.innerHTML = `<svg width="42" height="42" viewBox="0 0 36 36"><path d="M9 19 L15.5 25.5 L27 12" fill="none" stroke="#0A140D" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="48" stroke-dashoffset="${dash}"/></svg>`;
         }
         if (isCheck) {
-          const bp = eOut(prog(f, 208, 218));
+          const bp = eOut(prog(f, 209, 218));
           const r1 = lerp(52, 66, bp), r2 = lerp(58, 84, bp);
-          const fadeOut = 1 - prog(f, 214, 219);
+          const fadeOut = 1 - prog(f, 215, 219);
           let rays = '';
           for (let k = 0; k < 12; k++) {
             const ang = (k / 12) * Math.PI * 2 - Math.PI / 2;
@@ -515,111 +588,135 @@
         curEl.style.top = lerp(268, 224, eOut(prog(f, 188, 198))) + 'px';
       }
     } else if (active === 5) {
-      // S6 Sound design: f260..f267 title fades out cleanly as wave settles!
-      document.getElementById('s6-h').style.opacity = eOut(prog(f, 226, 232)) * (1 - prog(f, 260, 265));
-      s6Ctx.clearRect(0, 0, 640, 360);
-      const settle = 1 - prog(f, 260, 267) * 0.55;
-      for (let i = 0; i < 82; i++) {
-        const x = i * 7.9;
-        const t = i / 82;
-        const centerY = 216 + Math.sin(t * Math.PI * 3.1 + f * 0.08) * 34 * settle;
-        const env = 0.25 + 0.75 * Math.abs(Math.sin(t * Math.PI * 2.4 - f * 0.06));
-        const h = (18 + env * 78) * settle;
-        const grd = s6Ctx.createLinearGradient(x, centerY - h * 0.6, x, centerY + h * 0.5);
-        grd.addColorStop(0, '#D9FD9E'); grd.addColorStop(0.5, '#68D366'); grd.addColorStop(1, '#0F3D24');
-        s6Ctx.fillStyle = grd;
-        s6Ctx.fillRect(x, centerY - h * 0.55, 4.2, h);
-      }
-    } else if (active === 6) {
-      // Exact Sheet 6-7 timing (f268..f309): linear sweep f268->f300 matching 1,242 -> 6,108 -> 10,423 -> 16,821 -> 22,411 -> 24,816!
-      const p = prog(f, 268, 300);
-      document.getElementById('s7-num').textContent = Math.round(p * 24816).toLocaleString();
-      s7Ctx.clearRect(0, 0, 640, 360);
+      // UNIFIED S6 (Sound design) -> T6 (Wave drops & flattens into bar chart baseline!) -> S7 (Animated charts) -> T7 (Beacon ring explodes to S8!)
+      const waveIn = eOut(prog(f, 224, 230));
+      const morphP = eOut(prog(f, 262, 272)); // 0 = Sound Ribbon, 1 = Flat Bar Chart Baseline!
+      const chartP = prog(f, 268, 300);        // 0..1 = Glowing beacon sweeps right raising bars!
 
+      // Titles cross-handoff
+      const s6TitleIn = eOut(prog(f, 226, 231));
+      const s6TitleOut = eOut(prog(f, 260, 265));
+      document.getElementById('s6-h').style.transform = `translateY(${lerp(48, 0, s6TitleIn) + lerp(0, 48, s6TitleOut)}px)`;
+      document.getElementById('s6-h').style.opacity = s6TitleIn * (1 - s6TitleOut);
+
+      const s7In = eOut(prog(f, 266, 272));
+      document.getElementById('s7-h').style.opacity = s7In;
+      document.getElementById('s7-u').style.opacity = s7In;
+      document.getElementById('s7-days').style.opacity = eOut(prog(f, 269, 275));
+      document.getElementById('s7-num').textContent = Math.round(chartP * 24816).toLocaleString();
+
+      s6Ctx.clearRect(0, 0, 640, 360);
       const N = 68;
       const xStart = 42, xEnd = 598, yBase = 316;
-      const sampleY = (t) => {
+      const sampleChartY = (t) => {
         const base = lerp(300, 126, Math.pow(t, 0.92));
         const bump = Math.sin(t * Math.PI * 6.5) * 14 * (0.4 + t * 0.6) - Math.cos(t * Math.PI * 3.1) * 9;
         return Math.min(304, Math.max(118, base + bump));
       };
-      const activeBars = Math.max(2, Math.floor(p * (N - 1)));
+      const activeBars = f < 268 ? -1 : Math.floor(chartP * (N - 1));
 
+      // Draw the SAME 68 vertical bars continuously morphing from S6 Sound Ribbon -> S7 Bar Chart!
       for (let i = 0; i < N; i++) {
         const t = i / (N - 1);
-        const x = lerp(xStart, xEnd, t);
+        const x = lerp(lerp(320, lerp(16, 624, t), waveIn), lerp(xStart, xEnd, t), morphP);
+
+        // S6 Sound Ribbon geometry
+        const s6CenterY = 214 + Math.sin(t * Math.PI * 3.1 + f * 0.09) * 34;
+        const s6Env = 0.25 + 0.75 * Math.abs(Math.sin(t * Math.PI * 2.4 - f * 0.07));
+        const s6H = (16 + s6Env * 76) * waveIn;
+        const s6Top = s6CenterY - s6H * 0.55;
+
+        // S7 Bar Chart target geometry (either raised active bar or flat baseline stub)
+        let s7Top, s7H, isLit = false;
         if (i <= activeBars) {
-          const y = sampleY(t);
-          const h = Math.max(4, yBase - y - 4);
-          const grd = s7Ctx.createLinearGradient(x, y, x, yBase);
-          grd.addColorStop(0, '#72F15A');
+          s7Top = sampleChartY(t) + 4;
+          s7H = Math.max(5, yBase - s7Top);
+          isLit = true;
+        } else {
+          s7Top = yBase - 6;
+          s7H = 6;
+        }
+
+        const top = lerp(s6Top, s7Top, morphP);
+        const h = lerp(s6H, s7H, morphP);
+
+        if (morphP < 0.95 || isLit) {
+          const grd = s6Ctx.createLinearGradient(x, top, x, top + h);
+          grd.addColorStop(0, lerp(0, 1, morphP) > 0.5 ? '#72F15A' : '#D9FD9E');
           grd.addColorStop(0.55, '#258B47');
           grd.addColorStop(1, 'rgba(16, 66, 36, 0.25)');
-          s7Ctx.fillStyle = grd;
-          s7Ctx.beginPath();
-          s7Ctx.roundRect(x - 2.2, y + 4, 4.4, h, 2.2);
-          s7Ctx.fill();
+          s6Ctx.fillStyle = grd;
         } else {
-          s7Ctx.fillStyle = 'rgba(114, 241, 90, 0.16)';
-          s7Ctx.beginPath();
-          s7Ctx.roundRect(x - 2, yBase - 6, 4, 6, 2);
-          s7Ctx.fill();
+          s6Ctx.fillStyle = 'rgba(114, 241, 90, 0.16)';
         }
+        s6Ctx.beginPath();
+        s6Ctx.roundRect(x - 2.2, top, 4.4, Math.max(4, h), 2.2);
+        s6Ctx.fill();
       }
 
-      s7Ctx.strokeStyle = '#B4FA42';
-      s7Ctx.lineWidth = 3.2;
-      s7Ctx.lineJoin = 'round';
-      s7Ctx.lineCap = 'round';
-      s7Ctx.beginPath();
-      for (let i = 0; i <= activeBars; i++) {
-        const t = i / (N - 1);
-        const x = lerp(xStart, xEnd, t), y = sampleY(t);
-        if (i === 0) s7Ctx.moveTo(x, y); else s7Ctx.lineTo(x, y);
+      // Draw neon curve + glowing hollow-center beacon ring once f >= 267
+      if (f >= 267 && activeBars >= 0) {
+        if (activeBars >= 1) {
+          s6Ctx.strokeStyle = '#B4FA42';
+          s6Ctx.lineWidth = 3.2; s6Ctx.lineJoin = 'round'; s6Ctx.lineCap = 'round';
+          s6Ctx.beginPath();
+          for (let i = 0; i <= activeBars; i++) {
+            const t = i / (N - 1);
+            const x = lerp(xStart, xEnd, t), y = sampleChartY(t);
+            if (i === 0) s6Ctx.moveTo(x, y); else s6Ctx.lineTo(x, y);
+          }
+          s6Ctx.stroke();
+        }
+        const ht = Math.max(0, activeBars) / (N - 1);
+        const hx = lerp(xStart, xEnd, ht), hy = sampleChartY(ht);
+        const halo = s6Ctx.createRadialGradient(hx, hy, 2, hx, hy, 28);
+        halo.addColorStop(0, 'rgba(180,250,66,0.65)'); halo.addColorStop(1, 'rgba(180,250,66,0)');
+        s6Ctx.fillStyle = halo; s6Ctx.beginPath(); s6Ctx.arc(hx, hy, 28, 0, Math.PI * 2); s6Ctx.fill();
+        s6Ctx.fillStyle = '#B4FA42'; s6Ctx.beginPath(); s6Ctx.arc(hx, hy, 7, 0, Math.PI * 2); s6Ctx.fill();
+        s6Ctx.fillStyle = '#06110A'; s6Ctx.beginPath(); s6Ctx.arc(hx, hy, 3, 0, Math.PI * 2); s6Ctx.fill();
       }
-      s7Ctx.stroke();
 
-      const ht = activeBars / (N - 1);
-      const hx = lerp(xStart, xEnd, ht), hy = sampleY(ht);
-      const halo = s7Ctx.createRadialGradient(hx, hy, 2, hx, hy, 28);
-      halo.addColorStop(0, 'rgba(180,250,66,0.65)');
-      halo.addColorStop(1, 'rgba(180,250,66,0)');
-      s7Ctx.fillStyle = halo;
-      s7Ctx.beginPath(); s7Ctx.arc(hx, hy, 28, 0, Math.PI * 2); s7Ctx.fill();
-      s7Ctx.fillStyle = '#B4FA42';
-      s7Ctx.beginPath(); s7Ctx.arc(hx, hy, 7, 0, Math.PI * 2); s7Ctx.fill();
-      s7Ctx.fillStyle = '#06110A';
-      s7Ctx.beginPath(); s7Ctx.arc(hx, hy, 3, 0, Math.PI * 2); s7Ctx.fill();
+      // T7 (f307..f311): Beacon ring at (598, 132) explodes into giant lime circle leaving dark seed square!
+      if (f >= 307) {
+        const bp = eOut(prog(f, 307, 311));
+        const boom = document.getElementById('s7-exit-boom');
+        const sz = lerp(40, 1450, bp);
+        boom.style.display = 'flex';
+        boom.style.left = lerp(598, 390, bp) + 'px';
+        boom.style.top = lerp(132, 160, bp) + 'px';
+        boom.style.width = sz + 'px'; boom.style.height = sz + 'px';
+      }
     } else if (active === 7) {
-      // Exact Sheet 7-8 choreography (f310..f357):
-      // f310..f315: Small MP4 seed card pops in -> f316..f319 MP4 grows + "Export to" appears -> f319..f326 GIF & WebM fan out -> f352..f357 dark iris exit!
+      // T7->S8 (f312..f355): Dark seed card glides to center (320,224), morphs into MP4, fans out GIF & WebM -> T8 dark iris exit!
       const s8H = document.getElementById('s8-h');
       const fcGif = document.getElementById('fc-gif');
       const fcMp4 = document.getElementById('fc-mp4');
       const fcWebm = document.getElementById('fc-webm');
       const exitIris = document.getElementById('s8-exit-iris');
 
-      if (f >= 352) {
+      if (f >= 351) {
         s8H.style.opacity = 0; fcGif.style.opacity = 0; fcMp4.style.opacity = 0; fcWebm.style.opacity = 0;
-        const ep = eOut(prog(f, 352, 357));
-        const sz = lerp(180, 920, ep);
+        const ep = eOut(prog(f, 351, 355));
+        const sz = lerp(140, 920, ep);
         exitIris.style.display = 'flex';
         exitIris.style.width = sz + 'px';
         exitIris.style.height = sz + 'px';
       } else {
         s8H.style.opacity = eOut(prog(f, 316, 322));
-        const mp4Scale = lerp(0.32, 1.02, eOut(prog(f, 310, 319)));
-        const fanP = eOut(prog(f, 319, 326));
-        const sideOp = prog(f, 319, 322);
-        fcMp4.style.cssText = `background:#0A140D;color:#B4FA42;left:320px;z-index:2;opacity:1;transform:translate(-50%,-50%) scale(${mp4Scale.toFixed(3)});`;
-        fcGif.style.cssText = `background:#fff;color:#0A140D;left:${lerp(320, 146, fanP)}px;opacity:${sideOp};transform:translate(-50%,-50%) rotate(${lerp(0,-4,fanP)}deg);`;
-        fcWebm.style.cssText = `background:#fff;color:#0A140D;left:${lerp(320, 494, fanP)}px;opacity:${sideOp};transform:translate(-50%,-50%) rotate(${lerp(0,4,fanP)}deg);`;
+        const glideP = eOut(prog(f, 312, 318));
+        const mp4Scale = lerp(0.35, 1.02, glideP);
+        const fanIn = eOut(prog(f, 318, 325));
+        const fanOut = eOut(prog(f, 348, 351));
+        const fanP = fanIn * (1 - fanOut);
+        const sideOp = prog(f, 318, 321) * (1 - fanOut);
+        fcMp4.style.cssText = `background:#0A140D;color:#B4FA42;left:${lerp(384, 320, glideP)}px;top:${lerp(168, 224, glideP)}px;z-index:2;opacity:1;transform:translate(-50%,-50%) scale(${mp4Scale.toFixed(3)});`;
+        fcGif.style.cssText = `background:#fff;color:#0A140D;left:${lerp(320, 146, fanP)}px;top:224px;opacity:${sideOp};transform:translate(-50%,-50%) rotate(${lerp(0,-4,fanP)}deg);`;
+        fcWebm.style.cssText = `background:#fff;color:#0A140D;left:${lerp(320, 494, fanP)}px;top:224px;opacity:${sideOp};transform:translate(-50%,-50%) rotate(${lerp(0,4,fanP)}deg);`;
       }
     } else {
-      // Exact Sheet 8-10 choreography (f358..f449):
-      // f358..f363: 3D pretzel centered at (320, 180) -> rises to (320, 96) f363..f372 as text reveals!
+      // T8->S9 (f356..f449): Centered 3D pretzel blooms from trefoil icon -> rises to (320,96) as final lockup reveals!
       const riseP = eOut(prog(f, 362, 372));
-      drawTrefoil(320, lerp(180, 96, riseP), lerp(96, 48, riseP), 0.16, (f - 358) * 0.04, Math.PI + 0.52);
+      drawTrefoil(320, lerp(180, 96, riseP), lerp(96, 48, riseP), 0.16, (f - 356) * 0.04, Math.PI + 0.52);
       document.getElementById('s9-h').style.opacity = eOut(prog(f, 365, 373));
       document.getElementById('s9-sub').style.opacity = eOut(prog(f, 370, 377));
       document.getElementById('s9-cli').style.opacity = eOut(prog(f, 374, 381));
@@ -627,7 +724,8 @@
 
     document.getElementById('slider').value = f;
     document.getElementById('readout').textContent = `f${String(f).padStart(3,'0')} / 449 · ${(f/30).toFixed(2)}s`;
-    pills.forEach((p, i) => p.classList.toggle('active', i === active));
+    const pillIdx = (active === 5 && f >= 268) ? 6 : active;
+    pills.forEach((p, i) => p.classList.toggle('active', i === pillIdx));
   }
   window.renderFrame = renderFrame;
 
