@@ -254,7 +254,7 @@
 
     scs.forEach((el, i) => el.style.display = i === active ? 'block' : 'none');
     knotCtx.clearRect(0, 0, 640, 360);
-    iris.style.width = '0px'; iris.style.height = '0px';
+    iris.style.display = 'none'; iris.style.width = '0px'; iris.style.height = '0px'; iris.style.boxShadow = 'none';
 
     if (active === 0) {
       document.getElementById('s1-ul').setAttribute('stroke-dashoffset', (240 * (1 - eOut(prog(f, 8, 24)))).toFixed(1));
@@ -276,7 +276,7 @@
       document.getElementById('s2-send').style.transform = (f >= 74 && f <= 80) ? 'scale(0.86)' : 'scale(1)';
     } else if (active === 2) {
       drawTrefoil(494, 184, 132, f * 0.03);
-      if (f < 94) { const sz = lerp(40, 860, eOut(prog(f, 85, 94))); iris.style.width = sz + 'px'; iris.style.height = sz + 'px'; iris.style.background = 'transparent'; iris.style.boxShadow = '0 0 0 800px #06110A'; }
+      if (f >= 85 && f < 94) { const sz = lerp(40, 860, eOut(prog(f, 85, 94))); iris.style.display = 'block'; iris.style.width = sz + 'px'; iris.style.height = sz + 'px'; iris.style.background = 'transparent'; iris.style.boxShadow = '0 0 0 800px #06110A'; }
     } else if (active === 3) {
       const dx = (f - 155) * 4.5;
       document.getElementById('s4-row1').style.transform = `translateX(${-355 - dx}px)`;
