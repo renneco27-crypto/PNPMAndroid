@@ -1,71 +1,45 @@
-# Kinetic Motion & Apple Design Skill Repository
+# Kinetic Motion & Apple Design Inspiration Library (`/animation`)
 
-This directory contains the complete motion design documentation, 3D camera mechanics, UI morphing specifications, procedural audio generators, and Apple Human Interface Guidelines (HIG) reference library, along with their live HTML interactive showcase benchmarks.
+Organized motion-design knowledge base for AI agents. When using `/animation`, read **[`motion_catalog.json`](./motion_catalog.json)** first to pick the exact study, showcase, or asset that matches the style you want to build.
 
 ---
 
-## Directory Overview
+## Directory Structure
 
-```
-C:\Users\yuze2\Documents\antigravity\lucid-faraday\PNPMAndroid\animtion-skill\
-├── SKILL.md                                        # Master Kinetic Motion Skill definition
-├── README.md                                       # Directory index and navigation guide
-│
-├── references/                                     # Kinetic Motion Reference Manuals
-│   ├── camera-mechanics.md                         # 3D virtual camera rig math, coordinates & velocity blur
-│   ├── kinetic-typography.md                       # Brutalist text, polygon katana slicing & whip pans
-│   ├── 3d-spatial-scrolling.md                     # Tilted perspective plane, bell-curve Z-pop & DOF blur
-│   ├── ui-morphing-engine.md                       # Single-surface UI morphing, radius matching & SVG paths
-│   └── procedural-audio.md                         # Zero-asset Web Audio API synthetic sound engine
-│
-├── apple-skill/                                    # Apple Design & HIG Skill Library (131 Markdown files)
-│   ├── SKILL.md                                    # Apple design review and HIG compliance skill
-│   ├── README.md                                   # Apple design skill overview
-│   ├── AGENTS.md                                   # Apple design agents instruction set
-│   └── references/                                 # Complete HIG & cross-platform reference guides
-│       ├── code-audit.md                           # Apple design code review rubrics
-│       ├── cross-platform.md                       # SwiftUI, Flutter, React Native translation
-│       ├── hig-lookup.md                           # Quick index for Apple HIG components
-│       └── hig/                                    # 125+ Official Apple HIG specification pages
-│           ├── accessibility.md                    # Accessibility guidelines & dynamic type
-│           ├── buttons.md                          # Tactile button hierarchy & interaction
-│           ├── dark-mode.md                        # Semantic color adaptability & materials
-│           ├── haptics.md / playing-haptics.md     # Tactile physical feedback loops
-│           ├── navigation-bars.md                  # Adaptive navigation and title behaviors
-│           ├── sheets.md / popovers.md             # Spatial presentation & dismissal curves
-│           └── ... (all Apple HIG system components)
-│
-└── Live HTML Showcase Benchmarks (Interactive Implementations)
-    ├── higgsfield_katana_kinetic_typography_promo (2).html  # 44-shot kinetic promo, camera rig & katana shear
-    ├── opus_5_5_3d_scrolling_showcase.html                  # 3D tilted plane scrolling with dynamic Z-pop
-    ├── motion_study_02_ui_morphing_showcase.html            # 9-state single-surface UI div morphing
-    └── urban_markers_showcase (1).html                      # Velocity scroll choreography & sticky locks
+```text
+animtion-skill/
+├── motion_catalog.json                 # Master AI index (video_to_html vs html_to_video, inSkill flags, asset paths, useWhen)
+├── SKILL.md                            # Web Animation Master Suite router
+├── README.md                           # This inspiration guide
+├── references/                         # Core motion theory manuals (camera, typography, 3D scroll, UI morphing, audio)
+├── apple-skill/                        # Apple HIG & design system library (131 specs)
+├── assets/
+│   ├── metric-cards/                   # Dark-mode editorial KPI/metric card references (open-mograph)
+│   └── media/                          # Shared visual assets
+├── studies/                            # VIDEO-TO-HTML studies (EACH has HTML + frame_by_frame_tracking.json + frames/)
+│   ├── pipiu-motion-study/             # 810f @ 30fps — Layout pushes, 6-state UI morph, Bell handoff, 2D spatial radar, pill->logo collapse
+│   ├── open-mograph-launch/            # 450f @ 30fps — Dark+Lime iris wipes, 3D trefoil knot, prompt bar, kinetic marquee, ribbon EQ, area chart
+│   └── church-pro-playback/            # 540f @ 30fps — Countdown pullback, 3D icon flip, 3D passthrough of square screen divs, Deck+Phone, Bento spotlight
+└── showcases/                          # HTML-TO-VIDEO / interactive benchmarks (trackingJson: null)
+    ├── higgsfield_katana_kinetic_typography_promo (2).html
+    ├── opus_5_5_3d_scrolling_showcase.html
+    ├── motion_study_02_ui_morphing_showcase.html
+    ├── urban_markers_showcase (1).html
+    ├── 100_animation.html
+    ├── omegalex_2026_bar_review_mentorship.html
+    └── docs/                           # Wireframes & motion handoff breakdowns
 ```
 
 ---
 
-## 1. Kinetic Motion Engine Documentation
+## Quick Inspiration Picker (For `/animation` AI Routing)
 
-- **[`SKILL.md`](./SKILL.md)**: Main instruction set for implementing zero-slop web motion, stage decoupling, and rAF timeline loops.
-- **[`references/camera-mechanics.md`](./references/camera-mechanics.md)**: Virtual camera rig inverted coordinate mapping, organic handheld drift (`sin`/`cos` noise), impact shake shockwaves, and dynamic velocity-directed SVG motion blur (`<feGaussianBlur>`).
-- **[`references/kinetic-typography.md`](./references/kinetic-typography.md)**: Brutalist typography, dual-layer polygon katana slicing via `clip-path: polygon(...)`, vertical whip-pan tracks, and 3D frustum parallax depth.
-- **[`references/3d-spatial-scrolling.md`](./references/3d-spatial-scrolling.md)**: Tilted perspective viewport (`rotateX(48deg)`), scroll-linked virtual camera tracking, sinusoidal bell-curve dynamic Z-axis card pop, and multi-layer depth-of-field blur masks.
-- **[`references/ui-morphing-engine.md`](./references/ui-morphing-engine.md)**: Single-surface continuous UI morphing across 9 distinct states, the pixel border-radius matching invariant (`r = h / 2`), decoupled content state layers with exit blur, and real-time SVG cubic bezier path interpolation.
-- **[`references/procedural-audio.md`](./references/procedural-audio.md)**: Zero-asset Web Audio API procedural sound engine (sub-bass boom, blade slice resonant bandpass sweep, mechanical haptic ticks).
-
----
-
-## 2. Apple Design & HIG Reference Library
-
-- **[`apple-skill/SKILL.md`](./apple-skill/SKILL.md)**: Apple design standards, human interface review guidelines, Liquid Glass principles, typography scales, and platform-specific idioms (iOS, iPadOS, macOS, watchOS, visionOS).
-- **[`apple-skill/references/hig/`](./apple-skill/references/hig/)**: 125+ individual component and pattern specifications covering accessibility, materials, layout, navigation, controls, haptics, motion, and visual design.
-
----
-
-## 3. Live Benchmark Showcases
-
-Open any of the included HTML showcases in a browser to inspect the live interactions:
-1. `higgsfield_katana_kinetic_typography_promo (2).html`: 44-shot kinetic typography promo with precision camera cuts, scrub controls, speed toggles, and audio.
-2. `opus_5_5_3d_scrolling_showcase.html`: 3D tilted plane showcase featuring focal-zone Z-elevation, ribbon pullback, and loop transitions.
-3. `motion_study_02_ui_morphing_showcase.html`: Fluid UI component morphing demonstrating continuous shape shifts across buttons, players, sliders, and charts.
-4. `urban_markers_showcase (1).html`: Complex scroll choreography with sticky locks, dynamic progress bars, and split reveals.
+| If you want to build... | Open this study / showcase | Key Techniques Inside |
+| :--- | :--- | :--- |
+| **Clean minimalist SaaS / UI morph launch** | `studies/pipiu-motion-study/` | Layout-push hierarchy, 6-state single-surface morph, Bell icon cross-scene handoff, radial grid bloom, pill-to-logo collapse |
+| **High-contrast AI / DevTool launch reel** | `studies/open-mograph-launch/` | Circle iris wipes, 3D rotating trefoil knot, prompt-bar typing over topo waves, hollow-stroke marquee, `Publish → Spinner → Check` morph, 3D ribbon EQ, animated area chart |
+| **3D passthrough of floating screen/square divs & Bento wall** | `studies/church-pro-playback/` | Oversized countdown pullback, 3D `rotateY` icon flip, giant search typing → kinetic text, **3D Z-axis passthrough of square screen divs** synced by 1 button, 8-card Bento golden spotlight |
+| **Dark-mode launch stats / KPI graphics** | `assets/metric-cards/` | Tight neo-grotesque scale jumps (`175 → 86 → 6`), single lime accent + radial vignette glow, zero boxed divs (only `1px` hairlines) |
+| **Brutalist kinetic typography & katana cuts** | `showcases/higgsfield_katana_kinetic_typography_promo (2).html` | 44-shot virtual camera rig, polygon shear slicing, velocity motion blur |
+| **3D tilted plane scrolling** | `showcases/opus_5_5_3d_scrolling_showcase.html` | `rotateX(48deg)` slab, sinusoidal Z-pop, DOF blur masks |
+| **9-state continuous single-div morph** | `showcases/motion_study_02_ui_morphing_showcase.html` | Exact `height / 2` pixel radius invariant, decoupled `.state-layer` cross-blur |

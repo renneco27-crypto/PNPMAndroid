@@ -1,0 +1,122 @@
+{
+  "catalogVersion": "2.0.0",
+  "rootDir": "C:\\Users\\yuze2\\Documents\\antigravity\\lucid-faraday\\PNPMAndroid\\animtion-skill",
+  "rule": {
+    "video_to_html": "MUST include trackingJson (frame-by-frame screen positions + sheetExplanation describing what happens across the frames).",
+    "html_to_video": "Interactive showcases / promos authored directly in HTML — trackingJson is intentionally null."
+  },
+  "designAssets": [
+    {
+      "id": "open-mograph-metric-cards",
+      "name": "Open Mograph Dark Editorial Metric Cards",
+      "type": "reference_images",
+      "inSkill": true,
+      "paths": [
+        "assets/metric-cards/open_mograph_stats_175.jpg",
+        "assets/metric-cards/open_mograph_engagement_389.jpg"
+      ],
+      "designDNA": {
+        "fonts": "Inter / Geist / Plus Jakarta Sans (700-800 tight -0.04em numerals, 400 muted labels)",
+        "palette": { "bg": "#060706", "accentLime": "#9EF04A", "white": "#FFFFFF", "muted": "#8A8A8A", "hairline": "rgba(255,255,255,0.12)" },
+        "whyItWorks": "Massive typographic scale jumps (175 -> 86 -> 6), single lime accent with soft radial vignette glow, zero boxed card divs — only 1px hairline dividers."
+      },
+      "useWhen": ["launch update stats", "dark-mode KPI cards", "community traction slides", "social proof graphics"]
+    }
+  ],
+  "entries": [
+    {
+      "id": "pipiu-motion-study",
+      "name": "Pipiu Launch Promo (@pipiu/core)",
+      "direction": "video_to_html",
+      "inSkill": true,
+      "frames": 810,
+      "fps": 30,
+      "paths": {
+        "html": "studies/pipiu-motion-study/pipiu_frame_by_frame_recreation.html",
+        "trackingJson": "studies/pipiu-motion-study/frame_by_frame_tracking.json",
+        "guideMd": "studies/pipiu-motion-study/scene_breakdown_and_motion_guide.md",
+        "framesDir": "studies/pipiu-motion-study/frames"
+      },
+      "sheetExplanation": "Clean white-canvas 6-scene product launch: (1) waveform bloom pushed up twice as 'Little sounds.' dims/scales down for 'Big feelings.', (2) single persistent DOM surface morphing across 6 UI controls (Click me -> Toggle -> Checkbox -> Like 24/25 -> Notify -> Toast) with Bell icon collapsing into Scene 3 grid slot, (3) 24-icon radial bloom + waveform inspector, (4) persistent card becoming a 2D Bezier spatial audio radar with outward-traveling stereo wave packets, (5) frameworks lifting up for npm install pill, (6) pill collapsing horizontally into the black Pipiu app icon.",
+      "techniques": ["layout_push_choreography", "single_surface_morph", "cross_scene_icon_continuity", "radial_distance_stagger", "bezier_spatial_radar", "pill_to_logo_collapse"],
+      "useWhen": ["minimalist Apple/Pipiu SaaS launch", "single-surface UI morphs", "explaining a product using the product itself"]
+    },
+    {
+      "id": "open-mograph-launch",
+      "name": "Open Mograph Launch Reel",
+      "direction": "video_to_html",
+      "inSkill": true,
+      "frames": 450,
+      "fps": 30,
+      "paths": {
+        "html": "studies/open-mograph-launch/open_mograph_recreation.html",
+        "trackingJson": "studies/open-mograph-launch/frame_by_frame_tracking.json",
+        "framesDir": "studies/open-mograph-launch/frames"
+      },
+      "sheetExplanation": "9-act kinetic reel alternating deep emerald (#06110A) and electric lime (#C6F97D) stages linked by circular iris wipes: rotating 3D green trefoil knot, prompt bar typing over flowing topographic waves, counter-scrolling hollow-stroke kinetic marquee, Publish->Spinner->Check single-surface collapse, 3D sinusoidal ribbon audio equalizer, live tabular counter + neon area chart, fanned 3D file badges (GIF/MP4/WebM), and CLI install lockup.",
+      "techniques": ["circle_iris_wipe", "3d_trefoil_knot", "topographic_wave_backdrop", "hollow_stroke_kinetic_marquee", "pill_to_spinner_to_check_morph", "3d_ribbon_equalizer", "live_area_chart_counter", "fanned_3d_file_badges"],
+      "useWhen": ["AI agent / developer tool promo", "high-contrast dark+lime aesthetic", "data charts + 3D ribbon equalizers + iris wipes"]
+    },
+    {
+      "id": "church-pro-playback",
+      "name": "Church Pro Playback Showreel",
+      "direction": "video_to_html",
+      "inSkill": true,
+      "frames": 540,
+      "fps": 30,
+      "paths": {
+        "html": "studies/church-pro-playback/church_pro_playback_recreation.html",
+        "trackingJson": "studies/church-pro-playback/frame_by_frame_tracking.json",
+        "framesDir": "studies/church-pro-playback/frames"
+      },
+      "sheetExplanation": "3D Z-axis passthrough of floating square/screen divs & high-energy app showreel: (1) oversized countdown pullback into live stage, (2) coral-red outline marquee + 3D rotateY app-icon flip, (3) giant search bar typing 'John 3:16' exploding into bold golden typography, (4) 3D passthrough of 5 floating screen divs synced simultaneously by one green 'Sermon' button ('One button. Changes them all.'), (5) 10-key Stream Deck + Phone remote, (6) 8-card dark Bento feature matrix with warm golden spotlight sweep, (7) glowing red CTA lockup.",
+      "techniques": ["3d_passthrough_square_divs", "oversized_countdown_pullback", "3d_rotateY_icon_flip", "giant_search_to_kinetic_reveal", "single_button_multiscreen_sync", "bento_8_card_golden_spotlight"],
+      "useWhen": ["3D passthrough of floating screen/card divs", "multi-screen broadcast or dashboard sync", "dark Bento feature matrix with spotlight sweep"]
+    },
+    {
+      "id": "higgsfield-katana-promo",
+      "name": "Higgsfield Katana Kinetic Typography Promo",
+      "direction": "html_to_video",
+      "inSkill": true,
+      "paths": { "html": "showcases/higgsfield_katana_kinetic_typography_promo (2).html", "trackingJson": null },
+      "techniques": ["44_shot_camera_rig", "polygon_katana_shear_slice", "whip_pan_tracks", "velocity_motion_blur"],
+      "useWhen": ["high-octane brutalist kinetic typography", "action cuts and katana shear slices"]
+    },
+    {
+      "id": "opus-3d-scrolling",
+      "name": "Opus 5.5 3D Spatial Scrolling Showcase",
+      "direction": "html_to_video",
+      "inSkill": true,
+      "paths": { "html": "showcases/opus_5_5_3d_scrolling_showcase.html", "trackingJson": null },
+      "techniques": ["tilted_3d_plane_rotateX48", "sinusoidal_z_pop", "dof_blur_masks"],
+      "useWhen": ["3D tilted web showcase", "focal-zone Z-elevation scrolling"]
+    },
+    {
+      "id": "motion-study-02-morphing",
+      "name": "Motion Study 02 — 9-State Single-Surface UI Morphing",
+      "direction": "html_to_video",
+      "inSkill": true,
+      "paths": { "html": "showcases/motion_study_02_ui_morphing_showcase.html", "trackingJson": null },
+      "techniques": ["9_state_single_surface_morph", "half_height_px_radius_invariant", "svg_bezier_morph"],
+      "useWhen": ["button-to-player-to-chart single-div morphing"]
+    },
+    {
+      "id": "urban-markers-scrollytelling",
+      "name": "Urban Markers Velocity Scroll Choreography",
+      "direction": "html_to_video",
+      "inSkill": true,
+      "paths": { "html": "showcases/urban_markers_showcase (1).html", "trackingJson": null },
+      "techniques": ["sticky_scroll_locks", "velocity_choreography", "split_reveals"],
+      "useWhen": ["editorial scroll storytelling", "sticky pinned chapters"]
+    },
+    {
+      "id": "100-animation-sandbox",
+      "name": "100 Animation Primitives Sandbox",
+      "direction": "html_to_video",
+      "inSkill": true,
+      "paths": { "html": "showcases/100_animation.html", "trackingJson": null },
+      "techniques": ["micro_interactions", "css_keyframe_catalog"],
+      "useWhen": ["browsing quick UI micro-animation primitives"]
+    }
+  ]
+}

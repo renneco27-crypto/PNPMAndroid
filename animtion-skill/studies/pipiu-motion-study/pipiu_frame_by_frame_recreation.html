@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pipiu — Pixel-Accurate Frame-by-Frame Recreation (810 Frames @ 30fps)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-shell: #0e0e10;
+      --bg-panel: #161619;
+      --border-panel: #27272c;
+      --text-shell: #f4f4f5;
+      --text-shell-muted: #9ca3af;
+      --stage-bg: #ffffff;
+      --ink: #111111;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg-shell);
+      color: var(--text-shell);
+      font-family: var(--font-sans);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      gap: 14px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .studio-header {
+      width: 100%;
+      max-width: 960px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+    }
+    .studio-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .studio-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #d4d4d8;
+      background: #232329;
+      border: 1px solid #32323a;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .scene-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .scene-pill {
+      background: var(--bg-panel);
+      color: var(--text-shell-muted);
+      border: 1px solid var(--border-panel);
+      border-radius: 7px;
+      padding: 5px 10px;
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .scene-pill:hover { color: #fff; border-color: #4b4b55; }
+    .scene-pill.active { background: #fff; color: #111; border-color: #fff; }
+
+    .stage-frame {
+      width: 100%;
+      max-width: 960px;
+      aspect-ratio: 16 / 9;
+      background: var(--stage-bg);
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 24px 70px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.08);
+      user-select: none;
+    }
+
+    #stage {
+      width: 640px;
+      height: 360px;
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform-origin: top left;
+      background: #ffffff;
+      color: var(--ink);
+      overflow: hidden;
+    }
+
+    .scene-layer { position: absolute; inset: 0; pointer-events: none; }
+
+    /* ==================== SCENE 1 ==================== */
+    #s1-waveform {
+      position: absolute;
+      left: 320px;
+      top: 179.5px;
+      transform: translate(-50%, -50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      height: 36px;
+    }
+    .wf-bar {
+      width: 2.7px;
+      border-radius: 2px;
+      background: #111111;
+      transform-origin: center;
+    }
+    #s1-little {
+      position: absolute;
+      left: 320px;
+      top: 190.5px;
+      transform: translate(-50%, -50%);
+      font-size: 38px;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      white-space: nowrap;
+      color: #111111;
+      line-height: 1;
+    }
+    #s1-big {
+      position: absolute;
+      left: 320px;
+      top: 222px;
+      transform: translate(-50%, -50%);
+      font-size: 56px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      white-space: nowrap;
+      color: #111111;
+      line-height: 1;
+    }
+
+    /* ==================== SCENE 2 ==================== */
+    #morphSurface {
+      position: absolute;
+      left: 320px;
+      top: 150px;
+      transform: translate(-50%, -50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+      will-change: width, height, border-radius, transform, background-color;
+    }
+    .m-content {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+    }
+    #mc-click { color: #ffffff; font-size: 19px; font-weight: 600; letter-spacing: -0.02em; }
+    #mc-toggle-thumb {
+      position: absolute;
+      width: 56px; height: 56px; border-radius: 50%;
+      background: #ffffff; box-shadow: 0 2px 6px rgba(0,0,0,0.16);
+      left: 6px; top: 6px;
+    }
+    #mc-check svg {
+      width: 30px; height: 30px; stroke: #ffffff; stroke-width: 3;
+      stroke-linecap: round; stroke-linejoin: round; fill: none;
+    }
+    #mc-like { gap: 9px; font-size: 19px; font-weight: 600; color: #111111; letter-spacing: -0.02em; }
+    #mc-like .count { color: #737373; font-weight: 500; font-variant-numeric: tabular-nums; margin-left: 2px; }
+    #mc-notify { gap: 9px; font-size: 19px; font-weight: 600; color: #111111; letter-spacing: -0.02em; }
+    #mc-toast { justify-content: flex-start; padding: 0 18px; gap: 14px; }
+    .toast-copy { display: flex; flex-direction: column; gap: 2px; text-align: left; }
+    .toast-title { font-size: 16.5px; font-weight: 600; color: #111111; letter-spacing: -0.02em; }
+    .toast-time { font-size: 12.5px; color: #8a8a8a; }
+    .toast-close { margin-left: auto; color: #737373; font-size: 20px; line-height: 1; }
+    #mc-bell-anchor {
+      position: absolute; display: flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px;
+    }
+    #s2-subtitle {
+      position: absolute; left: 320px; top: 252.5px;
+      transform: translate(-50%, -50%);
+      font-size: 24px; font-weight: 500; letter-spacing: -0.025em;
+      white-space: nowrap; color: #111111;
+    }
+
+    /* Scene-adaptive Pointer Cursor (32px in Scene 2, 22px in Scene 5) */
+    #sim-cursor {
+      position: absolute;
+      width: 32px;
+      height: 32px;
+      pointer-events: none;
+      z-index: 40;
+      transform-origin: 4px 4px;
+      filter: drop-shadow(0 2px 5px rgba(0,0,0,0.22));
+    }
+
+    /* ==================== SCENE 3 & 4 ==================== */
+    #s34-headline {
+      position: absolute; left: 320px; top: 53.5px;
+      transform: translate(-50%, -50%);
+      font-size: 33px; font-weight: 600; letter-spacing: -0.035em;
+      white-space: nowrap; color: #111111; line-height: 1;
+    }
+
+    #s34-card {
+      position: absolute; left: 320px; top: 184px;
+      width: 474px; height: 179px;
+      transform: translate(-50%, -50%);
+      background: #fafafa; border: 1px solid #f0f0f0;
+      border-radius: 20px; overflow: hidden;
+      pointer-events: auto;
+    }
+
+    #s3-grid {
+      position: absolute; inset: 9px;
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .sound-tile {
+      background: #ffffff;
+      border: 1px solid #efefef;
+      border-radius: 13px;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.025);
+      will-change: transform, opacity;
+      cursor: pointer;
+    }
+    .sound-tile.active {
+      border: 1.5px solid #222222;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    .sound-tile .active-dot {
+      position: absolute; top: 6px; right: 6px;
+      width: 4.5px; height: 4.5px; border-radius: 50%;
+      background: #111111; opacity: 0;
+    }
+    .sound-tile.active .active-dot { opacity: 1; }
+    .sound-tile svg {
+      width: 21px; height: 21px; color: #111111;
+      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes tileClickPop {
+      0% { transform: scale(1); }
+      30% { transform: scale(0.91); }
+      68% { transform: scale(1.07); }
+      100% { transform: scale(1); }
+    }
+    .sound-tile.user-clicked { animation: tileClickPop 240ms cubic-bezier(0.22, 1, 0.36, 1); }
+
+    #s3-inspector {
+      position: absolute; left: 320px; top: 302px;
+      transform: translate(-50%, -50%);
+      display: flex; align-items: center; gap: 16px;
+      font-size: 14px;
+    }
+    #s3-insp-name { font-weight: 500; color: #111111; min-width: 58px; text-align: right; }
+    #s3-insp-wf { display: flex; align-items: center; gap: 2px; height: 20px; width: 168px; }
+    .insp-bar { width: 2px; border-radius: 1.5px; background: #111111; }
+    #s3-insp-ms { font-size: 13.5px; color: #737373; min-width: 52px; font-variant-numeric: tabular-nums; }
+
+    #s4-radar { position: absolute; inset: 0; pointer-events: none; }
+    .radar-axis-h { position: absolute; left: 46px; right: 46px; top: 50%; height: 1px; background: #ececec; }
+    .radar-axis-v { position: absolute; top: 24px; bottom: 24px; left: 50%; width: 1px; background: #ececec; }
+    .radar-ring-outer {
+      position: absolute; left: 50%; top: 50%;
+      width: 130px; height: 130px; transform: translate(-50%, -50%);
+      border: 1px solid #e7e7e7; border-radius: 50%;
+    }
+    .radar-ring-inner {
+      position: absolute; left: 50%; top: 50%;
+      width: 68px; height: 68px; transform: translate(-50%, -50%);
+      border: 1px dashed #e2e2e2; border-radius: 50%;
+    }
+    .radar-label { position: absolute; font-size: 10.5px; color: #595959; font-weight: 500; }
+    .rl-left { left: 16px; top: 50%; transform: translateY(-50%); }
+    .rl-right { right: 16px; top: 50%; transform: translateY(-50%); }
+    .rl-up { top: 8px; left: 50%; transform: translateX(-50%); }
+    .rl-down { bottom: 8px; left: 50%; transform: translateX(-50%); }
+
+    #s4-puck {
+      position: absolute; width: 26px; height: 26px; border-radius: 50%;
+      background: #111111; transform: translate(-50%, -50%);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.16);
+    }
+    #s4-puck::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #ffffff; }
+    .puck-ripple {
+      position: absolute; border-radius: 50%;
+      border: 1.5px solid rgba(17,17,17,0.32);
+      transform: translate(-50%, -50%); pointer-events: none;
+    }
+
+    #s4-stereo {
+      position: absolute; left: 320px; top: 302px;
+      transform: translate(-50%, -50%);
+      display: flex; align-items: center; gap: 10px;
+      font-size: 11px; font-weight: 600; color: #737373;
+    }
+    .stereo-bank { display: flex; align-items: center; gap: 2.2px; height: 24px; }
+    .st-bar { width: 2px; border-radius: 1.5px; background: #111111; }
+
+    /* ==================== SCENE 5 & 6 ==================== */
+    #s5-frameworks {
+      position: absolute; left: 320px; top: 178.5px;
+      transform: translate(-50%, -50%);
+      display: flex; align-items: center; gap: 10px;
+      font-size: 21px; font-weight: 500; letter-spacing: -0.025em;
+      color: #111111; white-space: nowrap;
+    }
+    #s5-frameworks span { display: inline-block; }
+    .fw-dot { color: #b5b5b5; }
+
+    #s56-pill {
+      position: absolute; left: 320px; top: 181.5px;
+      transform: translate(-50%, -50%);
+      background: #fafafa; border: 1px solid #e5e5e5;
+      border-radius: 15px; display: flex; align-items: center; justify-content: space-between;
+      padding: 0 12px 0 20px; overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+    }
+    #s5-cmd-inner { display: flex; align-items: center; justify-content: space-between; width: 100%; white-space: nowrap; }
+    .cmd-text { font-family: var(--font-mono); font-size: 17.5px; color: #111111; display: flex; align-items: center; gap: 10px; letter-spacing: -0.02em; }
+    .cmd-prompt { color: #8a8a8a; }
+    #s5-copy-btn { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    #s6-icon-bars { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+
+    #s5-value-props {
+      position: absolute; left: 320px; top: 256px;
+      transform: translate(-50%, -50%);
+      font-size: 24px; font-weight: 500; letter-spacing: -0.03em;
+      white-space: nowrap; display: flex; gap: 8px;
+    }
+    #s5-value-props span { display: inline-block; }
+    .vp-muted { color: #6b6b6b; }
+    .vp-bold { color: #111111; font-weight: 600; }
+
+    #s6-wordmark {
+      position: absolute; left: 360px; top: 141px;
+      transform: translate(-50%, -50%);
+      font-size: 46px; font-weight: 600; letter-spacing: -0.035em;
+      color: #111111; white-space: nowrap; line-height: 1;
+    }
+    #s6-tagline {
+      position: absolute; left: 320px; top: 220.5px;
+      transform: translate(-50%, -50%);
+      font-size: 25px; font-weight: 500; letter-spacing: -0.03em; white-space: nowrap;
+    }
+    #s6-url {
+      position: absolute; left: 320px; top: 261px;
+      transform: translate(-50%, -50%);
+      font-size: 15.5px; font-weight: 400; color: #737373; letter-spacing: -0.015em; white-space: nowrap;
+    }
+
+    /* Controls & HUD */
+    .controls-panel {
+      width: 100%; max-width: 960px;
+      background: var(--bg-panel); border: 1px solid var(--border-panel);
+      border-radius: 14px; padding: 12px 16px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .transport-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .ctrl-btn {
+      background: #232329; color: #f4f4f5; border: 1px solid #33333c;
+      border-radius: 8px; padding: 6px 12px; font-size: 12px; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .ctrl-btn:hover { background: #2d2d35; }
+    .ctrl-btn.primary { background: #fff; color: #111; border-color: #fff; }
+    .scrubber-wrap { flex: 1; min-width: 180px; display: flex; align-items: center; gap: 10px; }
+    #frameSlider { flex: 1; accent-color: #ffffff; cursor: pointer; }
+    .frame-readout { font-family: var(--font-mono); font-size: 12px; color: #e4e4e7; min-width: 126px; text-align: right; }
+    .hud-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding-top: 8px; border-top: 1px solid #24242a;
+      font-size: 11.5px; flex-wrap: wrap;
+    }
+    .hud-tags { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .hud-tag {
+      font-family: var(--font-mono); font-size: 10.5px; padding: 2px 7px;
+      border-radius: 5px; background: #23232b; color: #a5f3fc; border: 1px solid #32323e;
+    }
+    .hud-phase { color: #fff; font-weight: 600; }
+    .hud-geo { font-family: var(--font-mono); font-size: 11px; color: #a1a1aa; }
+  </style>
+</head>
+<body>
+
+  <header class="studio-header">
+    <div class="studio-title">
+      <span>Pipiu Motion Study (Onion-Skin Verified)</span>
+      <span class="studio-badge">640×360 · 810 frames · 30 fps</span>
+    </div>
+    <div class="scene-pills" id="scenePills">
+      <button class="scene-pill active" data-frame="0">S1 Push Intro</button>
+      <button class="scene-pill" data-frame="88">S2 UI Morphs</button>
+      <button class="scene-pill" data-frame="242">S3 24 Sounds</button>
+      <button class="scene-pill" data-frame="389">S4 Spatial Radar</button>
+      <button class="scene-pill" data-frame="540">S5 NPM Push</button>
+      <button class="scene-pill" data-frame="682">S6 Logo Collapse</button>
+    </div>
+  </header>
+
+  <main class="stage-frame" id="stageFrame">
+    <div id="stage">
+      <!-- SCENE 1 -->
+      <div class="scene-layer" id="scene1">
+        <div id="s1-waveform"></div>
+        <div id="s1-little">Little sounds.</div>
+        <div id="s1-big">Big feelings.</div>
+      </div>
+
+      <!-- SCENE 2 -->
+      <div class="scene-layer" id="scene2">
+        <div id="morphSurface">
+          <div class="m-content" id="mc-click">Click me</div>
+          <div id="mc-toggle-thumb"></div>
+          <div class="m-content" id="mc-check">
+            <svg viewBox="0 0 24 24"><path id="mc-check-path" d="M5 13l4 4L19 7" stroke-dasharray="28" stroke-dashoffset="28" /></svg>
+          </div>
+          <div class="m-content" id="mc-like">
+            <svg id="mc-heart-svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+            <span id="mc-like-label">Like</span>
+            <span class="count" id="mc-like-count">24</span>
+          </div>
+          <div class="m-content" id="mc-notify">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#111"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span>Notify</span>
+          </div>
+          <div class="m-content" id="mc-toast">
+            <div style="width:28px;flex-shrink:0;"></div>
+            <div class="toast-copy">
+              <div class="toast-title">New notification</div>
+              <div class="toast-time">Just now</div>
+            </div>
+            <div class="toast-close">×</div>
+          </div>
+          <div id="mc-bell-anchor">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="#111"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          </div>
+        </div>
+        <div id="s2-subtitle">Make every interaction <span id="s2-feel-alive">feel alive.</span></div>
+      </div>
+
+      <!-- SCENE 3 & 4 -->
+      <div class="scene-layer" id="scene34">
+        <div id="s34-headline">24 procedural UI sounds.</div>
+        <div id="s34-card">
+          <div id="s3-grid"></div>
+          <div id="s4-radar">
+            <div class="radar-axis-h"></div>
+            <div class="radar-axis-v"></div>
+            <div class="radar-ring-outer"></div>
+            <div class="radar-ring-inner"></div>
+            <div class="radar-label rl-left">Left</div>
+            <div class="radar-label rl-right">Right</div>
+            <div class="radar-label rl-up">Up</div>
+            <div class="radar-label rl-down">Down</div>
+            <div id="s4-ripples"></div>
+            <div id="s4-puck"></div>
+          </div>
+        </div>
+        <div id="s3-inspector">
+          <span id="s3-insp-name">Bubble</span>
+          <div id="s3-insp-wf"></div>
+          <span id="s3-insp-ms">145 ms</span>
+        </div>
+        <div id="s4-stereo">
+          <span>L</span>
+          <div class="stereo-bank" id="st-left"></div>
+          <div style="width:12px;"></div>
+          <div class="stereo-bank" id="st-right"></div>
+          <span>R</span>
+        </div>
+      </div>
+
+      <!-- SCENE 5 & 6 -->
+      <div class="scene-layer" id="scene56">
+        <div id="s5-frameworks"></div>
+        <div id="s56-pill">
+          <div id="s5-cmd-inner">
+            <div class="cmd-text">
+              <span class="cmd-prompt">&gt;</span>
+              <span>npm install @pipiu/core</span>
+            </div>
+            <div id="s5-copy-btn"></div>
+          </div>
+          <div id="s6-icon-bars">
+            <svg width="34" height="34" viewBox="0 0 34 34" fill="none">
+              <rect id="lb-1" x="5" y="13" width="5.5" height="14" rx="2.75" fill="#ffffff" style="transform-origin: 7.75px 20px;" />
+              <rect id="lb-2" x="14.25" y="6" width="5.5" height="22" rx="2.75" fill="#ffffff" style="transform-origin: 17px 17px;" />
+              <circle id="lb-3a" cx="26.25" cy="10" r="2.8" fill="#ffffff" style="transform-origin: 26.25px 10px;" />
+              <rect id="lb-3b" x="23.5" y="15.5" width="5.5" height="11.5" rx="2.75" fill="#ffffff" style="transform-origin: 26.25px 21.25px;" />
+            </svg>
+          </div>
+        </div>
+        <div id="s5-value-props">
+          <span class="vp-muted" id="vp-free">Free.</span>
+          <span class="vp-muted" id="vp-oss">Open source.</span>
+          <span class="vp-bold" id="vp-web">Built for the web.</span>
+        </div>
+        <div id="s6-wordmark">Pipiu</div>
+        <div id="s6-tagline"><span style="color:#6b6b6b;">Little sounds.</span> <strong style="color:#111;font-weight:600;">Big feelings.</strong></div>
+        <div id="s6-url">pipiu.madebyallen.fun</div>
+      </div>
+
+      <svg id="sim-cursor" viewBox="0 0 24 24" fill="none">
+        <path d="M5.5 3.2L18.5 14.5L12.6 15.2L15.4 20.8L12.7 22L9.9 16.4L5.5 19.6V3.2Z" fill="#111111" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </main>
+
+  <section class="controls-panel">
+    <div class="transport-row">
+      <button class="ctrl-btn primary" id="btnPlay">▶ Play</button>
+      <button class="ctrl-btn" id="btnPrev">← -1f</button>
+      <button class="ctrl-btn" id="btnNext">+1f →</button>
+      <button class="ctrl-btn" id="btnSpeed">1.0×</button>
+      <button class="ctrl-btn" id="btnAudio">🔊 Audio On</button>
+      <div class="scrubber-wrap">
+        <input type="range" id="frameSlider" min="0" max="809" value="0" />
+        <span class="frame-readout" id="frameReadout">f000 / 809 · 0.00s</span>
+      </div>
+    </div>
+    <div class="hud-row">
+      <div class="hud-tags">
+        <span class="hud-phase" id="hudPhase">waveform_bloom</span>
+        <span id="hudTagList" style="display:inline-flex;gap:6px;flex-wrap:wrap;"></span>
+      </div>
+      <div class="hud-geo" id="hudGeo">Stage 640×360 · 30fps</div>
+    </div>
+  </section>
+
+<script>
+(() => {
+  const clamp01 = v => Math.max(0, Math.min(1, v));
+  const prog = (f, a, b) => (b <= a ? (f >= a ? 1 : 0) : clamp01((f - a) / (b - a)));
+  const easeOutCubic = t => 1 - Math.pow(1 - clamp01(t), 3);
+  const easeInOutCubic = t => {
+    t = clamp01(t);
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  };
+  const easeOutBack = (t, s = 1.35) => {
+    t = clamp01(t);
+    return 1 + (s + 1) * Math.pow(t - 1, 3) + s * Math.pow(t - 1, 2);
+  };
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const lerpHex = (c1, c2, t) => {
+    t = clamp01(t);
+    const p = c => [parseInt(c.slice(1,3),16), parseInt(c.slice(3,5),16), parseInt(c.slice(5,7),16)];
+    const [r1,g1,b1] = p(c1), [r2,g2,b2] = p(c2);
+    const h = n => Math.round(n).toString(16).padStart(2,'0');
+    return `#${h(lerp(r1,r2,t))}${h(lerp(g1,g2,t))}${h(lerp(b1,b2,t))}`;
+  };
+
+  // Exact measured 2-frame S4 smooth curved Bezier puck path (f390..536)
+  const S4_PUCK_SAMPLES = [
+    [390,319.5,179.8],[392,319.5,179.8],[394,319.5,179.8],[396,319.5,179.8],[398,319.5,179.8],[400,319.5,179.8],
+    [402,315.9,180.1],[404,287.3,183.3],[406,235.9,188.9],[408,188.2,194.1],[410,167.1,196.5],[412,165.9,196.7],
+    [414,165.9,196.7],[416,165.9,196.4],[418,165.9,196.5],[420,165.9,196.6],[422,165.9,196.5],[424,165.8,196.5],
+    [426,165.8,196.6],[428,166.1,196.4],[430,172.1,193.0],[432,190.7,182.9],[434,223.7,166.0],[436,268.2,147.6],
+    [438,319.5,135.7],[440,370.7,135.4],[442,415.3,143.2],[444,448.7,152.5],[446,467.4,158.4],[448,473.6,160.3],
+    [450,474.4,160.6],[452,474.5,160.6],[454,474.4,160.6],[456,474.6,160.6],[458,474.7,160.7],[460,474.7,160.7],
+    [462,474.7,160.7],[464,474.4,160.6],[466,474.5,160.7],[468,474.5,160.6],[470,474.7,160.6],[472,474.7,160.7],
+    [474,474.7,160.7],[476,474.7,160.7],[478,473.9,161.1],[480,465.0,165.5],[482,442.7,176.4],[484,405.3,193.1],
+    [486,358.1,209.1],[488,306.5,216.3],[490,256.3,212.3],[492,214.1,202.0],[494,184.8,192.5],[496,169.8,187.2],
+    [498,165.8,185.9],[500,165.9,185.8],[502,165.9,185.8],[504,165.9,185.9],[506,165.9,186.1],[508,165.9,185.9],
+    [510,165.9,185.9],[512,165.9,185.9],[514,165.9,185.9],[516,177.7,185.4],[518,226.9,183.6],[520,287.2,181.1],
+    [522,317.8,180.0],[524,319.6,179.8],[526,319.5,179.8],[528,319.6,179.8],[530,319.5,179.7],[532,319.4,179.8],
+    [534,319.5,179.7],[536,319.6,179.9],[539,319.5,179.8]
+  ];
+
+  function samplePuck(f) {
+    if (f <= S4_PUCK_SAMPLES[0][0]) return [319.5, 179.8, 0];
+    for (let i = 0; i < S4_PUCK_SAMPLES.length - 1; i++) {
+      const a = S4_PUCK_SAMPLES[i], b = S4_PUCK_SAMPLES[i + 1];
+      if (f >= a[0] && f <= b[0]) {
+        const u = (f - a[0]) / Math.max(1, b[0] - a[0]);
+        const x = lerp(a[1], b[1], u), y = lerp(a[2], b[2], u);
+        const speed = Math.hypot(b[1] - a[1], b[2] - a[2]) / Math.max(1, b[0] - a[0]);
+        return [x, y, speed];
+      }
+    }
+    return [319.5, 179.8, 0];
+  }
+
+  // ==================== PROCEDURAL WEB AUDIO ENGINE ====================
+  let audioCtx = null, audioEnabled = true, lastCueFrame = -1;
+  function ensureAudio() {
+    if (!audioEnabled) return null;
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx;
+  }
+  function playTone({ freq = 520, freqEnd = null, dur = 0.09, type = 'sine', gain = 0.12, pan = 0, delay = 0 }) {
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    const now = ctx.currentTime + delay;
+    const osc = ctx.createOscillator(), g = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    if (freqEnd) osc.frequency.exponentialRampToValueAtTime(Math.max(40, freqEnd), now + dur);
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.linearRampToValueAtTime(gain, now + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+    if (ctx.createStereoPanner) {
+      const panner = ctx.createStereoPanner();
+      panner.pan.setValueAtTime(Math.max(-1, Math.min(1, pan)), now);
+      osc.connect(g).connect(panner).connect(ctx.destination);
+    } else {
+      osc.connect(g).connect(ctx.destination);
+    }
+    osc.start(now); osc.stop(now + dur + 0.02);
+  }
+  function triggerFrameAudio(f) {
+    if (!audioEnabled || f === lastCueFrame) return;
+    lastCueFrame = f;
+    if (f === 4) playTone({ freq: 440, freqEnd: 660, dur: 0.08, gain: 0.08 });
+    else if (f === 18) playTone({ freq: 520, freqEnd: 740, dur: 0.09, gain: 0.09 });
+    else if (f === 42) { playTone({ freq: 440, dur: 0.18, gain: 0.08 }); playTone({ freq: 659, dur: 0.22, delay: 0.04, gain: 0.09 }); }
+    else if (f === 103) playTone({ freq: 620, freqEnd: 320, dur: 0.055, type: 'triangle', gain: 0.14 });
+    else if (f === 129) playTone({ freq: 380, freqEnd: 720, dur: 0.08, gain: 0.12 });
+    else if (f === 151) { playTone({ freq: 520, dur: 0.06, gain: 0.1 }); playTone({ freq: 780, dur: 0.09, delay: 0.045, gain: 0.11 }); }
+    else if (f === 178) playTone({ freq: 420, freqEnd: 880, dur: 0.11, gain: 0.12 });
+    else if (f === 207) { playTone({ freq: 784, dur: 0.12, gain: 0.1 }); playTone({ freq: 1046, dur: 0.18, delay: 0.07, gain: 0.1 }); }
+    else if (f === 257) playTone({ freq: 340, freqEnd: 780, dur: 0.14, gain: 0.12 });
+    else if (f === 278) playTone({ freq: 520, freqEnd: 240, dur: 0.09, type: 'triangle', gain: 0.14 });
+    else if (f === 301) playTone({ freq: 420, freqEnd: 980, dur: 0.15, gain: 0.11 });
+    else if (f === 324) { playTone({ freq: 523, dur: 0.1, gain: 0.1 }); playTone({ freq: 659, dur: 0.1, delay: 0.06, gain: 0.1 }); playTone({ freq: 784, dur: 0.16, delay: 0.12, gain: 0.1 }); }
+    else if (f === 354) { [880, 1174, 1568, 2093].forEach((hz, i) => playTone({ freq: hz, dur: 0.12, delay: i * 0.045, gain: 0.07 })); }
+    else if (f === 392) playTone({ freq: 560, freqEnd: 480, dur: 0.12, pan: 0, gain: 0.11 });
+    else if (f === 414) playTone({ freq: 560, freqEnd: 460, dur: 0.12, pan: -0.78, gain: 0.12 });
+    else if (f === 452 || f === 466) playTone({ freq: 600, freqEnd: 500, dur: 0.12, pan: 0.85, gain: 0.12 });
+    else if (f === 500) playTone({ freq: 540, freqEnd: 440, dur: 0.12, pan: -0.85, gain: 0.12 });
+    else if (f === 524) playTone({ freq: 620, freqEnd: 520, dur: 0.14, pan: 0, gain: 0.11 });
+    else if (f === 610) { playTone({ freq: 600, dur: 0.06, gain: 0.1 }); playTone({ freq: 900, dur: 0.11, delay: 0.04, gain: 0.11 }); }
+    else if (f === 695) playTone({ freq: 480, freqEnd: 720, dur: 0.1, gain: 0.1 });
+    else if (f === 724) { playTone({ freq: 523, dur: 0.22, gain: 0.08 }); playTone({ freq: 784, dur: 0.28, delay: 0.06, gain: 0.09 }); }
+  }
+
+  // ==================== BUILD DOM ====================
+  const s1Wf = document.getElementById('s1-waveform');
+  const s1Bars = [];
+  for (let i = 0; i < 41; i++) {
+    const b = document.createElement('div'); b.className = 'wf-bar'; s1Wf.appendChild(b); s1Bars.push(b);
+  }
+
+  const ICONS_24 = [
+    '<path d="M5 3l12 9-5 1 3 6-2 1-3-6-5 3V3z" fill="currentColor"/>',
+    '<circle cx="12" cy="11" r="3" fill="currentColor"/><path d="M12 14v6M9 9a4 4 0 0 1 6 0" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/>',
+    '<circle cx="11" cy="12" r="3" fill="currentColor"/><path d="M7 8a6 6 0 0 1 8 0" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/>',
+    '<path d="M4 20l5-12 7 7-12 5z" fill="currentColor"/><circle cx="16" cy="5" r="1.5" fill="currentColor"/><circle cx="19" cy="9" r="1.3" fill="currentColor"/>',
+    '<circle cx="12" cy="12" r="8" fill="currentColor"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+    '<circle cx="12" cy="12" r="8" fill="currentColor"/><path d="M9.5 9.5l5 5M14.5 9.5l-5 5" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
+    '<path d="M12 4l9 16H3L12 4z" fill="currentColor"/><path d="M12 10v4M12 16.5v.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
+    '<path d="M4 13l4 4 8-8M11 17l8-8" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+    '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z" fill="currentColor"/>',
+    '<path d="M3 8a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2l-1.5 7a2 2 0 0 1-2 2H5.5a2 2 0 0 1-2-2L3 8z" fill="currentColor"/>',
+    '<path d="M19 12H6M11 7l-5 5 5 5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+    '<path d="M5 12h13M13 7l5 5-5 5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+    '<rect x="3" y="7" width="18" height="10" rx="5" fill="currentColor"/><circle cx="16" cy="12" r="3" fill="#fff"/>',
+    '<rect x="3" y="7" width="18" height="10" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="12" r="3" fill="currentColor"/>',
+    '<rect x="4" y="4" width="16" height="16" rx="4" fill="currentColor"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>',
+    '<rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="2"/>',
+    '<path d="M12 3l2.1 6.1L20 11l-5.9 1.9L12 19l-2.1-6.1L4 11l5.9-1.9L12 3z" fill="currentColor"/><circle cx="18" cy="6" r="1.4" fill="currentColor"/>',
+    '<circle cx="10.5" cy="14" r="5" fill="currentColor"/><circle cx="16.5" cy="8.5" r="2.6" fill="currentColor"/><circle cx="18" cy="15.5" r="1.4" fill="currentColor"/>',
+    '<path d="M12 20s-7-4.4-7-9.5A4.2 4.2 0 0 1 12 7.2a4.2 4.2 0 0 1 7 3.3C19 15.6 12 20 12 20z" fill="currentColor"/>',
+    '<path d="M7 5h10v4a5 5 0 0 1-10 0V5zM9 17h6M12 14v3M5 6h2v3a2 2 0 0 1-2-2V6zM17 6h2v1a2 2 0 0 1-2 2V6z" fill="currentColor"/>',
+    '<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0" fill="currentColor"/>',
+    '<path d="M21 4L3 11l6.5 2.5L19 6l-7.5 9.5L14 21l7-17z" fill="currentColor"/>',
+    '<path d="M12 4v11M7 11l5 5 5-5M5 19h14" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+    '<path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 3V6z" fill="currentColor"/>',
+  ];
+
+  const s3Grid = document.getElementById('s3-grid');
+  const tileEls = [];
+  ICONS_24.forEach((svgInner, idx) => {
+    const r = Math.floor(idx / 8), c = idx % 8;
+    const el = document.createElement('div');
+    el.className = 'sound-tile';
+    el.dataset.row = r; el.dataset.col = c;
+    el.dataset.distBell = Math.hypot(r - 2, c - 4).toFixed(3);
+    el.dataset.distCenter = Math.hypot(r - 1, c - 3.5).toFixed(3);
+    el.innerHTML = `<svg viewBox="0 0 24 24">${svgInner}</svg><span class="active-dot"></span>`;
+    // Interactive click sound & animation on any of the 24 tiles!
+    el.addEventListener('click', () => {
+      ensureAudio();
+      playTone({ freq: 300 + idx * 32, freqEnd: 520 + (idx % 6) * 80, dur: 0.11, gain: 0.12 });
+      el.classList.remove('user-clicked');
+      void el.offsetWidth;
+      el.classList.add('user-clicked');
+    });
+    s3Grid.appendChild(el);
+    tileEls.push(el);
+  });
+
+  const inspWf = document.getElementById('s3-insp-wf');
+  const inspBars = [];
+  for (let i = 0; i < 42; i++) {
+    const b = document.createElement('div'); b.className = 'insp-bar'; inspWf.appendChild(b); inspBars.push(b);
+  }
+
+  // Wide 429px stereo L/R tracks (42 bars per side)
+  const stLeft = document.getElementById('st-left'), stRight = document.getElementById('st-right');
+  const stLeftBars = [], stRightBars = [];
+  for (let i = 0; i < 42; i++) {
+    const bl = document.createElement('div'); bl.className = 'st-bar'; stLeft.appendChild(bl); stLeftBars.push(bl);
+    const br = document.createElement('div'); br.className = 'st-bar'; stRight.appendChild(br); stRightBars.push(br);
+  }
+
+  const FW_NAMES = ['React', 'Next.js', 'Vue', 'Nuxt', 'JavaScript', 'TypeScript'];
+  const fwContainer = document.getElementById('s5-frameworks');
+  const fwEls = [];
+  FW_NAMES.forEach((name, idx) => {
+    if (idx > 0) {
+      const dot = document.createElement('span'); dot.className = 'fw-dot'; dot.textContent = '·';
+      fwContainer.appendChild(dot); fwEls.push({ el: dot, idx: idx - 0.5 });
+    }
+    const sp = document.createElement('span'); sp.textContent = name;
+    fwContainer.appendChild(sp); fwEls.push({ el: sp, idx });
+  });
+
+  const elScene1 = document.getElementById('scene1');
+  const elScene2 = document.getElementById('scene2');
+  const elScene34 = document.getElementById('scene34');
+  const elScene56 = document.getElementById('scene56');
+  const elCursor = document.getElementById('sim-cursor');
+  const elS1Little = document.getElementById('s1-little');
+  const elS1Big = document.getElementById('s1-big');
+  const elMorph = document.getElementById('morphSurface');
+  const elMcClick = document.getElementById('mc-click');
+  const elMcThumb = document.getElementById('mc-toggle-thumb');
+  const elMcCheck = document.getElementById('mc-check');
+  const elMcCheckPath = document.getElementById('mc-check-path');
+  const elMcLike = document.getElementById('mc-like');
+  const elMcHeart = document.getElementById('mc-heart-svg');
+  const elMcLikeLabel = document.getElementById('mc-like-label');
+  const elMcLikeCount = document.getElementById('mc-like-count');
+  const elMcNotify = document.getElementById('mc-notify');
+  const elMcToast = document.getElementById('mc-toast');
+  const elMcBellAnchor = document.getElementById('mc-bell-anchor');
+  const elS2Sub = document.getElementById('s2-subtitle');
+  const elS2Feel = document.getElementById('s2-feel-alive');
+  const elS34Head = document.getElementById('s34-headline');
+  const elS34Card = document.getElementById('s34-card');
+  const elS3Insp = document.getElementById('s3-inspector');
+  const elS3InspName = document.getElementById('s3-insp-name');
+  const elS3InspMs = document.getElementById('s3-insp-ms');
+  const elS4Radar = document.getElementById('s4-radar');
+  const elS4Puck = document.getElementById('s4-puck');
+  const elS4Ripples = document.getElementById('s4-ripples');
+  const elS4Stereo = document.getElementById('s4-stereo');
+  const elS56Pill = document.getElementById('s56-pill');
+  const elS5CmdInner = document.getElementById('s5-cmd-inner');
+  const elS5CopyBtn = document.getElementById('s5-copy-btn');
+  const elS6IconBars = document.getElementById('s6-icon-bars');
+  const elLb1 = document.getElementById('lb-1');
+  const elLb2 = document.getElementById('lb-2');
+  const elLb3a = document.getElementById('lb-3a');
+  const elLb3b = document.getElementById('lb-3b');
+  const elS5Val = document.getElementById('s5-value-props');
+  const elVpFree = document.getElementById('vp-free');
+  const elVpOss = document.getElementById('vp-oss');
+  const elVpWeb = document.getElementById('vp-web');
+  const elS6Word = document.getElementById('s6-wordmark');
+  const elS6Tag = document.getElementById('s6-tagline');
+  const elS6Url = document.getElementById('s6-url');
+
+  const hudPhase = document.getElementById('hudPhase');
+  const hudTagList = document.getElementById('hudTagList');
+  const hudGeo = document.getElementById('hudGeo');
+  const frameReadout = document.getElementById('frameReadout');
+  const frameSlider = document.getElementById('frameSlider');
+  const scenePills = [...document.querySelectorAll('.scene-pill')];
+
+  const COPY_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#525252" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+  const CHECK_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>';
+
+  // Helper: compute traveling Gaussian wave packets for Scene 4 stereo L/R tracks
+  const S4_WAVE_EVENTS = [
+    { f0: 390, pan: 0.0, amp: 1.0 },
+    { f0: 414, pan: -0.82, amp: 1.05 },
+    { f0: 432, pan: -0.25, amp: 0.72 }, // arc whoosh
+    { f0: 440, pan: 0.45, amp: 0.80 },  // arc whoosh
+    { f0: 452, pan: 0.85, amp: 1.05 },
+    { f0: 464, pan: 0.85, amp: 0.90 },
+    { f0: 482, pan: 0.25, amp: 0.75 },  // return arc whoosh
+    { f0: 496, pan: -0.85, amp: 1.05 },
+    { f0: 516, pan: -0.20, amp: 0.72 }, // return center
+    { f0: 522, pan: 0.0, amp: 0.90 },
+  ];
+
+  // ==================== DETERMINISTIC FRAME RENDERER ====================
+  function renderFrame(f) {
+    f = Math.max(0, Math.min(809, Math.round(f)));
+
+    elScene1.style.display = f <= 87 ? 'block' : 'none';
+    elScene2.style.display = (f >= 88 && f <= 243) ? 'block' : 'none';
+    elScene34.style.display = (f >= 240 && f <= 540) ? 'block' : 'none';
+    elScene56.style.display = f >= 540 ? 'block' : 'none';
+    elCursor.style.opacity = '0';
+
+    let phase = '', tags = [], geo = '';
+    let activeSceneIdx = 0;
+
+    // ---------------- SCENE 1 (0..87) ----------------
+    if (f <= 87) {
+      activeSceneIdx = 0;
+      const wfIn = easeOutCubic(prog(f, 2, 16));
+      const push1 = easeOutCubic(prog(f, 17, 25));
+      const push2 = easeOutCubic(prog(f, 41, 49));
+      const exitP = easeInOutCubic(prog(f, 75, 85));
+      const opAll = 1 - exitP;
+
+      const wfY = lerp(179.5, 132.0, push1) - lerp(0, 28.5, push2);
+      s1Wf.style.top = `${wfY}px`;
+      s1Wf.style.opacity = wfIn * opAll;
+      s1Wf.style.transform = `translate(-50%, -50%) scale(${lerp(1, 0.95, exitP)})`;
+
+      const pulse =
+        Math.exp(-Math.pow((f - 8) / 5, 2)) * 1.15 +
+        Math.exp(-Math.pow((f - 22) / 5, 2)) * 0.85 +
+        Math.exp(-Math.pow((f - 46) / 6, 2)) * 1.2 +
+        0.34;
+
+      s1Bars.forEach((bar, i) => {
+        const norm = Math.abs(i - 20) / 20;
+        const barReveal = clamp01((wfIn - norm * 0.55) / 0.45);
+        const env = Math.cos(norm * Math.PI * 0.5);
+        const wave = 0.58 + 0.42 * Math.sin(f * 0.35 + i * 0.72);
+        const h = Math.max(2.7, (2.7 + 26 * env * env * wave * pulse) * barReveal);
+        bar.style.height = `${h.toFixed(1)}px`;
+        bar.style.opacity = barReveal * lerp(1.0, 0.38, norm * norm);
+      });
+
+      const lsOp = easeOutCubic(prog(f, 17, 23)) * opAll;
+      const lsY = lerp(206, 190.5, push1) - lerp(0, 30.5, push2);
+      const lsScale = lerp(1.0, 0.82, push2);
+      elS1Little.style.top = `${lsY}px`;
+      elS1Little.style.opacity = lsOp;
+      elS1Little.style.color = lerpHex('#111111', '#595959', push2);
+      elS1Little.style.transform = `translate(-50%, -50%) scale(${lsScale * lerp(1, 0.96, exitP)})`;
+
+      const bfOp = easeOutCubic(prog(f, 41, 48)) * opAll;
+      const bfY = lerp(244, 222, push2);
+      elS1Big.style.top = `${bfY}px`;
+      elS1Big.style.opacity = bfOp;
+      elS1Big.style.transform = `translate(-50%, -50%) scale(${lerp(0.95, 1, push2) * lerp(1, 0.96, exitP)})`;
+
+      phase = f < 17 ? 'waveform_bloom' : f < 41 ? 'little_sounds_push' : f < 75 ? 'big_feelings_push_&_rerank' : 'scene_1_exit';
+      tags = f < 41 ? ['layout_push_upward'] : ['layout_push_upward', 'hierarchy_dim_scale_0.82'];
+      geo = `wfY:${wfY.toFixed(1)}px · littleY:${lsY.toFixed(1)}px · bigY:${bfY.toFixed(1)}px`;
+    }
+
+    // ---------------- SCENE 2 (88..243) ----------------
+    if (f >= 88 && f <= 243) {
+      if (f <= 241) activeSceneIdx = 1;
+      elCursor.style.width = '32px';
+      elCursor.style.height = '32px';
+
+      const subIn = easeOutCubic(prog(f, 89, 97));
+      const subOut = easeOutCubic(prog(f, 229, 235));
+      elS2Sub.style.opacity = subIn * (1 - subOut);
+      elS2Feel.style.color = lerpHex('#8a8a8a', '#111111', easeOutCubic(prog(f, 177, 183)));
+
+      elMcClick.style.opacity = 0; elMcThumb.style.opacity = 0; elMcCheck.style.opacity = 0;
+      elMcLike.style.opacity = 0; elMcNotify.style.opacity = 0; elMcToast.style.opacity = 0; elMcBellAnchor.style.opacity = 0;
+
+      let sx = 320, sy = 150, sw = 164, sh = 62, sr = 31, sbg = '#111111', sborder = '#111111', sscale = 1, sop = 1;
+
+      if (f < 116) {
+        const ap = easeOutBack(prog(f, 88, 95));
+        sop = clamp01(prog(f, 88, 92));
+        sscale = ap;
+        if (f >= 102 && f <= 108) sscale = lerp(1, 0.94, Math.sin(prog(f, 102, 108) * Math.PI));
+        elMcClick.style.opacity = 1;
+        const cin = easeOutCubic(prog(f, 92, 98));
+        if (f >= 92) {
+          elCursor.style.opacity = cin;
+          elCursor.style.left = `${lerp(395, 360, cin)}px`;
+          elCursor.style.top = `${lerp(215, 162, cin)}px`;
+          elCursor.style.transform = `scale(${f >= 102 && f <= 107 ? 0.86 : 1})`;
+        }
+        phase = 'state_1_click_me';
+        tags = f >= 102 && f <= 108 ? ['tactile_press_spring'] : ['single_surface_enter'];
+      } else if (f < 138) {
+        const m = easeInOutCubic(prog(f, 116, 122));
+        const tog = easeOutBack(prog(f, 129, 135), 1.0);
+        sw = lerp(164, 124, m); sh = lerp(62, 68, m); sr = lerp(31, 34, m);
+        sbg = f < 129 ? lerpHex('#111111', '#dcdcdc', m) : lerpHex('#dcdcdc', '#111111', clamp01(prog(f, 129, 133)));
+        sborder = sbg;
+        elMcClick.style.opacity = clamp01(1 - m * 2.2);
+        elMcThumb.style.opacity = clamp01((m - 0.35) / 0.65);
+        elMcThumb.style.transform = `translateX(${lerp(0, 56, f < 129 ? 0 : tog)}px)`;
+        elCursor.style.opacity = 1;
+        elCursor.style.left = `${lerp(355, 298, m)}px`;
+        elCursor.style.top = '164px';
+        elCursor.style.transform = `scale(${f >= 129 && f <= 133 ? 0.86 : 1})`;
+        phase = f < 124 ? 'morph_1_to_2_toggle' : 'state_2_toggle_on';
+        tags = f < 124 ? ['single_surface_morph', 'content_crossfade'] : ['thumb_spring_slide', 'color_invert'];
+      } else if (f < 164) {
+        const m = easeInOutCubic(prog(f, 138, 144));
+        const chk = easeOutCubic(prog(f, 151, 156));
+        sw = lerp(124, 62, m); sh = lerp(68, 62, m); sr = lerp(34, 15, m);
+        sbg = f < 151 ? lerpHex('#111111', '#ffffff', m) : lerpHex('#ffffff', '#111111', chk);
+        sborder = f < 151 ? lerpHex('#111111', '#d4d4d4', m) : lerpHex('#d4d4d4', '#111111', chk);
+        elMcThumb.style.opacity = clamp01(1 - m * 2.5);
+        elMcThumb.style.transform = `translateX(${lerp(56, 3, m)}px) scale(${lerp(1, 0.35, m)})`;
+        elMcCheck.style.opacity = f >= 151 ? 1 : 0;
+        elMcCheckPath.setAttribute('stroke-dashoffset', (28 * (1 - chk)).toFixed(1));
+        elCursor.style.opacity = 1;
+        elCursor.style.left = `${lerp(298, 330, m)}px`;
+        elCursor.style.top = '164px';
+        elCursor.style.transform = `scale(${f >= 151 && f <= 155 ? 0.86 : 1})`;
+        phase = f < 146 ? 'morph_2_to_3_checkbox' : 'state_3_checkbox_checked';
+        tags = f < 146 ? ['collapse_to_square', 'radius_34px_to_15px'] : ['svg_stroke_draw', 'fill_pop'];
+      } else if (f < 190) {
+        const m = easeInOutCubic(prog(f, 164, 170));
+        const liked = f >= 178;
+        sw = lerp(62, 182, m); sh = 62; sy = lerp(150, 152, m); sr = lerp(15, 31, m);
+        sbg = lerpHex('#111111', '#ffffff', m);
+        sborder = lerpHex('#111111', '#e5e5e5', m);
+        elMcCheck.style.opacity = clamp01(1 - m * 2.5);
+        elMcLike.style.opacity = clamp01((m - 0.4) / 0.6);
+        elMcHeart.setAttribute('fill', liked ? '#111111' : 'none');
+        elMcHeart.style.transform = liked ? `scale(${lerp(1.26, 1, easeOutCubic(prog(f, 178, 184)))})` : 'scale(1)';
+        elMcLikeLabel.textContent = liked ? 'Liked' : 'Like';
+        elMcLikeCount.textContent = liked ? '25' : '24';
+        elCursor.style.opacity = 1;
+        elCursor.style.left = `${lerp(330, 352, m)}px`;
+        elCursor.style.top = '166px';
+        elCursor.style.transform = `scale(${f >= 177 && f <= 181 ? 0.86 : 1})`;
+        phase = f < 172 ? 'morph_3_to_4_like_pill' : 'state_4_liked_25';
+        tags = f < 172 ? ['horizontal_expand', 'radius_15px_to_31px'] : ['heart_pop', 'subtitle_illuminate'];
+      } else if (f < 206) {
+        const m = easeInOutCubic(prog(f, 190, 198));
+        sw = lerp(182, 150, m); sh = 62; sy = 152; sr = 31; sbg = '#ffffff'; sborder = '#e5e5e5';
+        elMcLike.style.opacity = clamp01(1 - prog(f, 190, 194));
+        elMcNotify.style.opacity = clamp01(prog(f, 195, 199));
+        elCursor.style.opacity = 1;
+        elCursor.style.left = '348px'; elCursor.style.top = '166px'; elCursor.style.transform = 'scale(1)';
+        phase = 'morph_4_to_5_notify_pill';
+        tags = ['neutral_breathing_midpoint', 'content_crossfade'];
+      } else if (f < 230) {
+        const m = easeInOutCubic(prog(f, 206, 214));
+        sw = lerp(150, 272, m); sh = lerp(62, 73, m); sy = lerp(152, 148, m); sr = lerp(31, 18, m);
+        sbg = '#ffffff'; sborder = '#e5e5e5';
+        elMcNotify.style.opacity = clamp01(1 - m * 2.8);
+        elMcToast.style.opacity = clamp01((m - 0.35) / 0.65);
+        elMcBellAnchor.style.opacity = 1;
+        elMcBellAnchor.style.left = `${lerp(30, 18, m)}px`;
+        elMcBellAnchor.style.top = `${(sh - 28) / 2}px`;
+        elCursor.style.opacity = clamp01(1 - prog(f, 208, 212));
+        elCursor.style.left = '348px'; elCursor.style.top = '166px';
+        elCursor.style.transform = `scale(${f <= 209 ? 0.86 : 1})`;
+        phase = 'morph_5_to_6_notification_toast';
+        tags = ['anchored_icon_expansion', 'toast_reveal'];
+      } else {
+        const cp = easeInOutCubic(prog(f, 230, 238));
+        const gp = easeInOutCubic(prog(f, 234, 241));
+        sw = lerp(272, 52, cp); sh = lerp(73, 50, cp); sr = lerp(18, 13, cp);
+        sx = lerp(320, 348.5, gp); sy = lerp(148, 239, gp);
+        sbg = '#ffffff';
+        sborder = lerpHex('#e5e5e5', '#222222', easeOutCubic(prog(f, 238, 242)));
+        sop = f <= 241 ? 1 : clamp01(1 - prog(f, 241, 243));
+        elMcToast.style.opacity = clamp01(1 - prog(f, 230, 234));
+        elMcBellAnchor.style.opacity = 1;
+        elMcBellAnchor.style.left = `${lerp(18, (sw - 28) / 2, cp)}px`;
+        elMcBellAnchor.style.top = `${(sh - 28) / 2}px`;
+        phase = 'handoff_bell_to_grid_slot';
+        tags = ['collapse_around_anchor_icon', 'icon_continuity_handoff'];
+      }
+
+      elMorph.style.left = `${sx}px`; elMorph.style.top = `${sy}px`;
+      elMorph.style.width = `${sw}px`; elMorph.style.height = `${sh}px`;
+      elMorph.style.borderRadius = `${sr}px`; elMorph.style.background = sbg;
+      elMorph.style.border = `1.5px solid ${sborder}`; elMorph.style.opacity = sop;
+      elMorph.style.transform = `translate(-50%, -50%) scale(${sscale})`;
+      geo = `morph ${sw.toFixed(0)}×${sh.toFixed(0)} · r:${sr.toFixed(1)}px`;
+    }
+
+    // ---------------- SCENE 3 + S3->S4 CONVERGENCE HANDOFF (240..391) ----------------
+    if (f >= 240 && f <= 391) {
+      if (f >= 242 && f <= 388) activeSceneIdx = 2;
+      const headIn = easeOutCubic(prog(f, 240, 246));
+      const headOut = easeOutCubic(prog(f, 378, 384));
+      if (f <= 387) {
+        elS34Head.textContent = '24 procedural UI sounds.';
+        elS34Head.style.top = '53.5px';
+        elS34Head.style.fontSize = '33px';
+        elS34Head.style.opacity = headIn * (1 - headOut);
+      }
+
+      // Smoothly transition card container from S3 (#fafafa, h=179, y=184) to S4 (#ffffff, h=187, y=180) over f384..391
+      const cMorph = easeInOutCubic(prog(f, 384, 391));
+      elS34Card.style.top = `${lerp(184, 180, cMorph)}px`;
+      elS34Card.style.height = `${lerp(179, 187, cMorph)}px`;
+      elS34Card.style.background = lerpHex('#fafafa', '#ffffff', cMorph);
+      elS34Card.style.borderColor = lerpHex('#f0f0f0', '#e6e6e6', cMorph);
+      elS34Card.style.opacity = clamp01(prog(f, 240, 245));
+
+      s3Grid.style.display = f <= 390 ? 'grid' : 'none';
+
+      // Exact trigger frames from deep-audit strips: Bubble f257, Pop f278, Send f301, Success f324, Sparkle f354
+      let activeIdx = 20, inspName = 'Notification', inspMs = 180, cueStart = 242, envDecay = 0.095;
+      if (f >= 257 && f < 278) { activeIdx = 17; inspName = 'Bubble'; inspMs = 145; cueStart = 257; envDecay = 0.085; }
+      else if (f >= 278 && f < 301) { activeIdx = 3; inspName = 'Pop'; inspMs = 105; cueStart = 278; envDecay = 0.12; }
+      else if (f >= 301 && f < 324) { activeIdx = 21; inspName = 'Send'; inspMs = 165; cueStart = 301; envDecay = 0.075; }
+      else if (f >= 324 && f < 354) { activeIdx = 4; inspName = 'Success'; inspMs = 270; cueStart = 324; envDecay = 0.055; }
+      else if (f >= 354) { activeIdx = 16; inspName = 'Sparkle'; inspMs = 320; cueStart = 354; envDecay = 0.048; }
+
+      // Tile radial bloom from Bell (f242..252), active click-bounce + icon animation, AND radial pull-inward to center (f379..389)!
+      tileEls.forEach((tile, idx) => {
+        const r = parseInt(tile.dataset.row), c = parseInt(tile.dataset.col);
+        const dBell = parseFloat(tile.dataset.distBell);
+        const dCenter = parseFloat(tile.dataset.distCenter);
+
+        const tIn = idx === 20 ? (f >= 241 ? 1 : 0) : easeOutBack(prog(f, 242 + dBell * 1.8, 246 + dBell * 1.8), 0.9);
+        // S3->S4: outer tiles collapse & pull toward grid center (col=3.5, row=1) first!
+        const outDelay = Math.max(0, 3.8 - dCenter) * 1.25;
+        const tOut = easeInOutCubic(prog(f, 378 + outDelay, 385 + outDelay));
+        const pullX = (3.5 - c) * 24 * tOut;
+        const pullY = (1.0 - r) * 24 * tOut;
+
+        // Active tile click-bounce animation on trigger!
+        let clickScale = 1;
+        const svgEl = tile.querySelector('svg');
+        let iconTx = 0, iconTy = 0, iconRot = 0, iconSc = 1;
+        if (idx === activeIdx && f >= cueStart && f < 378) {
+          const dt = f - cueStart;
+          if (dt <= 8) {
+            const p = dt / 8;
+            clickScale = 1 - 0.09 * Math.sin(p * Math.PI) + 0.06 * Math.sin(Math.max(0, p - 0.35) * Math.PI * 1.5);
+          }
+          // Distinct icon micro-animation per sound!
+          if (dt <= 10) {
+            const k = Math.sin((dt / 10) * Math.PI);
+            if (activeIdx === 21) { iconTx = 4.5 * k; iconTy = -4.5 * k; iconSc = 1 + 0.12 * k; }       // Send launches up-right!
+            else if (activeIdx === 3) { iconRot = -14 * k; iconSc = 1 + 0.18 * k; }                      // Pop tilts & bursts!
+            else if (activeIdx === 17) { iconTy = -3.5 * k; iconSc = 1 + 0.16 * k; }                     // Bubble pops up!
+            else if (activeIdx === 4) { iconSc = 1 + 0.18 * k; }                                         // Success pulses!
+            else if (activeIdx === 16) { iconRot = 24 * k; iconSc = 1 + 0.2 * k; }                       // Sparkle spins & glints!
+          }
+        }
+        svgEl.style.transform = `translate(${iconTx.toFixed(1)}px, ${iconTy.toFixed(1)}px) rotate(${iconRot.toFixed(1)}deg) scale(${iconSc.toFixed(3)})`;
+
+        const op = clamp01(tIn) * (1 - tOut);
+        const sc = lerp(0.55, 1, clamp01(tIn)) * lerp(1, 0.25, tOut) * clickScale;
+        tile.style.opacity = op;
+        tile.style.transform = `translate(${pullX.toFixed(1)}px, ${pullY.toFixed(1)}px) scale(${sc.toFixed(3)})`;
+        tile.classList.toggle('active', idx === activeIdx && f >= 242 && f < 380);
+      });
+
+      // Exact Scene 3 left-to-right playhead sweep + front-loaded attack-decay waveform!
+      const inspOp = easeOutCubic(prog(f, 256, 260)) * (1 - easeOutCubic(prog(f, 377, 382)));
+      elS3Insp.style.display = f <= 383 ? 'flex' : 'none';
+      elS3Insp.style.opacity = inspOp;
+      elS3InspName.textContent = inspName;
+      elS3InspMs.textContent = `${inspMs} ms`;
+
+      const age = Math.max(0, f - cueStart);
+      const sweepFront = Math.min(42, (age + 1) * 9.5); // fast playhead sweep left -> right matching ref f260/f280
+      inspBars.forEach((b, i) => {
+        const revealed = clamp01((sweepFront - i) / 2.5);
+        // Front-loaded attack (peaks around bar 5-7) then exponential decay to flat 2px dots
+        const attack = clamp01((i - 1) / 5);
+        const decayEnv = Math.exp(-Math.max(0, i - 5) * envDecay);
+        const mod = 0.62 + 0.38 * Math.abs(Math.sin(i * 1.15 + cueStart));
+        const targetH = i < 2 ? 2 : Math.max(2, 2 + 17 * attack * decayEnv * mod);
+        const h = lerp(2, targetH, revealed);
+        b.style.height = `${h.toFixed(1)}px`;
+        b.style.opacity = lerp(0.28, 1.0, revealed * clamp01(targetH / 5));
+      });
+
+      if (f < 388) {
+        elS4Radar.style.display = 'none';
+        elS4Stereo.style.display = 'none';
+        phase = f < 254 ? 'radial_grid_bloom_from_bell' : f < 378 ? `demo_sound_${inspName.toLowerCase()}` : 'grid_converge_to_center';
+        tags = f < 254 ? ['radial_distance_stagger'] : f < 378 ? ['tile_click_bounce', 'icon_micro_anim', 'playhead_sweep_wf'] : ['radial_pull_inward_to_center'];
+        geo = `Active: ${inspName} (${inspMs} ms)`;
+      }
+    }
+
+    // ---------------- SCENE 4 (388..539) — Exact Bezier Curve + Traveling Stereo Wave Packets ----------------
+    if (f >= 388 && f <= 539) {
+      if (f >= 389) activeSceneIdx = 3;
+      const radarIn = easeOutCubic(prog(f, 388, 392));
+      const headIn = easeOutCubic(prog(f, 390, 396)); // headline enters AFTER puck blooms (exact ref timing!)
+      const exitP = easeInOutCubic(prog(f, 532, 539));
+      const op = radarIn * (1 - exitP);
+
+      if (f >= 388) {
+        elS34Head.textContent = 'Sound that follows interaction.';
+        elS34Head.style.top = '51px';
+        elS34Head.style.fontSize = '30px';
+        elS34Head.style.opacity = headIn * (1 - exitP);
+      }
+      if (f >= 391) {
+        s3Grid.style.display = 'none';
+        elS3Insp.style.display = 'none';
+        elS34Card.style.top = '180px';
+        elS34Card.style.height = '187px';
+        elS34Card.style.background = '#ffffff';
+        elS34Card.style.borderColor = '#e6e6e6';
+        elS34Card.style.opacity = 1 - exitP;
+      }
+
+      elS4Radar.style.display = 'block';
+      elS4Radar.style.opacity = op;
+      elS4Stereo.style.display = 'flex';
+      elS4Stereo.style.opacity = op;
+
+      const [gx, gy, puckSpeed] = samplePuck(f);
+      const puckX = gx - 83;
+      const puckY = gy - 86.5;
+      elS4Puck.style.left = `${puckX.toFixed(1)}px`;
+      elS4Puck.style.top = `${puckY.toFixed(1)}px`;
+      elS4Puck.style.transform = `translate(-50%, -50%) scale(${(easeOutBack(prog(f, 388, 393), 0.9) * (1 - exitP)).toFixed(3)})`;
+
+      const pingFrames = [392, 414, 452, 466, 500, 524];
+      let ripHtml = '';
+      pingFrames.forEach(pf => {
+        const dt = f - pf;
+        if (dt >= 0 && dt <= 16) {
+          const rp = easeOutCubic(dt / 16);
+          const sz = lerp(26, 98, rp);
+          ripHtml += `<div class="puck-ripple" style="left:${puckX.toFixed(1)}px;top:${puckY.toFixed(1)}px;width:${sz.toFixed(1)}px;height:${sz.toFixed(1)}px;opacity:${((1-rp)*0.52).toFixed(3)};"></div>`;
+        }
+      });
+      elS4Ripples.innerHTML = ripHtml;
+
+      // Exact outward-traveling Gaussian wave packets on L (right->left) and R (left->right)!
+      for (let i = 0; i < 42; i++) {
+        // Distance from center (0 = inner edge near center, 1 = outer edge near L or R label)
+        const dL = (41 - i) / 41;
+        const dR = i / 41;
+        let ampL = 0, ampR = 0;
+
+        for (const ev of S4_WAVE_EVENTS) {
+          const dt = f - ev.f0;
+          if (dt >= 0 && dt <= 26) {
+            const waveCenter = dt / 17.5;
+            const isWhoosh = ev.f0 === 432 || ev.f0 === 440 || ev.f0 === 482 || ev.f0 === 516;
+            const sigma = isWhoosh ? 0.28 : 0.13;
+            const wL = ev.amp * clamp01(0.62 - ev.pan * 0.52);
+            const wR = ev.amp * clamp01(0.62 + ev.pan * 0.52);
+            const gL = Math.exp(-Math.pow((dL - waveCenter) / sigma, 2));
+            const gR = Math.exp(-Math.pow((dR - waveCenter) / sigma, 2));
+            ampL += wL * gL;
+            ampR += wR * gR;
+          }
+        }
+        const hL = Math.min(22, 2 + 19 * ampL);
+        const hR = Math.min(22, 2 + 19 * ampR);
+        stLeftBars[i].style.height = `${hL.toFixed(1)}px`;
+        stLeftBars[i].style.opacity = hL > 2.8 ? '1' : '0.28';
+        stRightBars[i].style.height = `${hR.toFixed(1)}px`;
+        stRightBars[i].style.opacity = hR > 2.8 ? '1' : '0.28';
+      }
+
+      if (f >= 389) {
+        phase = f < 398 ? 'radar_puck_bloom_center' : f < 532 ? 'smooth_bezier_spatial_orbit' : 'radar_puck_collapse';
+        tags = f < 532 ? ['measured_bezier_curve', 'outward_traveling_stereo_packets'] : ['puck_pinpoint_collapse'];
+        geo = `puck (${gx.toFixed(1)},${gy.toFixed(1)}) · spd:${puckSpeed.toFixed(1)}`;
+      }
+    }
+
+    // ---------------- SCENE 5 & 6 (540..809) — Exact Upward Lifts & Collapse ----------------
+    if (f >= 540) {
+      activeSceneIdx = f <= 681 ? 4 : 5;
+      elCursor.style.width = '22px';
+      elCursor.style.height = '22px';
+
+      const pillExpand = easeOutCubic(prog(f, 570, 581));
+      const fadeOthers = easeOutCubic(prog(f, 675, 681));
+
+      // Frameworks enter with upward lift (+10px -> 0) and then lift UP from 178.5 -> 109.0 + scale 1.0 -> 0.87!
+      const fwY = lerp(178.5, 109.0, pillExpand);
+      const fwScale = lerp(1.0, 0.87, pillExpand);
+      fwContainer.style.top = `${fwY.toFixed(1)}px`;
+      fwContainer.style.transform = `translate(-50%, -50%) scale(${fwScale.toFixed(3)})`;
+      fwContainer.style.opacity = 1 - fadeOthers;
+      fwEls.forEach(item => {
+        const p = easeOutCubic(prog(f, 542 + item.idx * 3, 547 + item.idx * 3));
+        item.el.style.opacity = p;
+        item.el.style.transform = `translateY(${lerp(9, 0, p).toFixed(1)}px)`;
+      });
+
+      // Value props stagger in with individual upward lift (+10px -> 0) at y=256!
+      elS5Val.style.top = '256px';
+      elS5Val.style.opacity = 1 - fadeOthers;
+      const pFree = easeOutCubic(prog(f, 626, 633));
+      const pOss = easeOutCubic(prog(f, 636, 643));
+      const pWeb = easeOutCubic(prog(f, 648, 655));
+      elVpFree.style.opacity = pFree; elVpFree.style.transform = `translateY(${lerp(10, 0, pFree).toFixed(1)}px)`;
+      elVpOss.style.opacity = pOss; elVpOss.style.transform = `translateY(${lerp(10, 0, pOss).toFixed(1)}px)`;
+      elVpWeb.style.opacity = pWeb; elVpWeb.style.transform = `translateY(${lerp(10, 0, pWeb).toFixed(1)}px)`;
+
+      // NPM pill rises subtly as it expands (192 -> 181.5), then collapses & lifts to 62x62 @ y=141.0!
+      const collapseP = easeInOutCubic(prog(f, 682, 694));
+      const wordP = easeOutCubic(prog(f, 701, 710));
+      const tagP = easeOutCubic(prog(f, 722, 732));
+      const urlP = easeOutCubic(prog(f, 750, 758));
+
+      const pw = f < 682 ? lerp(32, 390, pillExpand) : lerp(390, 62, collapseP);
+      const ph = f < 682 ? lerp(46, 58, pillExpand) : lerp(58, 62, collapseP);
+      const pr = f < 682 ? 15 : lerp(15, 17, collapseP);
+      const px = f < 682 ? 320 : lerp(320, 256.5, wordP);
+      const py = f < 682 ? lerp(194, 181.5, pillExpand) : lerp(181.5, 141.0, collapseP);
+      const pbg = f < 682 ? '#fafafa' : lerpHex('#d4d4d4', '#111111', collapseP);
+      const pborder = f < 682 ? '#e5e5e5' : lerpHex('#d4d4d4', '#111111', collapseP);
+
+      elS56Pill.style.opacity = pillExpand;
+      elS56Pill.style.left = `${px.toFixed(1)}px`; elS56Pill.style.top = `${py.toFixed(1)}px`;
+      elS56Pill.style.width = `${pw.toFixed(1)}px`; elS56Pill.style.height = `${ph.toFixed(1)}px`;
+      elS56Pill.style.borderRadius = `${pr.toFixed(1)}px`;
+      elS56Pill.style.background = pbg; elS56Pill.style.borderColor = pborder;
+      elS56Pill.style.padding = f < 682 ? '0 12px 0 20px' : '0px';
+
+      elS5CmdInner.style.opacity = easeOutCubic(prog(f, 576, 582)) * (1 - fadeOthers);
+      const copied = f >= 610;
+      elS5CopyBtn.style.background = copied ? '#111111' : 'transparent';
+      elS5CopyBtn.innerHTML = copied ? CHECK_SVG : COPY_SVG;
+      elS5CopyBtn.style.transform = copied ? `scale(${lerp(1.2, 1, easeOutCubic(prog(f, 610, 616)))})` : 'scale(1)';
+
+      if (f >= 588 && f <= 620) {
+        const ce = easeOutCubic(prog(f, 588, 597));
+        const cx = easeOutCubic(prog(f, 613, 620));
+        elCursor.style.opacity = ce * (1 - cx);
+        elCursor.style.left = `${lerp(508, 480, ce) + lerp(0, 16, cx)}px`;
+        elCursor.style.top = `${lerp(218, 186, ce) + lerp(0, 20, cx)}px`;
+        elCursor.style.transform = `scale(${f >= 608 && f <= 611 ? 0.86 : 1})`;
+      }
+
+      elS6IconBars.style.opacity = f >= 694 ? 1 : 0;
+      elLb1.style.transform = `scaleY(${clamp01(easeOutBack(prog(f, 694, 699), 1.2)).toFixed(3)})`;
+      elLb2.style.transform = `scaleY(${clamp01(easeOutBack(prog(f, 695.5, 700.5), 1.2)).toFixed(3)})`;
+      const b3 = clamp01(easeOutBack(prog(f, 697, 702), 1.2));
+      elLb3a.style.transform = `scale(${b3.toFixed(3)})`;
+      elLb3b.style.transform = `scaleY(${b3.toFixed(3)})`;
+
+      elS6Word.style.opacity = wordP; elS6Word.style.left = `${lerp(340, 360, wordP)}px`; elS6Word.style.top = '141px';
+      elS6Tag.style.opacity = tagP; elS6Tag.style.top = `${lerp(230, 220.5, tagP)}px`;
+      elS6Url.style.opacity = urlP; elS6Url.style.top = `${lerp(270, 261, urlP)}px`;
+
+      if (f < 570) { phase = 'frameworks_lift_stagger'; tags = ['stagger_upward_lift']; }
+      else if (f < 588) { phase = 'npm_pill_lift_&_push'; tags = ['pill_lift_expand', 'frameworks_push_up_&_scale_0.87']; }
+      else if (f < 624) { phase = 'copy_click_icon_morph'; tags = ['copy_to_check_circle_morph']; }
+      else if (f < 682) { phase = 'value_props_upward_lift'; tags = ['stagger_upward_lift']; }
+      else if (f < 694) { phase = 'pill_collapse_to_app_icon'; tags = ['collapse_390x58_to_62x62', 'rise_to_y141']; }
+      else if (f < 722) { phase = 'wordmark_horizontal_push'; tags = ['horizontal_push_x320_to_256']; }
+      else { phase = 'final_lockup_reveal_&_hold'; tags = ['tagline_lift_y220', 'url_lift_y261']; }
+      geo = `pill/icon ${pw.toFixed(0)}×${ph.toFixed(0)} · (${px.toFixed(0)},${py.toFixed(0)})`;
+    }
+
+    frameSlider.value = f;
+    frameReadout.textContent = `f${String(f).padStart(3,'0')} / 809 · ${(f/30).toFixed(2)}s`;
+    hudPhase.textContent = phase;
+    hudTagList.innerHTML = tags.map(t => `<span class="hud-tag">${t}</span>`).join('');
+    hudGeo.textContent = geo;
+    scenePills.forEach((p, idx) => p.classList.toggle('active', idx === activeSceneIdx));
+  }
+
+  window.renderFrame = renderFrame;
+
+  const stageFrame = document.getElementById('stageFrame');
+  const stageEl = document.getElementById('stage');
+  function fitStage() { stageEl.style.transform = `scale(${stageFrame.clientWidth / 640})`; }
+  new ResizeObserver(fitStage).observe(stageFrame);
+  fitStage();
+
+  let currentFrame = 0, playing = true, speed = 1.0, lastTs = null;
+  const params = new URLSearchParams(location.search);
+  if (params.has('frame')) {
+    currentFrame = Number(params.get('frame')) || 0;
+    playing = false;
+  }
+
+  const btnPlay = document.getElementById('btnPlay');
+  const btnPrev = document.getElementById('btnPrev');
+  const btnNext = document.getElementById('btnNext');
+  const btnSpeed = document.getElementById('btnSpeed');
+  const btnAudio = document.getElementById('btnAudio');
+
+  function setPlaying(val) { playing = val; btnPlay.textContent = playing ? '⏸ Pause' : '▶ Play'; lastTs = null; }
+  btnPlay.addEventListener('click', () => { ensureAudio(); setPlaying(!playing); });
+  btnPrev.addEventListener('click', () => { setPlaying(false); currentFrame = Math.max(0, Math.floor(currentFrame) - 1); renderFrame(currentFrame); });
+  btnNext.addEventListener('click', () => { setPlaying(false); currentFrame = Math.min(809, Math.floor(currentFrame) + 1); renderFrame(currentFrame); });
+  btnSpeed.addEventListener('click', () => { speed = speed === 1.0 ? 0.5 : speed === 0.5 ? 0.25 : 1.0; btnSpeed.textContent = `${speed.toFixed(speed === 0.25 ? 2 : 1)}×`; });
+  btnAudio.addEventListener('click', () => { audioEnabled = !audioEnabled; btnAudio.textContent = audioEnabled ? '🔊 Audio On' : '🔇 Muted'; if (audioEnabled) ensureAudio(); });
+  frameSlider.addEventListener('input', e => { setPlaying(false); currentFrame = Number(e.target.value); renderFrame(currentFrame); });
+  scenePills.forEach(pill => pill.addEventListener('click', () => { ensureAudio(); currentFrame = Number(pill.dataset.frame); renderFrame(currentFrame); }));
+  window.addEventListener('keydown', e => {
+    if (e.code === 'Space') { e.preventDefault(); ensureAudio(); setPlaying(!playing); }
+    else if (e.code === 'ArrowRight') { setPlaying(false); currentFrame = Math.min(809, Math.floor(currentFrame) + 1); renderFrame(currentFrame); }
+    else if (e.code === 'ArrowLeft') { setPlaying(false); currentFrame = Math.max(0, Math.floor(currentFrame) - 1); renderFrame(currentFrame); }
+  });
+
+  function tick(ts) {
+    if (playing) {
+      if (lastTs !== null) {
+        const dt = (ts - lastTs) / 1000;
+        const prevInt = Math.floor(currentFrame);
+        currentFrame += dt * 30 * speed;
+        if (currentFrame >= 810) currentFrame = 0;
+        const nextInt = Math.floor(currentFrame);
+        if (nextInt !== prevInt) triggerFrameAudio(nextInt);
+      }
+      lastTs = ts;
+      renderFrame(currentFrame);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  renderFrame(currentFrame);
+  btnPlay.textContent = playing ? '⏸ Pause' : '▶ Play';
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

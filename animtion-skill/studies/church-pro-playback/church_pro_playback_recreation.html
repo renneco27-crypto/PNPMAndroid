@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Church Pro Playback — Video-to-HTML Showreel Study (540f @ 30fps)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh; background: #0a0b0e; color: #f4f4f5;
+      font-family: 'Inter', sans-serif;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 18px; gap: 12px; -webkit-font-smoothing: antialiased;
+    }
+    .hdr { width: 100%; max-width: 960px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 13px; }
+    .pills { display: flex; gap: 5px; flex-wrap: wrap; }
+    .pill { background: #16181f; color: #9ca3af; border: 1px solid #262936; border-radius: 6px; padding: 4px 9px; font-size: 11px; font-weight: 600; cursor: pointer; }
+    .pill.active { background: #F04E45; color: #fff; border-color: #F04E45; }
+    .stage-wrap {
+      width: 100%; max-width: 960px; aspect-ratio: 16/9; border-radius: 14px; overflow: hidden;
+      position: relative; box-shadow: 0 24px 70px rgba(0,0,0,0.65); background: #0A143C;
+    }
+    #stage { width: 640px; height: 360px; position: absolute; top: 0; left: 0; transform-origin: top left; overflow: hidden; background: #0A143C; }
+    .sc { position: absolute; inset: 0; }
+
+    /* S1 Countdown Pullback */
+    #s1 { background: radial-gradient(circle at 50% 45%, #122469, #070D26); display: flex; align-items: center; justify-content: center; }
+    #s1-card { text-align: center; transform-origin: center; }
+    #s1-lbl { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; font-weight: 800; letter-spacing: 0.08em; color: #93c5fd; }
+    #s1-clk { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 72px; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; letter-spacing: -0.04em; }
+
+    /* S2 Red Marquee + 3D Icon Flip */
+    #s2 { background: linear-gradient(180deg, #F55B52, #DC3E35); perspective: 900px; }
+    .mq-row { position: absolute; left: -60px; white-space: nowrap; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 54px; font-weight: 800; color: transparent; -webkit-text-stroke: 1.5px rgba(255,255,255,0.22); }
+    #s2-icon {
+      position: absolute; left: 320px; top: 180px; width: 92px; height: 92px; border-radius: 22px;
+      background: #111216; border: 2px solid rgba(255,255,255,0.18);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 18px 44px rgba(0,0,0,0.38);
+    }
+
+    /* S3 Giant Search -> Verse */
+    #s3 { background: radial-gradient(circle at 30% 70%, rgba(244,201,93,0.18), #0B0C10 65%); }
+    #s3-bar {
+      position: absolute; left: 320px; top: 180px; transform: translate(-50%,-50%);
+      width: 520px; height: 86px; border-radius: 14px; border: 2px solid #F4C95D;
+      background: rgba(15,16,20,0.92); display: flex; align-items: center; padding: 0 24px;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 52px; font-weight: 800; color: #fff;
+    }
+    #s3-verse { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 28px; }
+
+    /* S4 3D Multi-Screen Passthrough + One Button */
+    #s4 { background: #090B10; perspective: 1000px; }
+    #s4-h { position: absolute; left: 320px; bottom: 22px; transform: translateX(-50%); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 26px; font-weight: 800; color: #fff; white-space: nowrap; z-index: 20; }
+    .scr-div {
+      position: absolute; border-radius: 10px; border: 1.5px solid rgba(255,255,255,0.18);
+      background: linear-gradient(135deg, #25194A, #121526); padding: 10px;
+      display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+      color: #fff; font-size: 10px; font-weight: 700; box-shadow: 0 16px 36px rgba(0,0,0,0.5);
+      transition: background 0.25s, border-color 0.25s;
+    }
+    .scr-div.sermon { background: linear-gradient(135deg, #103A2A, #0B1B18); border-color: #2BB673; }
+    #s4-btn {
+      position: absolute; left: 320px; top: 180px; transform: translate(-50%,-50%);
+      width: 112px; height: 112px; border-radius: 18px; background: #2BB673; color: #fff;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 19px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center; z-index: 15;
+      box-shadow: 0 14px 36px rgba(43,182,115,0.45);
+    }
+
+    /* S5 Stream Deck + Phone */
+    #s5 { background: #0B0D12; }
+    #s5-deck { position: absolute; left: 48px; top: 116px; display: grid; grid-template-columns: repeat(5, 62px); grid-template-rows: repeat(2, 62px); gap: 8px; }
+    .dk-key { border-radius: 11px; display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 700; color: #fff; text-align: center; padding: 4px; }
+    #s5-phone {
+      position: absolute; right: 56px; top: 68px; width: 122px; height: 224px; border-radius: 22px;
+      background: #14161D; border: 3px solid #2C303F; padding: 16px 10px;
+      display: flex; flex-direction: column; gap: 8px; box-shadow: 0 18px 44px rgba(0,0,0,0.55);
+    }
+
+    /* S6 Bento 8-Card Spotlight */
+    #s6 { background: #090A0E; }
+    #s6-grid { position: absolute; inset: 22px; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(2, 1fr); gap: 10px; }
+    .bento {
+      background: #12141B; border: 1px solid #242836; border-radius: 12px; padding: 12px;
+      display: flex; flex-direction: column; gap: 5px; transition: border-color 0.15s, background 0.15s;
+    }
+    .bento.lit { background: linear-gradient(180deg, rgba(244,201,93,0.22), #151720); border-color: #F4C95D; }
+    .bento h4 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; font-weight: 800; color: #fff; }
+    .bento p { font-size: 8.5px; color: #9ca3af; line-height: 1.45; }
+
+    /* S7 Final CTA */
+    #s7 { background: radial-gradient(circle at 50% 45%, rgba(240,78,69,0.22), #0A0B0E 65%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+    #s7-cta { padding: 10px 24px; border-radius: 99px; background: #F04E45; color: #fff; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 800; box-shadow: 0 0 28px rgba(240,78,69,0.55); }
+
+    .ctrl { width: 100%; max-width: 960px; background: #13151b; border: 1px solid #262936; border-radius: 12px; padding: 10px 14px; display: flex; align-items: center; gap: 10px; }
+    .btn { background: #1e222d; color: #fff; border: 1px solid #303547; border-radius: 7px; padding: 5px 11px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .btn.pri { background: #F04E45; color: #fff; border-color: #F04E45; }
+    #slider { flex: 1; accent-color: #F04E45; }
+    #readout { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #d4d4d8; min-width: 118px; text-align: right; }
+  </style>
+</head>
+<body>
+  <div class="hdr">
+    <strong>Church Pro Playback — Video-to-HTML Showreel Study (540f @ 30fps)</strong>
+    <div class="pills" id="pills">
+      <button class="pill active" data-f="20">S1 Pullback</button>
+      <button class="pill" data-f="100">S2 3D Flip</button>
+      <button class="pill" data-f="198">S3 Search</button>
+      <button class="pill" data-f="285">S4 3D Passthrough</button>
+      <button class="pill" data-f="355">S5 Deck+Phone</button>
+      <button class="pill" data-f="435">S6 Bento</button>
+      <button class="pill" data-f="510">S7 CTA</button>
+    </div>
+  </div>
+  <div class="stage-wrap" id="stageFrame">
+    <div id="stage">
+      <div class="sc" id="s1"><div id="s1-card"><div id="s1-lbl">SUNDAY SERVICE</div><div id="s1-clk">09:59:54</div></div></div>
+      <div class="sc" id="s2">
+        <div class="mq-row" id="mq1" style="top:18px;">SONGS SCRIPTURE CONTROL MEDIA SHOW SONGS SCRIPTURE</div>
+        <div class="mq-row" id="mq2" style="top:140px;">LIVE DISPLAY STREAM STAGE DECK REMOTE LIVE DISPLAY</div>
+        <div class="mq-row" id="mq3" style="top:262px;">PRESENTATIONS WORSHIP TIMERS CUES PRESENTATIONS</div>
+        <div id="s2-icon"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 13h6"/><polygon points="15 12 19 14.5 15 17" fill="#F04E45" stroke="none"/></svg></div>
+      </div>
+      <div class="sc" id="s3">
+        <div id="s3-bar"><span id="s3-typed"></span><span style="color:#F4C95D;">|</span></div>
+        <div id="s3-verse">
+          <div style="font-size:15px;font-weight:800;color:#fff;letter-spacing:0.06em;">FOR GOD SO</div>
+          <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:66px;font-weight:800;color:#F4C95D;line-height:0.92;">LOVED</div>
+          <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:32px;font-weight:800;color:#fff;">THE WORLD,</div>
+          <div style="font-size:12px;color:#d4d4d8;margin-top:8px;">that he gave his only begotten Son · EVERLASTING LIFE.</div>
+        </div>
+      </div>
+      <div class="sc" id="s4">
+        <div class="scr-div" id="sd0" style="left:48px;top:46px;width:136px;height:82px;">TV DISPLAY</div>
+        <div class="scr-div" id="sd1" style="left:214px;top:36px;width:212px;height:112px;">LED WALL · MAIN</div>
+        <div class="scr-div" id="sd2" style="right:48px;top:46px;width:136px;height:82px;">BROWSER OUT</div>
+        <div class="scr-div" id="sd3" style="left:76px;top:198px;width:158px;height:88px;">STAGE DISPLAY · 24:59</div>
+        <div class="scr-div" id="sd4" style="right:76px;top:198px;width:158px;height:88px;">LIVE STREAM · NDI</div>
+        <div id="s4-btn">Sermon</div>
+        <div id="s4-h">One button. Changes them all.</div>
+      </div>
+      <div class="sc" id="s5">
+        <div style="position:absolute;left:48px;top:64px;font-family:'Plus Jakarta Sans',sans-serif;font-size:28px;font-weight:800;">Deck &amp; Phone</div>
+        <div id="s5-deck"></div>
+        <div id="s5-phone">
+          <div style="font-size:10px;font-weight:800;color:#F04E45;">LIVE REMOTE</div>
+          <div style="height:68px;border-radius:10px;background:linear-gradient(135deg,#3b1d6a,#1a1033);"></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+            <div style="height:36px;border-radius:8px;background:#2BB673;"></div>
+            <div style="height:36px;border-radius:8px;background:#3B82F6;"></div>
+            <div style="height:36px;border-radius:8px;background:#F04E45;"></div>
+            <div style="height:36px;border-radius:8px;background:#A855F7;"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sc" id="s6"><div id="s6-grid"></div></div>
+      <div class="sc" id="s7">
+        <div style="width:62px;height:62px;border-radius:16px;background:#111216;border:1.5px solid rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 13h6"/><polygon points="15 12 19 14.5 15 17" fill="#F04E45" stroke="none"/></svg>
+        </div>
+        <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:34px;font-weight:800;letter-spacing:-0.03em;">Church Pro Playback</div>
+        <div style="font-size:12px;color:#9ca3af;">Every part of your service, in one app.</div>
+        <div id="s7-cta">▶ Get started now</div>
+      </div>
+    </div>
+  </div>
+  <div class="ctrl">
+    <button class="btn pri" id="btnPlay">⏸ Pause</button>
+    <input type="range" id="slider" min="0" max="539" value="0" />
+    <span id="readout">f000 / 539 · 0.00s</span>
+  </div>
+<script>
+(() => {
+  const clamp01 = v => Math.max(0, Math.min(1, v));
+  const prog = (f, a, b) => clamp01((f - a) / Math.max(1, b - a));
+  const eOut = t => 1 - Math.pow(1 - clamp01(t), 3);
+  const lerp = (a, b, t) => a + (b - a) * t;
+
+  const deck = document.getElementById('s5-deck');
+  const keys = [['Start worship','#3B82F6'],['Sermon begins','#2BB673'],['Worship','#38BDF8'],['Sermon','#22C55E'],['Closing song','#EC4899'],['Prev slide','#2563EB'],['Next slide','#0EA5E9'],['Black screens','#F97316'],['Timer start','#8B5CF6'],['Fail Safe','#6366F1']];
+  keys.forEach(([lbl, col]) => { const d = document.createElement('div'); d.className = 'dk-key'; d.style.background = col; d.textContent = lbl; deck.appendChild(d); });
+
+  const bGrid = document.getElementById('s6-grid');
+  const bCards = [
+    ['Live show', 'Service program · Countdown timers · Fail-safe'],
+    ['Songs', 'Chords & transpose · Arrangements · Lines before/after'],
+    ['Scripture', 'Type a verse, send it live · Two translations'],
+    ['Media', 'Video & picture backgrounds · Audio player'],
+    ['Presentations', 'PowerPoint with animations · PDF slides'],
+    ['Screens', 'NDI & OMT outputs · Stage displays · Lower thirds'],
+    ['Control', 'Deck controls · MIDI, OSC & Phone remote'],
+    ['Team', 'Recording & snapshots · Guided help'],
+  ];
+  const bEls = bCards.map(([h, p]) => { const d = document.createElement('div'); d.className = 'bento'; d.innerHTML = `<h4>${h}</h4><p>${p}</p>`; bGrid.appendChild(d); return d; });
+
+  const scs = [1,2,3,4,5,6,7].map(i => document.getElementById('s' + i));
+  const sds = [0,1,2,3,4].map(i => document.getElementById('sd' + i));
+  const pills = [...document.querySelectorAll('.pill')];
+
+  function renderFrame(f) {
+    f = Math.max(0, Math.min(539, Math.round(f)));
+    let act = 0;
+    if (f <= 74) act = 0; else if (f <= 149) act = 1; else if (f <= 229) act = 2;
+    else if (f <= 329) act = 3; else if (f <= 399) act = 4; else if (f <= 479) act = 5; else act = 6;
+    scs.forEach((el, i) => el.style.display = i === act ? (i === 0 || i === 6 ? 'flex' : 'block') : 'none');
+
+    if (act === 0) {
+      const p = eOut(prog(f, 0, 68));
+      document.getElementById('s1-clk').textContent = `09:59:${54 + Math.min(5, Math.floor(f / 14))}`;
+      document.getElementById('s1-card').style.transform = `scale(${lerp(2.3, 0.92, p).toFixed(3)})`;
+    } else if (act === 1) {
+      const p = eOut(prog(f, 75, 108));
+      const dx = (f - 75) * 2.4;
+      document.getElementById('mq1').style.transform = `translateX(${-dx}px)`;
+      document.getElementById('mq2').style.transform = `translateX(${dx - 160}px)`;
+      document.getElementById('mq3').style.transform = `translateX(${-dx * 0.8}px)`;
+      document.getElementById('s2-icon').style.transform = `translate(-50%,-50%) rotateY(${lerp(180, 0, p).toFixed(1)}deg) scale(${lerp(0.6, 1, p).toFixed(3)})`;
+    } else if (act === 2) {
+      const showVerse = f >= 188;
+      document.getElementById('s3-bar').style.display = showVerse ? 'none' : 'flex';
+      document.getElementById('s3-verse').style.display = showVerse ? 'flex' : 'none';
+      document.getElementById('s3-typed').textContent = 'John 3:16'.slice(0, Math.floor(prog(f, 152, 182) * 9));
+      document.getElementById('s3-verse').style.transform = `scale(${lerp(0.88, 1, eOut(prog(f, 188, 204))).toFixed(3)})`;
+    } else if (act === 3) {
+      // 3D passthrough of square/screen divs synced by one green Sermon button!
+      const pass = eOut(prog(f, 230, 265));
+      const clicked = f >= 278;
+      sds.forEach((d, i) => {
+        const z = lerp(-260 + i * 30, 0, pass);
+        d.style.transform = `translateZ(${z.toFixed(1)}px) rotateY(${(i - 2) * 6}deg)`;
+        d.classList.toggle('sermon', clicked);
+      });
+      const bScale = (f >= 275 && f <= 283) ? 0.9 : lerp(0.4, 1, eOut(prog(f, 248, 266)));
+      document.getElementById('s4-btn').style.transform = `translate(-50%,-50%) scale(${bScale.toFixed(3)})`;
+      document.getElementById('s4-h').textContent = clicked ? 'Changes them all.' : 'One button.';
+    } else if (act === 4) {
+      const p = eOut(prog(f, 330, 354));
+      document.getElementById('s5-phone').style.transform = `translateY(${lerp(80, 0, p).toFixed(1)}px)`;
+    } else if (act === 5) {
+      const litIdx = Math.min(7, Math.floor((f - 400) / 10));
+      bEls.forEach((el, i) => {
+        const p = eOut(prog(f, 400 + i * 2, 412 + i * 2));
+        el.style.opacity = p;
+        el.style.transform = `translateY(${lerp(18, 0, p).toFixed(1)}px)`;
+        el.classList.toggle('lit', i === litIdx);
+      });
+    } else {
+      const p = eOut(prog(f, 480, 502));
+      document.getElementById('s7-cta').style.transform = `scale(${lerp(0.85, 1, p).toFixed(3)})`;
+    }
+
+    document.getElementById('slider').value = f;
+    document.getElementById('readout').textContent = `f${String(f).padStart(3,'0')} / 539 · ${(f/30).toFixed(2)}s`;
+    pills.forEach((p, i) => p.classList.toggle('active', i === act));
+  }
+  window.renderFrame = renderFrame;
+
+  const sf = document.getElementById('stageFrame'), st = document.getElementById('stage');
+  new ResizeObserver(() => st.style.transform = `scale(${sf.clientWidth / 640})`).observe(sf);
+  st.style.transform = `scale(${sf.clientWidth / 640})`;
+
+  let cur = 0, playing = true, last = null;
+  const params = new URLSearchParams(location.search);
+  if (params.has('frame')) { cur = Number(params.get('frame')) || 0; playing = false; }
+  const btn = document.getElementById('btnPlay');
+  btn.onclick = () => { playing = !playing; btn.textContent = playing ? '⏸ Pause' : '▶ Play'; last = null; };
+  document.getElementById('slider').oninput = e => { playing = false; btn.textContent = '▶ Play'; cur = Number(e.target.value); renderFrame(cur); };
+  pills.forEach(p => p.onclick = () => { cur = Number(p.dataset.f); renderFrame(cur); });
+  function tick(ts) {
+    if (playing) { if (last !== null) { cur = (cur + ((ts - last)/1000) * 30) % 540; } last = ts; renderFrame(cur); }
+    requestAnimationFrame(tick);
+  }
+  renderFrame(cur); requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

@@ -39,9 +39,28 @@ flowchart TD
 | :--- | :--- |
 | **[`pnpm-android-skill`](./pnpm-android-skill)** | **Flagship**: Standalone Next.js 15 + Capacitor 8 Android architecture, Median.co specs, offline Java routing, Serwist caching, receiver-only security, and 22 field-tested bug fixes. |
 | **[`anti-slopSkill`](./anti-slopSkill)** | Strict UI/UX design laws: tactile PBT keycaps, zero emoji slop, responsive typography, WCAG AA contrast ($CR \ge 4.5:1$), and visual hierarchy. |
-| **[`animtion-skill`](./animtion-skill)** | High-performance 60fps web motion: GSAP core choreography, spring physics, scroll triggers, and Web Audio API synthetic tactile sounds (`soundcn`). |
+| **[`animtion-skill`](./animtion-skill)** | High-performance 60fps web motion: GSAP core choreography, spring physics, scroll triggers, `motion_catalog.json` inspiration library, and video-to-HTML studies. |
 | **[`spatial-inspector-skill`](./spatial-inspector-skill)** | Live 3D stacking context inspection, physical hit-testing audits, occluded button detection, and collision heatmaps. |
 | **[`frontier-ai-stack`](./frontier-ai-stack)** | Unified frontier intelligence router: Graphify AST knowledge graphs, BM25, DSPy prompt optimization, and PySlick reasoning. |
+| **[`ui-reconstruct`](./ui-reconstruct)** | Pixel-accurate UI screenshot & video-to-HTML reconstruction with multi-screen dissection, 4x shape tracing, and 50% opacity onion-skin QA. |
+| **[`kinetic-promo-director`](./kinetic-promo-director)** | Directs original kinetic product launch films in HTML/CSS/JS with real screenshots, Edge Neural narration, web-sourced music/foley, and cinema-padded 1080p MP4 export. |
+| **[`animation-fidelity`](./animation-fidelity)** | Enforces strict fidelity to existing animation code and reference videos without inventing new choreography. |
+| **[`craft-principles`](./craft-principles)** | Unified software engineering principles (KISS, DRY, SOLID, parent-first root fixes), 30 anti-AI-design-slop rules, and 20 Laws of UX. |
+| **[`progressive-disclosure`](./progressive-disclosure)** | Progressive disclosure & minimalism UI/UX audit using 20 reveal patterns to prevent cognitive overload. |
+| **[`always-use-pnpm`](./always-use-pnpm)** | Enforces `pnpm` over `npm`/`yarn` across all JS/TS installs, scripts, and dev servers. |
+| **[`antigravity-skill-router`](./antigravity-skill-router)** | Master cluster router for mounted Antigravity + Gemini skills without context bloat. |
+| **[`client-audit`](./client-audit)** | Scrapes Antigravity transcripts & Git history to produce client-ready `.docx` technical audits, presentation scripts, and formula-driven `.xlsx` workbooks. |
+| **[`web-security-audit`](./web-security-audit)** | Full-stack web, mobile APK, and Supabase security audit (geo-lock kill-switches, webhook anti-bypass, receiver-only `.env`, RLS rate limits). |
+| **[`emergent-unpack`](./emergent-unpack)** | Unpacks, validates, edits, and repacks multi-MB single-file HTML exports from Emergent or StylePeek without context bloat. |
+| **[`glb-3d-rag`](./glb-3d-rag)** | Low-token 3D GLB/glTF inspection, 3D-RAG asset-manifest indexing, UV texturing, material swapping, and compression. |
+| **[`blender-3d-human-api`](./blender-3d-human-api)** | Zero-API-key Blender & 3D asset sourcing workflow using Poly Haven CC0, `bpy`, and Human-as-API prompts. |
+| **[`segment-anything`](./segment-anything)** | Zero-shot image segmentation, cutout generation, spatial landmark mapping, and negative-space detection with SAM / MobileSAM / SAM 2. |
+| **[`neural-math-animator`](./neural-math-animator)** | MathBERT + PyTorch Scene Compiler + Cleanlab + Flan-T5 pipeline for zero-popping interactive SVG STEM/CET animations. |
+| **[`cybertutor`](./cybertutor)** | Cybersecurity, CTF & hardware lab mentor grounded in TCM Security's 15-Hour Ethical Hacking curriculum and mobile forensics. |
+| **[`awesome-ctf`](./awesome-ctf)** | Capture The Flag toolkit & cheatsheet navigator for crypto, stego, forensics, reversing, pwn, and web. |
+| **[`obsigravity`](./obsigravity)** | Generates interconnected Obsidian Second Brain `.canvas` mindmaps and visual knowledge graphs from notes and codebases. |
+| **[`pyslick`](./pyslick)** | Consults Gemini 4 Argon via PySlick CLI for high-reasoning tasks and zero-scan AST call-graph navigation. |
+| **[`sheet-doc-organizer`](./sheet-doc-organizer)** | Turns uploaded screenshots, notes, tables, or links into organized Google Sheets and Google Docs. |
 
 ---
 
