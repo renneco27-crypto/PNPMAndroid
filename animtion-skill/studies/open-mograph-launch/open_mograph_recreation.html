@@ -28,20 +28,26 @@
     .lime-bg { background: linear-gradient(135deg, #D9FD9E 0%, #B7F464 100%); color: #0A140D; }
 
     /* Scene 1 */
-    #s1-brand { position: absolute; left: 42px; top: 76px; display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 700; color: #ffffff; letter-spacing: -0.02em; }
-    #s1-h1 { position: absolute; left: 42px; top: 120px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 46px; font-weight: 800; line-height: 1.07; letter-spacing: -0.04em; color: #fff; }
-    #s1-h1 .lime { color: #A6F750; }
+    #s1-brand { position: absolute; left: 44px; top: 88px; display: flex; align-items: center; gap: 10px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; font-weight: 700; color: #ffffff; letter-spacing: -0.025em; }
+    #s1-h1 { position: absolute; left: 44px; top: 138px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 50px; font-weight: 700; line-height: 1.06; letter-spacing: -0.035em; color: #fff; }
+    #s1-line1 { display: block; overflow: hidden; }
+    #s1-line2 { display: block; color: #B4FA42; overflow: hidden; }
+    #s1-wipe-line { position: absolute; left: 0; top: 186px; width: 640px; height: 1.5px; background: linear-gradient(90deg, transparent, rgba(180,250,66,0.65), transparent); opacity: 0; }
 
-    /* Scene 2 Prompt Bar */
+    /* Scene 2 Prompt Bar — 3D perspective tilt + glowing lime caret */
+    #s2 { perspective: 900px; }
     #s2-bar {
-      position: absolute; left: 320px; top: 184px; transform: translate(-50%,-50%);
-      width: 506px; height: 68px; border-radius: 99px;
-      background: rgba(14, 28, 19, 0.88); border: 1.5px solid rgba(198,249,125,0.42);
-      display: flex; align-items: center; padding: 0 11px 0 22px; gap: 14px;
-      box-shadow: 0 14px 40px rgba(0,0,0,0.48);
+      position: absolute; left: 320px; top: 184px;
+      width: 516px; height: 78px; border-radius: 99px;
+      background: linear-gradient(135deg, rgba(18, 36, 24, 0.92), rgba(10, 22, 15, 0.94));
+      border: 1.5px solid rgba(255,255,255,0.28);
+      display: flex; align-items: center; padding: 0 12px 0 24px; gap: 16px;
+      box-shadow: 0 20px 52px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.18);
+      transform-origin: center;
     }
-    #s2-txt { flex: 1; font-size: 24px; font-weight: 500; color: #fff; white-space: nowrap; letter-spacing: -0.02em; }
-    #s2-send { width: 46px; height: 46px; border-radius: 50%; background: #A6F750; color: #06110A; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 22px; flex-shrink: 0; }
+    #s2-txt-wrap { flex: 1; display: flex; align-items: center; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 32px; font-weight: 600; color: #fff; white-space: nowrap; letter-spacing: -0.025em; }
+    #s2-caret { display: inline-block; width: 2.5px; height: 34px; background: #B4FA42; margin-left: 2px; border-radius: 2px; box-shadow: 0 0 10px rgba(180,250,66,0.9); }
+    #s2-send { width: 54px; height: 54px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #D9FD9E, #9DF236); color: #06110A; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 0 22px rgba(180,250,66,0.45); }
 
     /* Scene 3 3D Animation */
     #s3-txt { position: absolute; left: 42px; top: 108px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; color: #0A140D; line-height: 0.96; letter-spacing: -0.04em; }
@@ -60,13 +66,14 @@
     .solid-w { color: #ffffff; }
     .solid-l { color: #A6F750; }
 
-    /* Scene 5 UI Morphs */
-    #s5-h { position: absolute; left: 320px; top: 98px; transform: translate(-50%,-50%); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 40px; font-weight: 800; color: #0A140D; letter-spacing: -0.035em; }
+    /* Scene 5 UI Morphs + 12-Ray Starburst Checkmark */
+    #s5-h { position: absolute; left: 320px; top: 88px; transform: translate(-50%,-50%); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 46px; font-weight: 800; color: #0A140D; letter-spacing: -0.04em; }
+    #s5-burst { position: absolute; left: 320px; top: 214px; transform: translate(-50%,-50%); pointer-events: none; z-index: 3; }
     #s5-btn {
-      position: absolute; left: 320px; top: 210px; transform: translate(-50%,-50%);
-      height: 74px; border-radius: 37px; background: #0B1910; color: #fff;
-      display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 700;
-      box-shadow: 0 14px 32px rgba(10,20,13,0.3); overflow: hidden; white-space: nowrap;
+      position: absolute; left: 320px; top: 214px; transform: translate(-50%,-50%);
+      height: 82px; border-radius: 41px; background: #0B1910; color: #fff;
+      display: flex; align-items: center; justify-content: center; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 28px; font-weight: 700;
+      box-shadow: 0 16px 36px rgba(10,20,13,0.32); overflow: hidden; white-space: nowrap; z-index: 4;
     }
     #s5-cursor { position: absolute; pointer-events: none; z-index: 6; }
 
@@ -75,12 +82,12 @@
     #s6-canvas { position: absolute; inset: 0; }
 
     /* Scene 7 Animated Charts */
-    #s7-h { position: absolute; left: 34px; top: 44px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 34px; font-weight: 800; color: #fff; letter-spacing: -0.035em; }
-    #s7-u { position: absolute; right: 34px; top: 36px; text-align: right; }
-    #s7-u .lbl { font-size: 11px; color: #86efac; display: block; margin-bottom: 2px; }
-    #s7-u .num { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 30px; font-weight: 800; color: #A6F750; font-variant-numeric: tabular-nums; }
+    #s7-h { position: absolute; left: 40px; top: 38px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 40px; font-weight: 800; color: #fff; letter-spacing: -0.04em; }
+    #s7-u { position: absolute; right: 40px; top: 26px; text-align: right; }
+    #s7-u .lbl { font-size: 13px; color: #e4e4e7; display: block; margin-bottom: 1px; font-weight: 600; }
+    #s7-u .num { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 36px; font-weight: 800; color: #B4FA42; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; line-height: 1; }
     #s7-canvas { position: absolute; inset: 0; }
-    #s7-days { position: absolute; left: 34px; right: 34px; bottom: 18px; display: flex; justify-content: space-between; font-size: 11px; color: rgba(255,255,255,0.55); font-weight: 500; }
+    #s7-days { position: absolute; left: 40px; right: 40px; bottom: 14px; display: flex; justify-content: space-between; font-size: 12px; color: rgba(255,255,255,0.45); font-weight: 600; }
 
     /* Scene 8 Export to */
     #s8-h { position: absolute; left: 320px; top: 64px; transform: translate(-50%,-50%); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 36px; font-weight: 800; color: #0A140D; letter-spacing: -0.035em; }
@@ -132,19 +139,24 @@
     <div id="stage">
       <div class="sc dark-bg" id="s1">
         <div id="s1-brand">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4.5" stroke="#A6F750" stroke-width="2.4"/><circle cx="8.5" cy="14.5" r="4.5" stroke="#A6F750" stroke-width="2.4"/><circle cx="15.5" cy="14.5" r="4.5" stroke="#A6F750" stroke-width="2.4"/></svg>
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="9.5" r="5" stroke="#B4FA42" stroke-width="3.2"/><circle cx="9.8" cy="17.2" r="5" stroke="#B4FA42" stroke-width="3.2"/><circle cx="18.2" cy="17.2" r="5" stroke="#B4FA42" stroke-width="3.2"/></svg>
           Open Mograph
         </div>
-        <div id="s1-h1">Motion design<br><span class="lime">for AI agents.</span>
-          <svg width="240" height="14" viewBox="0 0 240 14" style="display:block;margin-top:6px;"><path id="s1-ul" d="M4 10 Q118 2 234 9" stroke="#A6F750" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-dasharray="240" stroke-dashoffset="240"/></svg>
+        <div id="s1-h1">
+          <span id="s1-line1">Motion design</span>
+          <span id="s1-line2">for AI agents.</span>
+          <svg width="246" height="26" viewBox="0 0 246 26" style="display:block;margin-top:4px;margin-left:82px;">
+            <path id="s1-ul" d="M6 15 Q106 1 206 11 Q166 15 118 22" stroke="#B4FA42" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="310" stroke-dashoffset="310"/>
+          </svg>
         </div>
+        <div id="s1-wipe-line"></div>
       </div>
       <div class="sc dark-bg" id="s2">
         <canvas id="s2-bg" width="640" height="360" style="position:absolute;inset:0;"></canvas>
         <div id="s2-bar">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;"><circle cx="12" cy="8" r="4.5" stroke="#A6F750" stroke-width="2.2"/><circle cx="8.5" cy="14.5" r="4.5" stroke="#A6F750" stroke-width="2.2"/><circle cx="15.5" cy="14.5" r="4.5" stroke="#A6F750" stroke-width="2.2"/></svg>
-          <span id="s2-txt"></span>
-          <div id="s2-send">↑</div>
+          <svg width="34" height="34" viewBox="0 0 28 28" fill="none" style="flex-shrink:0;"><circle cx="14" cy="9.5" r="5" stroke="#B4FA42" stroke-width="3.2"/><circle cx="9.8" cy="17.2" r="5" stroke="#B4FA42" stroke-width="3.2"/><circle cx="18.2" cy="17.2" r="5" stroke="#B4FA42" stroke-width="3.2"/></svg>
+          <span id="s2-txt-wrap"><span id="s2-txt"></span><span id="s2-caret"></span></span>
+          <div id="s2-send"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#06110A" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></div>
         </div>
       </div>
       <div class="sc lime-bg" id="s3">
@@ -158,6 +170,7 @@
       </div>
       <div class="sc lime-bg" id="s5">
         <div id="s5-h">UI morphs</div>
+        <svg id="s5-burst" width="210" height="210" viewBox="-105 -105 210 210"></svg>
         <div id="s5-btn">Publish →</div>
         <svg id="s5-cursor" width="34" height="42" viewBox="0 0 24 30" style="left:406px;top:218px;">
           <path d="M2 2 L2 23 L7.5 18 L12.5 27 L16 25.2 L11 16.5 L18.5 16.5 Z" fill="#111" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>
@@ -219,36 +232,42 @@
   if (window.THREE) {
     try {
       glRenderer = new THREE.WebGLRenderer({ canvas: knotCanvas, alpha: true, antialias: true, preserveDrawingBuffer: true });
-      glRenderer.setSize(640, 360, false);
       glRenderer.setPixelRatio(2);
+      glRenderer.setSize(640, 360, true);
       glRenderer.toneMapping = THREE.ACESFilmicToneMapping;
       glRenderer.toneMappingExposure = 1.25;
       glScene = new THREE.Scene();
       glCam = new THREE.PerspectiveCamera(34, 640 / 360, 0.1, 100);
       glCam.position.set(0, 0, 7.5);
 
-      const geo = new THREE.TorusKnotGeometry(1.0, 0.36, 220, 40, 2, 3);
+      // Open-loop 3-lobe glossy glass/iridescent trefoil pretzel (thinner tube = clean open triangular windows!)
+      const geo = new THREE.TorusKnotGeometry(1.0, 0.23, 240, 44, 2, 3);
       const mat = new THREE.MeshPhysicalMaterial({
-        color: 0x76e035,
-        emissive: 0x163d12,
-        emissiveIntensity: 0.45,
-        roughness: 0.14,
-        metalness: 0.22,
+        color: 0x7ef23c,
+        emissive: 0x104a1e,
+        emissiveIntensity: 0.55,
+        roughness: 0.08,
+        metalness: 0.18,
         clearcoat: 1.0,
-        clearcoatRoughness: 0.06,
+        clearcoatRoughness: 0.04,
+        transmission: 0.22,
+        thickness: 0.8,
+        ior: 1.45,
         reflectivity: 1.0,
       });
       glKnot = new THREE.Mesh(geo, mat);
       glScene.add(glKnot);
 
-      const amb = new THREE.AmbientLight(0xd9fd9e, 0.85);
-      const key = new THREE.DirectionalLight(0xf6ffdb, 2.6);
-      key.position.set(-3.5, 4.5, 5.5);
-      glRim = new THREE.DirectionalLight(0x4ade80, 2.2);
-      glRim.position.set(4.5, -2.5, 3.0);
-      const topSpec = new THREE.PointLight(0xffffff, 2.2, 20);
-      topSpec.position.set(1.2, 3.8, 4.2);
-      glScene.add(amb, key, glRim, topSpec);
+      const amb = new THREE.AmbientLight(0xbef264, 0.7);
+      const key = new THREE.DirectionalLight(0xfffde0, 3.4);
+      key.position.set(-2.8, 5.0, 5.2);
+      glRim = new THREE.DirectionalLight(0x22c55e, 2.8);
+      glRim.position.set(4.8, -3.2, 2.6);
+      const topSpec = new THREE.PointLight(0xf7ff7a, 3.2, 18);
+      topSpec.position.set(0.4, 3.6, 4.4);
+      const bottomBounce = new THREE.PointLight(0x10b981, 2.2, 16);
+      bottomBounce.position.set(2.0, -3.5, 3.5);
+      glScene.add(amb, key, glRim, topSpec, bottomBounce);
     } catch (_) { glRenderer = null; }
   }
 
@@ -256,16 +275,15 @@
     if (glRenderer) { glKnot.visible = false; glRenderer.render(glScene, glCam); }
   }
 
-  function drawTrefoil(cx, cy, rad, spinZ) {
+  function drawTrefoil(cx, cy, rad, rotX, rotY, rotZ) {
     if (!glRenderer || !glKnot || rad <= 2) { clearKnot(); return; }
     glKnot.visible = true;
-    // Map stage pixel (cx, cy) into camera world coordinates at z=0
     const worldH = 2 * Math.tan((34 * Math.PI) / 360) * 7.5;
     const worldW = worldH * (640 / 360);
     glKnot.position.set(((cx / 640) - 0.5) * worldW, (0.5 - (cy / 360)) * worldH, 0);
-    const s = (rad / 132) * 0.94;
+    const s = (rad / 132) * 0.92;
     glKnot.scale.set(s, s, s);
-    glKnot.rotation.set(0.35 + Math.sin(spinZ) * 0.28, spinZ * 1.15, spinZ * 0.55);
+    glKnot.rotation.set(rotX, rotY, rotZ);
     glRenderer.render(glScene, glCam);
   }
 
@@ -281,40 +299,105 @@
     iris.style.display = 'none'; iris.style.width = '0px'; iris.style.height = '0px'; iris.style.boxShadow = 'none';
 
     if (active === 0) {
-      document.getElementById('s1-ul').setAttribute('stroke-dashoffset', (240 * (1 - eOut(prog(f, 8, 24)))).toFixed(1));
-      drawTrefoil(492, 186, 134, f * 0.025);
+      // Exact Scene 1 choreography from f000..f039 native strip!
+      const introP = eOut(prog(f, 0, 12));
+      const line2P = eOut(prog(f, 2, 7));
+      const ulIn = eOut(prog(f, 7, 15));
+      const ulOut = eOut(prog(f, 30, 35));
+      const exitP = eOut(prog(f, 32, 38));
+
+      document.getElementById('s1-brand').style.opacity = lerp(1, 0.35, exitP);
+      document.getElementById('s1-line1').style.opacity = 1 - exitP;
+      document.getElementById('s1-line1').style.transform = `translateY(${lerp(0, -14, exitP).toFixed(1)}px)`;
+      document.getElementById('s1-line2').style.opacity = line2P * (1 - exitP);
+      document.getElementById('s1-line2').style.transform = `translateY(${lerp(18, 0, line2P) - lerp(0, 14, exitP)}px)`;
+      const ulDraw = ulIn * (1 - ulOut);
+      document.getElementById('s1-ul').setAttribute('stroke-dashoffset', (310 * (1 - ulDraw)).toFixed(1));
+      document.getElementById('s1-wipe-line').style.opacity = exitP * (1 - prog(f, 37, 39));
+
+      // 3D Pretzel starts zoomed in at f000, settles into open 3-lobe triangle at f012, then glides left at f034..39
+      const kx = lerp(528, 488, introP) - lerp(0, 68, exitP);
+      const ky = lerp(180, 188, introP);
+      const krad = lerp(188, 126, introP);
+      const rx = lerp(0.55, 0.14, introP) + Math.sin(f * 0.08) * 0.06;
+      const ry = lerp(0.82, 0.18, introP) + (f - 12) * 0.012;
+      const rz = lerp(-0.35, 0.52, introP);
+      drawTrefoil(kx, ky, krad, rx, ry, rz);
     } else if (active === 1) {
+      // Dense diagonal topographic contour mesh + 3D tilted prompt bar + glowing lime caret!
       s2Ctx.clearRect(0, 0, 640, 360);
-      s2Ctx.strokeStyle = 'rgba(166,247,80,0.16)'; s2Ctx.lineWidth = 1;
-      for (let k = 0; k < 16; k++) {
+      for (let k = 0; k < 30; k++) {
+        s2Ctx.strokeStyle = `rgba(166,247,80,${0.06 + (k % 5) * 0.025})`;
+        s2Ctx.lineWidth = 1;
         s2Ctx.beginPath();
-        for (let x = 0; x <= 640; x += 14) {
-          const y = 180 + Math.sin(x * 0.011 + f * 0.05 + k * 0.2) * (28 + k * 8);
-          if (x === 0) s2Ctx.moveTo(x, y); else s2Ctx.lineTo(x, y);
+        for (let x = -40; x <= 680; x += 12) {
+          const t = x / 640;
+          const diag = (1 - t) * 260 + t * 90;
+          const wave = Math.sin(t * 5.2 + f * 0.045 + k * 0.14) * (54 + k * 4.2);
+          const y = diag + wave - 50 + k * 2.8;
+          if (x === -40) s2Ctx.moveTo(x, y); else s2Ctx.lineTo(x, y);
         }
         s2Ctx.stroke();
       }
+      const enterP = eOut(prog(f, 40, 48));
+      const tiltDeg = lerp(-5.5, -1.8, eOut(prog(f, 40, 74)));
+      const rotY = lerp(-12, -3, eOut(prog(f, 40, 74)));
+      const pressScale = (f >= 74 && f <= 80) ? 0.965 : 1;
+      document.getElementById('s2-bar').style.transform =
+        `translate(-50%,-50%) scale(${(lerp(0.86, 1, enterP) * pressScale).toFixed(3)}) rotate(${tiltDeg.toFixed(2)}deg) rotateY(${rotY.toFixed(1)}deg)`;
       const txt = 'Make a launch video.';
-      const shown = txt.slice(0, Math.floor(prog(f, 44, 66) * txt.length));
-      document.getElementById('s2-txt').textContent = shown + (f < 72 ? '|' : '');
-      document.getElementById('s2-send').style.transform = (f >= 74 && f <= 80) ? 'scale(0.86)' : 'scale(1)';
+      const shownLen = Math.floor(prog(f, 44, 68) * txt.length);
+      document.getElementById('s2-txt').textContent = txt.slice(0, shownLen);
+      document.getElementById('s2-caret').style.opacity = f < 73 ? (Math.floor(f / 4) % 2 === 0 || shownLen < txt.length ? 1 : 0.25) : 0;
+      document.getElementById('s2-send').style.transform = (f >= 74 && f <= 80) ? 'scale(0.84)' : 'scale(1)';
     } else if (active === 2) {
-      drawTrefoil(494, 184, 132, f * 0.03);
+      drawTrefoil(494, 184, 128, 0.22 + Math.sin(f * 0.06) * 0.14, (f - 85) * 0.035, 0.52);
       if (f >= 85 && f < 94) { const sz = lerp(40, 860, eOut(prog(f, 85, 94))); iris.style.display = 'block'; iris.style.width = sz + 'px'; iris.style.height = sz + 'px'; iris.style.background = 'transparent'; iris.style.boxShadow = '0 0 0 800px #06110A'; }
     } else if (active === 3) {
       const dx = (f - 155) * 4.5;
       document.getElementById('s4-row1').style.transform = `translateX(${-355 - dx}px)`;
       document.getElementById('s4-row2').style.transform = `translateX(${-128 + dx * 0.9}px)`;
     } else if (active === 4) {
+      // Publish -> Spinner -> Thick Dark-Bordered Lime Checkmark Circle + 12-Ray Starburst!
       const btn = document.getElementById('s5-btn');
       const curEl = document.getElementById('s5-cursor');
+      const burstSvg = document.getElementById('s5-burst');
       const m = eOut(prog(f, 202, 210));
-      const w = lerp(280, 74, m);
+      const w = lerp(286, 86, m);
+      const isCheck = f >= 214;
+      const checkPop = eOut(prog(f, 214, 221));
       btn.style.width = w + 'px';
-      btn.style.background = f >= 214 ? '#A6F750' : '#0B1910';
-      btn.style.color = f >= 214 ? '#06110A' : '#ffffff';
-      btn.style.border = f >= 214 ? '3px solid #06110A' : 'none';
-      btn.textContent = f < 205 ? 'Publish →' : (f < 214 ? '◌' : '✓');
+      btn.style.height = lerp(74, 86, m) + 'px';
+      btn.style.borderRadius = (lerp(74, 86, m) / 2) + 'px';
+      btn.style.background = isCheck ? '#B4FA42' : '#0B1910';
+      btn.style.color = isCheck ? '#0A140D' : '#ffffff';
+      btn.style.border = isCheck ? '7px solid #0A140D' : 'none';
+      const popScale = isCheck ? (1 + Math.sin(checkPop * Math.PI) * 0.12) : ((f >= 199 && f <= 203) ? 0.94 : 1);
+      btn.style.transform = `translate(-50%,-50%) scale(${popScale.toFixed(3)})`;
+      if (f < 205) {
+        btn.innerHTML = 'Publish &rarr;';
+      } else if (f < 214) {
+        const deg = ((f - 205) * 42) % 360;
+        btn.innerHTML = `<svg width="32" height="32" viewBox="0 0 36 36" style="transform:rotate(${deg}deg)"><circle cx="18" cy="18" r="12" fill="none" stroke="rgba(180,250,66,0.25)" stroke-width="3.5"/><path d="M18 6 A12 12 0 0 1 30 18" fill="none" stroke="#B4FA42" stroke-width="3.5" stroke-linecap="round"/></svg>`;
+      } else {
+        const dash = (48 * (1 - eOut(prog(f, 214, 219)))).toFixed(1);
+        btn.innerHTML = `<svg width="42" height="42" viewBox="0 0 36 36"><path d="M9 19 L15.5 25.5 L27 12" fill="none" stroke="#0A140D" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="48" stroke-dashoffset="${dash}"/></svg>`;
+      }
+      // 12-ray starburst radiating outward on checkmark pop
+      if (isCheck) {
+        const bp = eOut(prog(f, 214, 223));
+        const r1 = lerp(50, 66, bp), r2 = lerp(56, 84, bp);
+        let rays = '';
+        for (let k = 0; k < 12; k++) {
+          const ang = (k / 12) * Math.PI * 2 - Math.PI / 2;
+          const x1 = (Math.cos(ang) * r1).toFixed(1), y1 = (Math.sin(ang) * r1).toFixed(1);
+          const x2 = (Math.cos(ang) * r2).toFixed(1), y2 = (Math.sin(ang) * r2).toFixed(1);
+          rays += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#1E4D1B" stroke-width="3" stroke-linecap="round" opacity="${(1 - bp * 0.35).toFixed(2)}"/>`;
+        }
+        burstSvg.innerHTML = rays;
+      } else {
+        burstSvg.innerHTML = '';
+      }
       curEl.style.opacity = f <= 206 ? 1 : 0;
       curEl.style.left = lerp(440, 404, eOut(prog(f, 186, 200))) + 'px';
       curEl.style.top = lerp(255, 216, eOut(prog(f, 186, 200))) + 'px';
@@ -332,31 +415,69 @@
         s6Ctx.fillRect(x, centerY - h * 0.55, 4.2, h);
       }
     } else if (active === 6) {
-      const p = eOut(prog(f, 271, 306));
+      // Smooth cubic-spline neon curve + 68 dense rounded vertical emerald bars + unlit right stubs + hollow-center glowing ring!
+      const p = eOut(prog(f, 271, 307));
       document.getElementById('s7-num').textContent = Math.round(2912 + p * (24816 - 2912)).toLocaleString();
       s7Ctx.clearRect(0, 0, 640, 360);
-      const pts = [308, 294, 272, 278, 240, 224, 186, 194, 148, 126];
-      const maxI = Math.max(1, Math.min(pts.length - 1, Math.round(p * (pts.length - 1))));
-      // Area fill
-      const grd = s7Ctx.createLinearGradient(0, 120, 0, 316);
-      grd.addColorStop(0, 'rgba(166,247,80,0.28)'); grd.addColorStop(1, 'rgba(166,247,80,0.0)');
+
+      const N = 68;
+      const xStart = 42, xEnd = 598, yBase = 316;
+      const sampleY = (t) => {
+        // Organic rising wave matching REF: gentle dips on Tue, Thu, Fri before climbing
+        const base = lerp(300, 126, Math.pow(t, 0.92));
+        const bump = Math.sin(t * Math.PI * 6.5) * 14 * (0.4 + t * 0.6) - Math.cos(t * Math.PI * 3.1) * 9;
+        return Math.min(304, Math.max(118, base + bump));
+      };
+      const activeBars = Math.max(2, Math.floor(p * (N - 1)));
+
+      // 1. Dense vertical emerald bars (active bars rise to curve; inactive right bars sit as faint baseline stubs)
+      for (let i = 0; i < N; i++) {
+        const t = i / (N - 1);
+        const x = lerp(xStart, xEnd, t);
+        if (i <= activeBars) {
+          const y = sampleY(t);
+          const h = Math.max(4, yBase - y - 4);
+          const grd = s7Ctx.createLinearGradient(x, y, x, yBase);
+          grd.addColorStop(0, '#72F15A');
+          grd.addColorStop(0.55, '#258B47');
+          grd.addColorStop(1, 'rgba(16, 66, 36, 0.25)');
+          s7Ctx.fillStyle = grd;
+          s7Ctx.beginPath();
+          s7Ctx.roundRect(x - 2.2, y + 4, 4.4, h, 2.2);
+          s7Ctx.fill();
+        } else {
+          s7Ctx.fillStyle = 'rgba(114, 241, 90, 0.16)';
+          s7Ctx.beginPath();
+          s7Ctx.roundRect(x - 2, yBase - 6, 4, 6, 2);
+          s7Ctx.fill();
+        }
+      }
+
+      // 2. Smooth neon lime curve over active bars
+      s7Ctx.strokeStyle = '#B4FA42';
+      s7Ctx.lineWidth = 3.2;
+      s7Ctx.lineJoin = 'round';
+      s7Ctx.lineCap = 'round';
       s7Ctx.beginPath();
-      s7Ctx.moveTo(40, 316);
-      for (let i = 0; i <= maxI; i++) s7Ctx.lineTo(40 + i * 62, pts[i]);
-      s7Ctx.lineTo(40 + maxI * 62, 316);
-      s7Ctx.closePath();
-      s7Ctx.fillStyle = grd; s7Ctx.fill();
-      // Line
-      s7Ctx.strokeStyle = '#A6F750'; s7Ctx.lineWidth = 3; s7Ctx.beginPath();
-      for (let i = 0; i <= maxI; i++) {
-        const x = 40 + i * 62, y = pts[i];
+      for (let i = 0; i <= activeBars; i++) {
+        const t = i / (N - 1);
+        const x = lerp(xStart, xEnd, t), y = sampleY(t);
         if (i === 0) s7Ctx.moveTo(x, y); else s7Ctx.lineTo(x, y);
       }
       s7Ctx.stroke();
-      // Glowing head dot
-      const hx = 40 + maxI * 62, hy = pts[maxI];
-      s7Ctx.fillStyle = 'rgba(198,249,125,0.35)'; s7Ctx.beginPath(); s7Ctx.arc(hx, hy, 11, 0, Math.PI * 2); s7Ctx.fill();
-      s7Ctx.fillStyle = '#D9FD9E'; s7Ctx.beginPath(); s7Ctx.arc(hx, hy, 4.5, 0, Math.PI * 2); s7Ctx.fill();
+
+      // 3. Glowing hollow-center lime beacon ring at leading tip
+      const ht = activeBars / (N - 1);
+      const hx = lerp(xStart, xEnd, ht), hy = sampleY(ht);
+      const halo = s7Ctx.createRadialGradient(hx, hy, 2, hx, hy, 28);
+      halo.addColorStop(0, 'rgba(180,250,66,0.65)');
+      halo.addColorStop(1, 'rgba(180,250,66,0)');
+      s7Ctx.fillStyle = halo;
+      s7Ctx.beginPath(); s7Ctx.arc(hx, hy, 28, 0, Math.PI * 2); s7Ctx.fill();
+      s7Ctx.fillStyle = '#B4FA42';
+      s7Ctx.beginPath(); s7Ctx.arc(hx, hy, 7, 0, Math.PI * 2); s7Ctx.fill();
+      s7Ctx.fillStyle = '#06110A';
+      s7Ctx.beginPath(); s7Ctx.arc(hx, hy, 3, 0, Math.PI * 2); s7Ctx.fill();
     } else if (active === 7) {
       const p = eOut(prog(f, 314, 328));
       document.getElementById('fc-gif').style.cssText = `background:#fff;color:#0A140D;left:${lerp(260, 146, p)}px;transform:translate(-50%,-50%) rotate(${lerp(0,-4,p)}deg);`;
@@ -364,7 +485,7 @@
       document.getElementById('fc-webm').style.cssText = `background:#fff;color:#0A140D;left:${lerp(380, 494, p)}px;transform:translate(-50%,-50%) rotate(${lerp(0,4,p)}deg);`;
     } else {
       const p = eOut(prog(f, 356, 376));
-      drawTrefoil(320, lerp(160, 74, p), lerp(82, 46, p), f * 0.02);
+      drawTrefoil(320, lerp(160, 74, p), lerp(82, 46, p), 0.18, (f - 356) * 0.025, 0.52);
       document.getElementById('s9-h').style.opacity = eOut(prog(f, 360, 372));
       document.getElementById('s9-sub').style.opacity = eOut(prog(f, 366, 376));
       document.getElementById('s9-cli').style.opacity = eOut(prog(f, 372, 382));
