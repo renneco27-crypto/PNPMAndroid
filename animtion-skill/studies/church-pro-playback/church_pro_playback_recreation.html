@@ -24,6 +24,9 @@
     #stage { width: 640px; height: 360px; position: absolute; top: 0; left: 0; transform-origin: top left; overflow: hidden; background: #0A143C; }
     .sc { position: absolute; inset: 0; }
 
+    /* Shared Top-Level Wipe / Cursor */
+    #topCursor { position: absolute; width: 34px; height: 42px; pointer-events: none; z-index: 40; display: none; }
+
     /* S1 Countdown Pullback with real Sanctuary Crowd + Worship Band photo plate */
     #s1 { background: #070D26; overflow: hidden; }
     #s1-scene { position: absolute; inset: 0; transform-origin: 50% 24%; }
@@ -37,70 +40,101 @@
     #s1-lbl { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 7.5px; font-weight: 800; letter-spacing: 0.14em; color: #93c5fd; margin-bottom: 2px; }
     #s1-clk { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 26px; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; letter-spacing: -0.04em; line-height: 1; }
 
-    /* S2 Red Marquee + 3D Icon Flip */
-    #s2 { background: linear-gradient(180deg, #F55B52, #DC3E35); perspective: 900px; }
-    .mq-row { position: absolute; left: -60px; white-space: nowrap; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 54px; font-weight: 800; color: transparent; -webkit-text-stroke: 1.5px rgba(255,255,255,0.22); }
+    /* S2 Red Marquee + Ring + 3D Icon Flip (measured center 320,180) */
+    #s2 { background: linear-gradient(180deg, #F55B52, #DC3E35); perspective: 900px; overflow: hidden; }
+    .mq-row { position: absolute; left: -60px; white-space: nowrap; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 62px; font-weight: 800; color: transparent; -webkit-text-stroke: 1.5px rgba(255,255,255,0.22); letter-spacing: 0.02em; }
+    #s2-ring { position: absolute; left: 320px; top: 180px; border-radius: 50%; border: 3px solid rgba(255,255,255,0.75); transform: translate(-50%,-50%); pointer-events: none; display: none; }
+    #s2-tri { position: absolute; left: 320px; top: 180px; transform: translate(-50%,-50%); display: none; }
     #s2-icon {
-      position: absolute; left: 320px; top: 180px; width: 136px; height: 136px; border-radius: 30px;
-      background: #111216; border: 2.5px solid rgba(255,255,255,0.22);
+      position: absolute; left: 320px; top: 180px; width: 164px; height: 164px; border-radius: 36px;
+      background: #0F1014; border: 2.5px solid rgba(255,255,255,0.16);
       display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 20px 48px rgba(0,0,0,0.42);
+      box-shadow: 0 20px 52px rgba(0,0,0,0.44); transform-style: preserve-3d;
     }
 
-    /* S3 Giant Search -> Verse */
-    #s3 { background: radial-gradient(circle at 30% 70%, rgba(244,201,93,0.18), #0B0C10 65%); }
+    /* S3 Giant Search Bar -> Golden Kinetic Scripture Reveal (measured f920!) */
+    #s3 {
+      background:
+        linear-gradient(28deg, transparent 36%, rgba(244,160,65,0.24) 47%, transparent 58%),
+        linear-gradient(28deg, transparent 62%, rgba(244,160,65,0.18) 70%, transparent 78%),
+        radial-gradient(circle at 30% 60%, #1B1316, #0A0B10 72%);
+      overflow: hidden;
+    }
     #s3-bar {
       position: absolute; left: 320px; top: 180px; transform: translate(-50%,-50%);
-      width: 520px; height: 86px; border-radius: 14px; border: 2px solid #F4C95D;
-      background: rgba(15,16,20,0.92); display: flex; align-items: center; padding: 0 24px;
-      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 52px; font-weight: 800; color: #fff;
+      width: 604px; height: 96px; border-radius: 14px; border: 2px solid #F4C95D;
+      background: rgba(12,13,18,0.92); display: flex; align-items: center; padding: 0 22px;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 62px; font-weight: 800; color: #fff;
+      box-shadow: 0 0 36px rgba(244,201,93,0.16);
     }
-    #s3-verse { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 28px; }
+    #s3-caret { display: inline-block; width: 3px; height: 58px; background: #F4C95D; margin-left: 6px; border-radius: 2px; }
+    #s3-verse { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 14px 28px; }
+    .v-clip { overflow: hidden; display: block; }
 
-    /* S4 3D Multi-Screen Passthrough + One Button */
-    #s4 { background: #090B10; perspective: 1000px; }
-    #s4-top { position: absolute; left: 320px; top: 34px; transform: translateX(-50%); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 38px; font-weight: 800; color: #fff; white-space: nowrap; z-index: 20; letter-spacing: -0.03em; }
-    #s4-h { position: absolute; left: 320px; bottom: 20px; transform: translateX(-50%); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 30px; font-weight: 800; color: #fff; white-space: nowrap; z-index: 20; letter-spacing: -0.03em; }
+    /* S4 One Button -> Changes Them All (measured f1536 & f1608!) */
+    #s4 { background: radial-gradient(circle at 50% 45%, #121B24, #07090D 75%); perspective: 1000px; overflow: hidden; }
+    #s4-top { position: absolute; left: 320px; top: 18px; transform: translateX(-50%); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 48px; font-weight: 800; color: #fff; white-space: nowrap; z-index: 20; letter-spacing: -0.03em; }
+    #s4-h { position: absolute; left: 320px; bottom: 10px; transform: translateX(-50%); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 48px; font-weight: 800; color: #fff; white-space: nowrap; z-index: 20; letter-spacing: -0.03em; }
     .scr-div {
-      position: absolute; border-radius: 10px; border: 1.5px solid rgba(255,255,255,0.18);
-      background: linear-gradient(135deg, #25194A, #121526); padding: 10px;
+      position: absolute; border-radius: 8px; border: 1.5px solid rgba(255,255,255,0.16);
+      background: linear-gradient(135deg, #25194A, #121526); padding: 8px;
       display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
-      color: #fff; font-size: 10px; font-weight: 700; box-shadow: 0 16px 36px rgba(0,0,0,0.5);
-      transition: background 0.25s, border-color 0.25s;
+      color: #fff; font-size: 9px; font-weight: 700; box-shadow: 0 14px 32px rgba(0,0,0,0.5);
     }
-    .scr-div.sermon { background: linear-gradient(135deg, #103A2A, #0B1B18); border-color: #2BB673; }
+    .scr-div.sermon-dark { background: linear-gradient(135deg, #0E2F26, #091316); border-color: rgba(43,182,115,0.55); }
+    .scr-div.sermon-light { background: #F5F7F6; color: #0E2A20; border-color: #D8E6DF; }
     #s4-btn {
-      position: absolute; left: 320px; top: 192px; transform: translate(-50%,-50%);
-      width: 136px; height: 136px; border-radius: 20px; background: #2BB673; color: #fff;
-      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 24px; font-weight: 800;
+      position: absolute; left: 320px; top: 196px; transform: translate(-50%,-50%);
+      width: 186px; height: 186px; border-radius: 20px;
+      background: linear-gradient(180deg, #32D082, #229B5F);
+      color: #fff; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 28px; font-weight: 800;
       display: flex; align-items: center; justify-content: center; z-index: 15;
-      box-shadow: 0 16px 40px rgba(43,182,115,0.48);
+      box-shadow: inset 0 2px 0 rgba(255,255,255,0.32), 0 12px 0 #166B41, 0 20px 44px rgba(43,182,115,0.38);
     }
 
-    /* S5 Stream Deck + Phone */
-    #s5 { background: #0B0D12; }
-    #s5-deck { position: absolute; left: 48px; top: 116px; display: grid; grid-template-columns: repeat(5, 62px); grid-template-rows: repeat(2, 62px); gap: 8px; }
-    .dk-key { border-radius: 11px; display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 700; color: #fff; text-align: center; padding: 4px; }
+    /* S5 Stream Deck + Tilted Phone Remote (measured f1664!) */
+    #s5 { background: radial-gradient(circle at 75% 45%, #1A1426, #090B10 70%); overflow: hidden; }
+    #s5-deck-lbl { position: absolute; left: 96px; top: 24px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 48px; font-weight: 800; letter-spacing: -0.03em; color: #fff; }
+    #s5-deck { position: absolute; left: 16px; top: 114px; display: grid; grid-template-columns: repeat(5, 66px); grid-template-rows: repeat(2, 66px); gap: 7px; }
+    .dk-key {
+      border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      font-size: 9px; font-weight: 800; color: #fff; text-align: center; padding: 4px; line-height: 1.15;
+      box-shadow: inset 0 2px 0 rgba(255,255,255,0.28), 0 4px 0 rgba(0,0,0,0.45);
+    }
+    #s5-mini {
+      position: absolute; left: 106px; top: 266px; width: 178px; height: 96px; border-radius: 8px;
+      background: #12141B; border: 1.5px solid #2A2E3D; padding: 8px; font-size: 7px; color: #9ca3af;
+    }
     #s5-phone {
-      position: absolute; right: 56px; top: 68px; width: 122px; height: 224px; border-radius: 22px;
-      background: #14161D; border: 3px solid #2C303F; padding: 16px 10px;
-      display: flex; flex-direction: column; gap: 8px; box-shadow: 0 18px 44px rgba(0,0,0,0.55);
+      position: absolute; right: 56px; top: 58px; width: 156px; height: 248px; border-radius: 24px;
+      background: #0F1117; border: 4px solid #2B2E3B; padding: 14px 10px;
+      display: flex; flex-direction: column; gap: 8px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.65); transform-origin: center bottom;
     }
+    #s5-phone-lbl { position: absolute; right: 44px; bottom: 8px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 46px; font-weight: 800; letter-spacing: -0.03em; color: #fff; }
 
-    /* S6 Bento 8-Card Spotlight */
-    #s6 { background: #090A0E; }
-    #s6-grid { position: absolute; inset: 22px; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(2, 1fr); gap: 10px; }
+    /* S6 Bento 8-Card Spotlight (measured f2328: 612x332 centered!) */
+    #s6 { background: #08090D; overflow: hidden; }
+    #s6-grid { position: absolute; left: 10px; top: 10px; width: 620px; height: 340px; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(2, 1fr); gap: 6px; }
     .bento {
-      background: #12141B; border: 1px solid #242836; border-radius: 12px; padding: 12px;
-      display: flex; flex-direction: column; gap: 5px; transition: border-color 0.15s, background 0.15s;
+      background: #101218; border: 1px solid #242836; border-radius: 10px; padding: 10px 10px;
+      display: flex; flex-direction: column; gap: 5px; overflow: hidden;
     }
-    .bento.lit { background: linear-gradient(180deg, rgba(244,201,93,0.22), #151720); border-color: #F4C95D; }
-    .bento h4 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; font-weight: 800; color: #fff; }
-    .bento p { font-size: 8.5px; color: #9ca3af; line-height: 1.45; }
+    .bento.lit { background: linear-gradient(180deg, rgba(244,201,93,0.28), #14161F 68%); border-color: #F4C95D; box-shadow: 0 0 22px rgba(244,201,93,0.22); }
+    .bento h4 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14.5px; font-weight: 800; letter-spacing: -0.02em; }
+    .bento ul { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+    .bento li { font-size: 7.7px; color: #d4d4d8; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bento li::before { content: "• "; color: #71717a; }
 
-    /* S7 Final CTA */
-    #s7 { background: radial-gradient(circle at 50% 45%, rgba(240,78,69,0.22), #0A0B0E 65%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
-    #s7-cta { padding: 10px 24px; border-radius: 99px; background: #F04E45; color: #fff; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 800; box-shadow: 0 0 28px rgba(240,78,69,0.55); }
+    /* S7 Final CTA (measured f2672!) */
+    #s7 {
+      background:
+        linear-gradient(118deg, transparent 10%, rgba(240,78,69,0.16) 11%, transparent 14%),
+        linear-gradient(62deg, transparent 84%, rgba(240,78,69,0.16) 85%, transparent 88%),
+        radial-gradient(circle at 50% 42%, rgba(240,78,69,0.24), #08090C 68%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px;
+    }
+    #s7-cta { padding: 10px 26px; border-radius: 99px; background: #F04E45; color: #fff; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15px; font-weight: 800; box-shadow: 0 0 28px rgba(240,78,69,0.62); }
 
     .ctrl { width: 100%; max-width: 960px; background: #13151b; border: 1px solid #262936; border-radius: 12px; padding: 10px 14px; display: flex; align-items: center; gap: 10px; }
     .btn { background: #1e222d; color: #fff; border: 1px solid #303547; border-radius: 7px; padding: 5px 11px; font-size: 12px; font-weight: 600; cursor: pointer; }
@@ -114,16 +148,17 @@
     <strong>Church Pro Playback — Video-to-HTML Showreel Study (540f @ 30fps)</strong>
     <div class="pills" id="pills">
       <button class="pill active" data-f="20">S1 Pullback</button>
-      <button class="pill" data-f="100">S2 3D Flip</button>
-      <button class="pill" data-f="198">S3 Search</button>
-      <button class="pill" data-f="285">S4 3D Passthrough</button>
-      <button class="pill" data-f="355">S5 Deck+Phone</button>
+      <button class="pill" data-f="115">S2 3D Flip</button>
+      <button class="pill" data-f="176">S3 Search</button>
+      <button class="pill" data-f="275">S4 Sync</button>
+      <button class="pill" data-f="365">S5 Deck+Phone</button>
       <button class="pill" data-f="435">S6 Bento</button>
       <button class="pill" data-f="510">S7 CTA</button>
     </div>
   </div>
   <div class="stage-wrap" id="stageFrame">
     <div id="stage">
+      <!-- S1 Real Sanctuary Stage Plate -->
       <div class="sc" id="s1">
         <div id="s1-scene">
           <img id="s1-bg" src="assets/s1_church_stage.png" alt="Live church sanctuary crowd and worship band" />
@@ -133,56 +168,84 @@
           </div>
         </div>
       </div>
+
+      <!-- S2 Red Marquee + Ring + 3D Flip Icon -->
       <div class="sc" id="s2">
-        <div class="mq-row" id="mq1" style="top:18px;">SONGS SCRIPTURE CONTROL MEDIA SHOW SONGS SCRIPTURE</div>
-        <div class="mq-row" id="mq2" style="top:140px;">LIVE DISPLAY STREAM STAGE DECK REMOTE LIVE DISPLAY</div>
-        <div class="mq-row" id="mq3" style="top:262px;">PRESENTATIONS WORSHIP TIMERS CUES PRESENTATIONS</div>
-        <div id="s2-icon"><svg width="78" height="78" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 13h6"/><polygon points="15 12 19 14.5 15 17" fill="#F04E45" stroke="none"/></svg></div>
-      </div>
-      <div class="sc" id="s3">
-        <div id="s3-bar"><span id="s3-typed"></span><span style="color:#F4C95D;">|</span></div>
-        <div id="s3-verse">
-          <div style="font-size:15px;font-weight:800;color:#fff;letter-spacing:0.06em;">FOR GOD SO</div>
-          <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:66px;font-weight:800;color:#F4C95D;line-height:0.92;">LOVED</div>
-          <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:32px;font-weight:800;color:#fff;">THE WORLD,</div>
-          <div style="font-size:12px;color:#d4d4d8;margin-top:8px;">that he gave his only begotten Son · EVERLASTING LIFE.</div>
+        <div class="mq-row" id="mq1" style="top:12px;">SONGS SCRIPTURE CONTROL MEDIA SHOW SONGS SCRIPTURE</div>
+        <div class="mq-row" id="mq2" style="top:144px;">LIVE DISPLAY STREAM STAGE DECK REMOTE LIVE DISPLAY</div>
+        <div class="mq-row" id="mq3" style="top:276px;">PRESENTATIONS WORSHIP TIMERS CUES PRESENTATIONS</div>
+        <div id="s2-ring"></div>
+        <svg id="s2-tri" width="76" height="76" viewBox="0 0 24 24"><polygon points="6,3 21,12 6,21" fill="#ffffff"/></svg>
+        <div id="s2-icon">
+          <svg width="98" height="98" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round">
+            <rect x="3" y="4" width="18" height="16" rx="3"/>
+            <path d="M7 9h10M7 13h6"/>
+            <polygon points="15 12 19 14.5 15 17" fill="#F04E45" stroke="none"/>
+          </svg>
         </div>
       </div>
+
+      <!-- S3 Gold Search Bar -> Kinetic John 3:16 -->
+      <div class="sc" id="s3">
+        <div id="s3-bar"><span id="s3-typed"></span><span id="s3-caret"></span></div>
+        <div id="s3-verse">
+          <span class="v-clip"><span id="v-l1" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:36px;font-weight:800;color:#fff;letter-spacing:0.02em;line-height:0.95;display:block;">FOR GOD SO</span></span>
+          <span class="v-clip"><span id="v-l2" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:112px;font-weight:800;color:#F4C95D;line-height:0.84;letter-spacing:-0.03em;display:block;">LOVED</span></span>
+          <span class="v-clip"><span id="v-l3" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:54px;font-weight:800;color:#fff;line-height:0.98;display:block;">THE WORLD,</span></span>
+          <div id="v-l4" style="font-size:14.5px;font-weight:600;color:#f4f4f5;margin-top:6px;max-width:560px;line-height:1.25;">that he gave his only begotten Son, that whosoever believeth in him should not perish, but have</div>
+          <span class="v-clip"><span id="v-l5" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:42px;font-weight:800;color:#fff;margin-top:2px;line-height:0.98;display:block;">EVERLASTING LIFE.</span></span>
+          <div id="v-l6" style="font-size:12px;font-weight:700;color:#F4C95D;margin-top:5px;">John 3:16 · KJV</div>
+        </div>
+      </div>
+
+      <!-- S4 One Button -> Changes Them All -->
       <div class="sc" id="s4">
-        <div class="scr-div" id="sd0" style="left:48px;top:46px;width:136px;height:82px;">TV DISPLAY</div>
-        <div class="scr-div" id="sd1" style="left:214px;top:36px;width:212px;height:112px;">LED WALL · MAIN</div>
-        <div class="scr-div" id="sd2" style="right:48px;top:46px;width:136px;height:82px;">BROWSER OUT</div>
-        <div class="scr-div" id="sd3" style="left:76px;top:198px;width:158px;height:88px;">STAGE DISPLAY · 24:59</div>
-        <div class="scr-div" id="sd4" style="right:76px;top:198px;width:158px;height:88px;">LIVE STREAM · NDI</div>
         <div id="s4-top">One button.</div>
+        <div class="scr-div" id="sd0" style="left:28px;top:64px;width:118px;height:78px;">TV DISPLAY</div>
+        <div class="scr-div" id="sd1" style="left:174px;top:52px;width:236px;height:132px;">LED WALL · MAIN</div>
+        <div class="scr-div" id="sd2" style="right:28px;top:64px;width:118px;height:78px;">BROWSER OUT</div>
+        <div class="scr-div" id="sd3" style="left:98px;top:214px;width:150px;height:86px;">STAGE DISPLAY · 24:59</div>
+        <div class="scr-div" id="sd4" style="right:98px;top:214px;width:150px;height:86px;">LIVE STREAM · NDI</div>
         <div id="s4-btn">Sermon</div>
         <div id="s4-h">Changes them all.</div>
       </div>
+
+      <!-- S5 Deck + Tilted Phone Remote -->
       <div class="sc" id="s5">
-        <div style="position:absolute;left:94px;top:46px;font-family:'Plus Jakarta Sans',sans-serif;font-size:38px;font-weight:800;letter-spacing:-0.03em;">Deck</div>
+        <div id="s5-deck-lbl">Deck</div>
         <div id="s5-deck"></div>
+        <div id="s5-mini"><div style="color:#fff;font-weight:700;margin-bottom:4px;">Stage messages · Cues</div>• Start worship<br>• Sermon begins<br>• Offering<br>• Closing song</div>
         <div id="s5-phone">
-          <div style="font-size:10px;font-weight:800;color:#F04E45;">LIVE REMOTE</div>
-          <div style="height:68px;border-radius:10px;background:linear-gradient(135deg,#3b1d6a,#1a1033);"></div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
-            <div style="height:36px;border-radius:8px;background:#2BB673;"></div>
-            <div style="height:36px;border-radius:8px;background:#3B82F6;"></div>
-            <div style="height:36px;border-radius:8px;background:#F04E45;"></div>
-            <div style="height:36px;border-radius:8px;background:#A855F7;"></div>
+          <div style="font-size:9px;font-weight:800;color:#c084fc;">LED Wall</div>
+          <div style="height:82px;border-radius:10px;background:radial-gradient(circle at 20% 45%,#7e22ce,#140f24);"></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;">
+            <div style="height:28px;border-radius:6px;background:#22C55E;"></div>
+            <div style="height:28px;border-radius:6px;background:#3B82F6;"></div>
+            <div style="height:28px;border-radius:6px;background:#F04E45;"></div>
+            <div style="height:28px;border-radius:6px;background:#A855F7;"></div>
           </div>
         </div>
-        <div style="position:absolute;right:56px;bottom:14px;font-family:'Plus Jakarta Sans',sans-serif;font-size:36px;font-weight:800;letter-spacing:-0.03em;">Phone</div>
+        <div id="s5-phone-lbl">Phone</div>
       </div>
+
+      <!-- S6 8-Card Dark Bento Feature Matrix -->
       <div class="sc" id="s6"><div id="s6-grid"></div></div>
+
+      <!-- S7 Final CTA Lockup -->
       <div class="sc" id="s7">
-        <div style="width:86px;height:86px;border-radius:20px;background:#111216;border:2px solid rgba(255,255,255,0.22);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 36px rgba(0,0,0,0.5);">
-          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 13h6"/><polygon points="15 12 19 14.5 15 17" fill="#F04E45" stroke="none"/></svg>
+        <div style="width:106px;height:106px;border-radius:24px;background:#0F1014;border:2px solid rgba(255,255,255,0.22);display:flex;align-items:center;justify-content:center;box-shadow:0 16px 40px rgba(0,0,0,0.55);">
+          <svg width="62" height="62" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 13h6"/><polygon points="15 12 19 14.5 15 17" fill="#F04E45" stroke="none"/></svg>
         </div>
-        <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:44px;font-weight:800;letter-spacing:-0.035em;margin-top:4px;">Church Pro Playback</div>
-        <div style="font-size:13px;color:#d4d4d8;">Every part of your service, in one app.</div>
+        <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:52px;font-weight:800;letter-spacing:-0.035em;margin-top:4px;line-height:1;">Church Pro Playback</div>
+        <div style="font-size:14.5px;color:#d4d4d8;">Every part of your service, in one app.</div>
         <div id="s7-cta">▶ Get started now</div>
-        <div style="font-size:10px;color:#9ca3af;">For Windows</div>
+        <div style="font-size:11px;color:#9ca3af;">For Windows</div>
       </div>
+
+      <!-- Shared Top-Level Cursor (never clipped by hidden scenes) -->
+      <svg id="topCursor" viewBox="0 0 24 30">
+        <path d="M2 2 L2 23 L7.5 18 L12.5 27 L16 25.2 L11 16.5 L18.5 16.5 Z" fill="#ffffff" stroke="#0b0c10" stroke-width="1.6" stroke-linejoin="round"/>
+      </svg>
     </div>
   </div>
   <div class="ctrl">
@@ -193,86 +256,164 @@
 <script>
 (() => {
   const clamp01 = v => Math.max(0, Math.min(1, v));
-  const prog = (f, a, b) => clamp01((f - a) / Math.max(1, b - a));
+  const prog = (f, a, b) => clamp01((f - a) / Math.max(0.001, b - a));
   const eOut = t => 1 - Math.pow(1 - clamp01(t), 3);
   const lerp = (a, b, t) => a + (b - a) * t;
 
   const deck = document.getElementById('s5-deck');
-  const keys = [['Start worship','#3B82F6'],['Sermon begins','#2BB673'],['Worship','#38BDF8'],['Sermon','#22C55E'],['Closing song','#EC4899'],['Prev slide','#2563EB'],['Next slide','#0EA5E9'],['Black screens','#F97316'],['Timer start','#8B5CF6'],['Fail Safe','#6366F1']];
-  keys.forEach(([lbl, col]) => { const d = document.createElement('div'); d.className = 'dk-key'; d.style.background = col; d.textContent = lbl; deck.appendChild(d); });
+  const keys = [
+    ['Start\nworship','#4F9DF8'],['Sermon\nbegins','#22C55E'],['Worship','#3B82F6'],['Sermon','#22C55E'],['Closing\nsong','#EC4899'],
+    ['Previous\nslide','#3B82F6'],['Next slide','#38BDF8'],['Black\nscreens','#F97316'],['Timer start','#22C55E'],['Fail Safe\nOverlay','#8B5CF6']
+  ];
+  keys.forEach(([lbl, col]) => {
+    const d = document.createElement('div'); d.className = 'dk-key';
+    d.style.background = col; d.style.whiteSpace = 'pre-line'; d.textContent = lbl; deck.appendChild(d);
+  });
 
   const bGrid = document.getElementById('s6-grid');
   const bCards = [
-    ['Live show', '#F87171', 'Service program · Countdown timers · Fail-safe'],
-    ['Songs', '#60A5FA', 'Chords & transpose · Arrangements · Lines before/after'],
-    ['Scripture', '#FBBF24', 'Type a verse, send it live · Two translations'],
-    ['Media', '#C084FC', 'Video & picture backgrounds · Audio player'],
-    ['Presentations', '#FB923C', 'PowerPoint with animations · PDF slides'],
-    ['Screens', '#38BDF8', 'NDI & OMT outputs · Stage displays · Lower thirds'],
-    ['Control', '#4ADE80', 'Deck controls · MIDI, OSC & Phone remote'],
-    ['Team', '#A78BFA', 'Recording & snapshots · Guided help'],
+    ['Live show', '#F87171', ['Service program with headers','Preview before you go live','Slide and text transitions','Countdown and count-up timers','Black, clear and fail-safe','Import and export services']],
+    ['Songs', '#60A5FA', ['Chords and transpose','Arrangements and CCLI','Borders in label colours','Import ChordPro and text','A style for any song','Lines before and after · beta']],
+    ['Scripture', '#FBBF24', ['Type a verse, send it live','KJV included','Import Zefania XML Bibles','Two translations together','A design for every screen','Browse by book and chapter']],
+    ['Media', '#C084FC', ['Video and picture backgrounds','A background per slide','Loop, soft loop, play once','Built-in media optimizer','Audio player, dB meters','Folders and favourites']],
+    ['Presentations', '#FB923C', ['PowerPoint with animations','PDF slides','Canva and web pages','Cameras and live sources','Picture slideshows','Lower thirds · beta']],
+    ['Screens', '#38BDF8', ['A look for each screen','NDI and OMT outputs','Stage displays you design','Broadcast overlay output','Live monitors','Browser outputs · beta']],
+    ['Control', '#4ADE80', ['Scenes for all screens','Cues that run many actions','Deck Control buttons','MIDI, OSC and Companion','Phone and tablet control','Shortcuts, slide triggers']],
+    ['Team', '#A78BFA', ['Recording and snapshots','Pastor controls the slides','Messages to the stage','App lock and autosave','English and Filipino']],
   ];
-  const bEls = bCards.map(([h, col, p]) => { const d = document.createElement('div'); d.className = 'bento'; d.innerHTML = `<h4 style="color:${col}">${h}</h4><p>${p}</p>`; bGrid.appendChild(d); return d; });
+  const bEls = bCards.map(([h, col, items]) => {
+    const d = document.createElement('div'); d.className = 'bento';
+    d.innerHTML = `<h4 style="color:${col}">${h}</h4><ul>${items.map(i => `<li>${i}</li>`).join('')}</ul>`;
+    bGrid.appendChild(d); return d;
+  });
 
   const scs = [1,2,3,4,5,6,7].map(i => document.getElementById('s' + i));
   const sds = [0,1,2,3,4].map(i => document.getElementById('sd' + i));
   const pills = [...document.querySelectorAll('.pill')];
+  const topCur = document.getElementById('topCursor');
 
   function renderFrame(f) {
-    f = Math.max(0, Math.min(539, Math.round(f)));
+    // Continuous float f for silky 60fps+ interpolation; Math.floor(f) ONLY for slider/HUD readout!
+    f = Math.max(0, Math.min(539, Number(f) || 0));
     let act = 0;
     if (f <= 74) act = 0; else if (f <= 149) act = 1; else if (f <= 229) act = 2;
     else if (f <= 329) act = 3; else if (f <= 399) act = 4; else if (f <= 479) act = 5; else act = 6;
     scs.forEach((el, i) => el.style.display = i === act ? (i === 6 ? 'flex' : 'block') : 'none');
+    topCur.style.display = 'none';
 
     if (act === 0) {
       const p = eOut(prog(f, 0, 52));
-      document.getElementById('s1-clk').textContent = `09:59:${54 + Math.min(5, Math.floor(f / 12))}`;
+      document.getElementById('s1-clk').textContent = `09:59:${54 + Math.min(5, Math.floor(f / 14))}`;
       document.getElementById('s1-scene').style.transform = `scale(${lerp(3.6, 1.0, p).toFixed(3)})`;
     } else if (act === 1) {
-      const p = eOut(prog(f, 75, 108));
-      const dx = (f - 75) * 2.4;
+      const dx = (f - 75) * 2.2;
       document.getElementById('mq1').style.transform = `translateX(${-dx}px)`;
       document.getElementById('mq2').style.transform = `translateX(${dx - 160}px)`;
       document.getElementById('mq3').style.transform = `translateX(${-dx * 0.8}px)`;
-      document.getElementById('s2-icon').style.transform = `translate(-50%,-50%) rotateY(${lerp(180, 0, p).toFixed(1)}deg) scale(${lerp(0.6, 1, p).toFixed(3)})`;
+      const tri = document.getElementById('s2-tri');
+      const ring = document.getElementById('s2-ring');
+      const ico = document.getElementById('s2-icon');
+      if (f < 92) {
+        tri.style.display = 'block'; ring.style.display = 'block'; ico.style.display = 'none';
+        const rp = eOut(prog(f, 75, 91));
+        tri.style.transform = `translate(-50%,-50%) scale(${lerp(1.4, 0.55, rp).toFixed(3)})`;
+        const rsz = lerp(70, 320, rp);
+        ring.style.width = rsz + 'px'; ring.style.height = rsz + 'px';
+        ring.style.opacity = (1 - prog(f, 84, 91)).toFixed(2);
+      } else {
+        tri.style.display = 'none'; ring.style.display = 'none'; ico.style.display = 'flex';
+        const fp = eOut(prog(f, 92, 114));
+        ico.style.transform = `translate(-50%,-50%) rotateY(${lerp(180, 0, fp).toFixed(1)}deg) scale(${lerp(0.65, 1, fp).toFixed(3)})`;
+      }
     } else if (act === 2) {
-      const showVerse = f >= 188;
+      const showVerse = f >= 186;
       document.getElementById('s3-bar').style.display = showVerse ? 'none' : 'flex';
       document.getElementById('s3-verse').style.display = showVerse ? 'flex' : 'none';
-      document.getElementById('s3-typed').textContent = 'John 3:16'.slice(0, Math.floor(prog(f, 152, 182) * 9));
-      document.getElementById('s3-verse').style.transform = `scale(${lerp(0.88, 1, eOut(prog(f, 188, 204))).toFixed(3)})`;
+      if (!showVerse) {
+        const txt = 'John 3:16';
+        document.getElementById('s3-typed').textContent = txt.slice(0, Math.floor(prog(f, 152, 180) * txt.length));
+        document.getElementById('s3-caret').style.opacity = (Math.floor(f / 4) % 2 === 0 || f < 180) ? 1 : 0.25;
+      } else {
+        const v1 = eOut(prog(f, 186, 194)), v2 = eOut(prog(f, 188, 196)), v3 = eOut(prog(f, 191, 199));
+        const v4 = eOut(prog(f, 195, 205)), v5 = eOut(prog(f, 200, 209)), v6 = eOut(prog(f, 205, 212));
+        document.getElementById('v-l1').style.transform = `translateY(${lerp(36, 0, v1).toFixed(1)}px)`;
+        document.getElementById('v-l2').style.transform = `translateY(${lerp(88, 0, v2).toFixed(1)}px)`;
+        document.getElementById('v-l3').style.transform = `translateY(${lerp(52, 0, v3).toFixed(1)}px)`;
+        document.getElementById('v-l4').style.opacity = v4.toFixed(2);
+        document.getElementById('v-l5').style.transform = `translateY(${lerp(40, 0, v5).toFixed(1)}px)`;
+        document.getElementById('v-l6').style.opacity = v6.toFixed(2);
+      }
     } else if (act === 3) {
-      // 3D passthrough of square/screen divs synced by one green Sermon button!
-      const pass = eOut(prog(f, 230, 265));
+      // Exact T4 flow: big green "Sermon" button clicked -> pulls back to reveal all synced screens!
       const clicked = f >= 278;
+      const pull = eOut(prog(f, 282, 304));
+      const bEl = document.getElementById('s4-btn');
+      const press = (f >= 274 && f <= 280) ? 0.92 : 1;
+      const bw = lerp(186, 86, pull), bh = lerp(186, 86, pull);
+      bEl.style.width = bw + 'px'; bEl.style.height = bh + 'px';
+      bEl.style.fontSize = lerp(28, 14, pull).toFixed(1) + 'px';
+      bEl.style.borderRadius = lerp(20, 14, pull).toFixed(1) + 'px';
+      bEl.style.top = lerp(196, 266, pull).toFixed(1) + 'px';
+      bEl.style.transform = `translate(-50%,-50%) scale(${press})`;
+
+      document.getElementById('s4-top').style.opacity = (1 - prog(f, 280, 288)).toFixed(2);
+      document.getElementById('s4-h').style.opacity = eOut(prog(f, 284, 294)).toFixed(2);
+
+      const sHTML = clicked
+        ? [
+            '<div style="width:100%;display:flex;align-items:center;justify-content:space-between;text-align:left;padding:0 4px;"><span style="font-size:13px;font-weight:800;line-height:1.05;">Grace<br>upon<br>grace</span><span style="width:18px;height:18px;border-radius:50%;background:#22C55E;flex-shrink:0;"></span></div>',
+            '<div style="font-size:8px;opacity:0.75;margin-bottom:4px;">John 1:16 · KJV</div><div style="font-size:11px;font-weight:700;line-height:1.25;">And of his fullness have all we received, and grace for grace.</div>',
+            'Grace for grace.',
+            '<div style="font-size:28px;font-weight:800;line-height:1;letter-spacing:-0.04em;">24:59</div><div style="font-size:8px;opacity:0.75;margin-top:2px;">Next: John 1:16</div>',
+            'Grace upon grace'
+          ]
+        : ['TV DISPLAY', 'LED WALL · MAIN', 'BROWSER OUT', 'STAGE DISPLAY · 24:59', 'LIVE STREAM · NDI'];
       sds.forEach((d, i) => {
-        const z = lerp(-260 + i * 30, 0, pass);
-        d.style.transform = `translateZ(${z.toFixed(1)}px) rotateY(${(i - 2) * 6}deg)`;
-        d.classList.toggle('sermon', clicked);
+        d.innerHTML = sHTML[i];
+        d.classList.toggle('sermon-light', clicked && i === 0);
+        d.classList.toggle('sermon-dark', clicked && i !== 0);
+        d.style.opacity = lerp(0.28, 1.0, pull).toFixed(2);
+        const z = lerp(-180 + i * 24, 0, pull);
+        d.style.transform = `translateZ(${z.toFixed(1)}px) rotateY(${lerp((i - 2) * 7, 0, pull).toFixed(1)}deg)`;
       });
-      const bScale = (f >= 275 && f <= 283) ? 0.9 : lerp(0.4, 1, eOut(prog(f, 248, 266)));
-      document.getElementById('s4-btn').style.transform = `translate(-50%,-50%) scale(${bScale.toFixed(3)})`;
-      document.getElementById('s4-top').style.opacity = clicked ? 0 : 1;
-      document.getElementById('s4-h').style.opacity = clicked ? 1 : 0;
+      if (f >= 256 && f <= 284) {
+        topCur.style.display = 'block';
+        const cp = eOut(prog(f, 256, 273));
+        topCur.style.left = lerp(472, 368, cp).toFixed(1) + 'px';
+        topCur.style.top = lerp(312, 232, cp).toFixed(1) + 'px';
+        topCur.style.transform = `scale(${f >= 274 && f <= 280 ? 0.85 : 1})`;
+      }
     } else if (act === 4) {
-      const p = eOut(prog(f, 330, 354));
-      document.getElementById('s5-phone').style.transform = `translateY(${lerp(80, 0, p).toFixed(1)}px)`;
+      const dp = eOut(prog(f, 330, 344));
+      const pp = eOut(prog(f, 346, 364));
+      document.getElementById('s5-deck').style.transform = `scale(${lerp(0.86, 1, dp).toFixed(3)})`;
+      document.getElementById('s5-deck-lbl').style.opacity = dp.toFixed(2);
+      document.getElementById('s5-mini').style.opacity = dp.toFixed(2);
+      document.getElementById('s5-phone').style.opacity = pp.toFixed(2);
+      document.getElementById('s5-phone').style.transform = `translateY(${lerp(90, 0, pp).toFixed(1)}px) rotate(-5deg)`;
+      document.getElementById('s5-phone-lbl').style.opacity = eOut(prog(f, 352, 366)).toFixed(2);
     } else if (act === 5) {
-      const litIdx = Math.min(7, Math.floor((f - 400) / 10));
+      const litIdx = Math.min(7, Math.floor((f - 404) / 9));
       bEls.forEach((el, i) => {
         const p = eOut(prog(f, 400 + i * 2, 412 + i * 2));
-        el.style.opacity = p;
-        el.style.transform = `translateY(${lerp(18, 0, p).toFixed(1)}px)`;
+        el.style.opacity = p.toFixed(2);
+        el.style.transform = `translateY(${lerp(16, 0, p).toFixed(1)}px)`;
         el.classList.toggle('lit', i === litIdx);
       });
     } else {
       const p = eOut(prog(f, 480, 502));
-      document.getElementById('s7-cta').style.transform = `scale(${lerp(0.85, 1, p).toFixed(3)})`;
+      document.getElementById('s7-cta').style.transform = `scale(${lerp(0.86, 1, p).toFixed(3)})`;
+      if (f >= 496) {
+        topCur.style.display = 'block';
+        const cp = eOut(prog(f, 496, 518));
+        topCur.style.left = lerp(520, 412, cp).toFixed(1) + 'px';
+        topCur.style.top = lerp(356, 304, cp).toFixed(1) + 'px';
+      }
     }
 
-    document.getElementById('slider').value = f;
-    document.getElementById('readout').textContent = `f${String(f).padStart(3,'0')} / 539 · ${(f/30).toFixed(2)}s`;
+    const fDisp = Math.floor(f);
+    document.getElementById('slider').value = fDisp;
+    document.getElementById('readout').textContent = `f${String(fDisp).padStart(3,'0')} / 539 · ${(f/30).toFixed(2)}s`;
     pills.forEach((p, i) => p.classList.toggle('active', i === act));
   }
   window.renderFrame = renderFrame;
