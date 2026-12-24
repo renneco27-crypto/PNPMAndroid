@@ -113,8 +113,8 @@
     #s4-nv-ly { position: absolute; left: 26px; top: 102px; width: 390px; text-align: center; display: flex; flex-direction: column; gap: 22px; }
     .nv-dim { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 700; font-style: italic; color: rgba(255,255,255,0.48); line-height: 1.25; }
     .nv-live { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 21px; font-weight: 800; color: #fff; line-height: 1.22; letter-spacing: -0.02em; }
-    #s4-side { position: absolute; right: 18px; top: 52px; width: 178px; display: flex; flex-direction: column; gap: 10px; }
-    .side-pv { height: 74px; border-radius: 8px; border: 1.5px solid rgba(255,255,255,0.18); background: rgba(20,16,34,0.92); padding: 8px; font-size: 7.5px; color: #d4d4d8; display: flex; flex-direction: column; justify-content: center; text-align: center; position: relative; }
+    #s4-side { position: absolute; right: 18px; top: 52px; width: 178px; display: flex; flex-direction: column; gap: 10px; perspective: 600px; transform-style: preserve-3d; }
+    .side-pv { height: 74px; border-radius: 8px; border: 1.5px solid rgba(255,255,255,0.18); background: rgba(20,16,34,0.92); padding: 8px; font-size: 7.5px; color: #d4d4d8; display: flex; flex-direction: column; justify-content: center; text-align: center; position: relative; transform: rotateY(-16deg); transform-origin: right center; }
     .side-pv.live-c { border: 2.5px solid #F59E0B; background: linear-gradient(135deg, #422006, #1A120A); box-shadow: 0 0 24px rgba(245,158,11,0.35); color: #fff; font-weight: 700; }
 
     /* S5: Gold Search Bar -> 3D Camera Pass-Through -> John 3:16 */
@@ -377,12 +377,12 @@
           <div style="background:#171A24;border-radius:4px;padding:6px;line-height:1.35;color:#d4d4d8;">16 For God so loved the world, that he gave his only begotten Son...</div>
         </div>
         <div id="tr-wide">
-          <div>
+          <div id="tr-half-l">
             <div style="font-size:9px;color:#F4C95D;font-weight:800;margin-bottom:6px;">John 3:16 · KJV</div>
             <div style="font-size:12px;font-weight:700;line-height:1.38;">For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.</div>
           </div>
-          <div style="width:1px;height:146px;background:rgba(244,201,93,0.65);"></div>
-          <div>
+          <div id="tr-div" style="width:1px;height:146px;background:rgba(244,201,93,0.65);"></div>
+          <div id="tr-half-r">
             <div style="font-size:9px;color:#F4C95D;font-weight:800;margin-bottom:6px;">Juan 3:16 · Ang Biblia 1905</div>
             <div style="font-size:11.5px;font-weight:700;line-height:1.35;">Sapagka't gayon na lamang ang pagsinta ng Dios sa sanglibutan, na ibinigay niya ang kaniyang bugtong na Anak, upang ang sinomang sa kaniya'y sumampalataya ay huwag mapahamak, kundi magkaroon ng buhay na walang hanggan.</div>
           </div>
@@ -405,11 +405,11 @@
       <div class="sc" id="s8o">
         <div id="s8o-cam">
           <div id="s8o-hdr">Every screen. <span style="color:#A855F7;">Its own look.</span></div>
-          <div class="out-scr" style="left:16px;top:92px;width:136px;height:82px;background:radial-gradient(circle at 75% 75%,#1D4ED8,#060A16);"><span class="out-tag">TV</span><div style="font-size:9px;font-weight:800;">This is my story,<br>this is my song</div></div>
-          <div class="out-scr" style="left:184px;top:72px;width:272px;height:148px;background:radial-gradient(circle at 22% 72%,#7E22CE,#0B0716 64%);"><span class="out-tag">LED WALL</span><div style="font-size:14px;font-weight:800;line-height:1.25;">This is my story, this is my song<br>Praising my Savior all the day long</div></div>
-          <div class="out-scr" style="right:16px;top:92px;width:136px;height:82px;background:linear-gradient(28deg,#0B0812 35%,#EA580C 60%,#0B0812 85%);"><span class="out-tag">BROWSER</span><div style="font-size:9px;font-weight:800;">This is my story,<br>this is my song</div></div>
-          <div class="out-scr" style="left:72px;top:236px;width:196px;height:96px;background:#0C0D12;padding:10px;align-items:flex-start;text-align:left;"><span class="out-tag">STAGE DISPLAY</span><div style="display:flex;width:100%;justify-content:space-between;align-items:flex-start;"><div style="font-size:7px;line-height:1.4;"><span style="color:#FACC15;">D &nbsp; G &nbsp; D</span><br>This is my story, this is my song<br><span style="color:#FACC15;">G &nbsp; D/F# &nbsp; E7</span><br>Praising my Savior</div><div style="font-size:12px;font-weight:800;">10:07 AM</div></div></div>
-          <div class="out-scr" style="right:72px;top:236px;width:196px;height:96px;background:linear-gradient(180deg,#581C87,#0B0814);justify-content:flex-end;padding:8px;"><span class="out-tag">LIVE STREAM</span><div style="width:100%;background:rgba(126,34,206,0.85);padding:5px;border-radius:4px;font-size:7.5px;font-weight:800;">This is my story, this is my song</div></div>
+          <div class="out-scr" id="out-tv" style="left:16px;top:92px;width:136px;height:82px;background:radial-gradient(circle at 75% 75%,#1D4ED8,#060A16);z-index:12;"><span class="out-tag">TV</span><div style="font-size:9px;font-weight:800;">This is my story,<br>this is my song</div></div>
+          <div class="out-scr" id="out-wall" style="left:184px;top:72px;width:272px;height:148px;background:radial-gradient(circle at 22% 72%,#7E22CE,#0B0716 64%);z-index:20;"><span class="out-tag">LED WALL</span><div style="font-size:14px;font-weight:800;line-height:1.25;">This is my story, this is my song<br>Praising my Savior all the day long</div></div>
+          <div class="out-scr" id="out-browser" style="right:16px;top:92px;width:136px;height:82px;background:linear-gradient(28deg,#0B0812 35%,#EA580C 60%,#0B0812 85%);z-index:12;"><span class="out-tag">BROWSER</span><div style="font-size:9px;font-weight:800;">This is my story,<br>this is my song</div></div>
+          <div class="out-scr" id="out-stage" style="left:72px;top:236px;width:196px;height:96px;background:#0C0D12;padding:10px;align-items:flex-start;text-align:left;z-index:14;"><span class="out-tag">STAGE DISPLAY</span><div style="display:flex;width:100%;justify-content:space-between;align-items:flex-start;"><div style="font-size:7px;line-height:1.4;"><span style="color:#FACC15;">D &nbsp; G &nbsp; D</span><br>This is my story, this is my song<br><span style="color:#FACC15;">G &nbsp; D/F# &nbsp; E7</span><br>Praising my Savior</div><div style="font-size:12px;font-weight:800;">10:07 AM</div></div></div>
+          <div class="out-scr" id="out-stream" style="right:72px;top:236px;width:196px;height:96px;background:linear-gradient(180deg,#581C87,#0B0814);justify-content:flex-end;padding:8px;z-index:14;"><span class="out-tag">LIVE STREAM</span><div style="width:100%;background:rgba(126,34,206,0.85);padding:5px;border-radius:4px;font-size:7.5px;font-weight:800;">This is my story, this is my song</div></div>
         </div>
         <div id="s8o-omt" style="position:absolute;top:14px;left:50%;transform:translateX(-50%);display:none;gap:14px;z-index:32;font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:800;color:#e4e4e7;background:rgba(15,17,24,0.88);border:1px solid rgba(255,255,255,0.2);padding:4px 14px;border-radius:99px;"><span>OMT</span><span style="color:#6b7280;">·</span><span>HDMI</span></div>
         <div id="s8o-lbl">The wall.</div>
@@ -657,17 +657,18 @@
         tri.style.display = 'none'; lock.style.display = 'flex';
         const fp = eExpo(prog(f, 187, 201));
         const slideIn = eOut(prog(f, 247, 259));
-        const slideOut = eInOut(prog(f, 320, 328));
-        const bVis = slideIn * (1 - slideOut);
+        // Real vidB f0316..f0328: brand tilts/masks upward while #s2-ico stays FIXED in place (no off-screen push!)
+        const maskOut = eInOut(prog(f, 316, 328));
+        const bVis = slideIn * (1 - maskOut);
         brand.style.opacity = bVis.toFixed(2);
-        brand.style.transform = `translateX(${(lerp(-60, 0, slideIn) + slideOut * -140).toFixed(1)}px)`;
+        brand.style.transform = `translate(${lerp(-60, 0, slideIn).toFixed(1)}px, ${(-maskOut * 28).toFixed(1)}px) rotate(${(-maskOut * 3).toFixed(1)}deg)`;
         const iconShift = eInOut(prog(f, 320, 332));
-        const tx = lerp(-50, -210, iconShift);
+        const tx = lerp(-50, -142, iconShift);
         lock.style.transform = `translate(${tx.toFixed(1)}%, -50%) rotateY(${lerp(180, 0, fp).toFixed(1)}deg) scale(${lerp(0.72, 1.0, fp).toFixed(3)})`;
         if (f >= 328) {
-          const bp = eInOut(prog(f, 328, 340));
+          const bp = eInOut(prog(f, 328, 344));
           portal.style.display = 'block';
-          const p1 = lerp(38, -45, Math.pow(bp, 1.4));
+          const p1 = lerp(42, -45, Math.pow(bp, 1.4));
           const p2 = lerp(58, 165, Math.pow(bp, 1.4));
           const yTop = lerp(38, -65, Math.pow(bp, 1.4));
           const yBot = lerp(62, 165, Math.pow(bp, 1.4));
@@ -676,45 +677,61 @@
       }
     }
 
-    // S3 (345..529): Fast 18f 3D window entrance -> steady UI -> 16f cursor glide -> click -> snappy 14f expand (506..520)
+    // S3 (345..529): Real vidB 3D tilted floating panels (345..395) -> assemble flat (396..430) -> zoom into Blessed Assurance (431..485) -> Chorus expand (498..522)
     else if (act === 2) {
-      const wp = eExpo(prog(f, 345, 363));
-      document.getElementById('s3-win').style.transform = `rotateY(${lerp(-20, 0, wp).toFixed(1)}deg) rotateX(${lerp(12, 0, wp).toFixed(1)}deg) scale(${lerp(0.82, 1, wp).toFixed(3)})`;
-      document.getElementById('s3-hdr').style.opacity = eOut(prog(f, 348, 360)).toFixed(2);
+      const win = document.getElementById('s3-win');
+      const hdr = document.getElementById('s3-hdr');
       const exp = document.getElementById('s3-expand');
-      if (f >= 455 && f <= 506) {
-        topCur.style.display = 'block';
-        const cp = eInOut(prog(f, 455, 471));
-        topCur.style.left = lerp(490, 324, cp).toFixed(1) + 'px';
-        topCur.style.top = lerp(310, 146, cp).toFixed(1) + 'px';
-        topCur.style.transform = `scale(${f >= 472 && f <= 480 ? 0.85 : 1})`;
+      if (f < 396) {
+        const p = eExpo(prog(f, 345, 395));
+        win.style.transform = `rotateX(${lerp(18, 10, p).toFixed(1)}deg) rotateY(${lerp(-28, -16, p).toFixed(1)}deg) rotateZ(${lerp(-8, -3, p).toFixed(1)}deg) scale(${lerp(0.72, 0.88, p).toFixed(3)})`;
+        hdr.style.opacity = eOut(prog(f, 370, 392)).toFixed(2);
+      } else if (f < 431) {
+        const p = eInOut(prog(f, 396, 430));
+        win.style.transform = `rotateX(${lerp(10, 0, p).toFixed(1)}deg) rotateY(${lerp(-16, 0, p).toFixed(1)}deg) rotateZ(${lerp(-3, 0, p).toFixed(1)}deg) scale(${lerp(0.88, 1.0, p).toFixed(3)})`;
+        hdr.style.opacity = (1 - prog(f, 418, 430)).toFixed(2);
+      } else {
+        const zp = eInOut(prog(f, 431, 485));
+        win.style.transform = `scale(${lerp(1.0, 1.22, zp).toFixed(3)}) translateY(${(-zp * 18).toFixed(1)}px)`;
+        hdr.style.opacity = '0';
       }
-      if (f >= 506) {
-        const ep = eInOut(prog(f, 506, 520));
+      if (f >= 445 && f <= 500) {
+        topCur.style.display = 'block';
+        const cp = eInOut(prog(f, 445, 470));
+        topCur.style.left = lerp(490, 324, cp).toFixed(1) + 'px';
+        topCur.style.top = lerp(310, 142, cp).toFixed(1) + 'px';
+        topCur.style.transform = `scale(${f >= 472 && f <= 482 ? 0.85 : 1})`;
+      }
+      if (f >= 498) {
+        const ep = eInOut(prog(f, 498, 522));
         exp.style.display = 'block';
         exp.style.width = lerp(176, 650, ep).toFixed(1) + 'px';
         exp.style.height = lerp(96, 370, ep).toFixed(1) + 'px';
         exp.style.borderRadius = lerp(10, 0, ep).toFixed(1) + 'px';
-        exp.style.opacity = eOut(prog(f, 506, 511)).toFixed(2);
+        exp.style.opacity = eOut(prog(f, 498, 505)).toFixed(2);
       } else { exp.style.display = 'none'; }
     }
 
-    // S4 (530..830): Crisp 4f/chord drops -> 10f pill -> 12f cursor glide -> D->E->F -> 12f Next line, in view + real Verse 2 scroll!
+    // S4 (530..830): 4 real keys D -> Eb -> E -> F -> cross-dissolve to Next line, in view + 3D tilted cards + real Verse 2 swap!
     else if (act === 3) {
       const main = document.getElementById('s4-main');
       const nv = document.getElementById('s4-nextview');
       const tb = document.getElementById('s4-tb');
       const plus = document.getElementById('s4-plus');
-      const nvP = eInOut(prog(f, 738, 750));
+      const nvP = eInOut(prog(f, 732, 744));
       tb.style.opacity = (eOut(prog(f, 636, 646)) * (1 - nvP)).toFixed(2);
-      const kIdx = f < 672 ? 0 : (f < 704 ? 1 : 2);
+      let kIdx = 0;
+      if (f >= 715) kIdx = 3;
+      else if (f >= 689) kIdx = 2;
+      else if (f >= 670) kIdx = 1;
       const keySet = [
-        ['D', ['D','G','D'], ['G','D/F#','E7','A']],
-        ['E', ['E','A','E'], ['A','E/G#','F#7','B']],
-        ['F', ['F','Bb','F'], ['Bb','F/A','G7','C']],
+        ['D',  ['D','G','D'],    ['G','D/F#','E7','A']],
+        ['Eb', ['Eb','Ab','Eb'], ['Ab','Eb/G','F7','Bb']],
+        ['E',  ['E','A','E'],    ['A','E/G#','F#7','B']],
+        ['F',  ['F','Bb','F'],   ['Bb','F/A','G7','C']],
       ][kIdx];
       document.getElementById('s4-key').textContent = keySet[0];
-      plus.classList.toggle('hit', (f >= 670 && f <= 680) || (f >= 702 && f <= 718));
+      plus.classList.toggle('hit', (f >= 668 && f <= 678) || (f >= 687 && f <= 698) || (f >= 713 && f <= 724));
       const cIds = ['c1a','c1b','c1c','c2a','c2b','c2c','c2d'];
       const vals = [...keySet[1], ...keySet[2]];
       cIds.forEach((id, i) => {
@@ -728,24 +745,28 @@
       main.style.transform = `scale(${lerp(1, 0.84, nvP).toFixed(3)})`;
       nv.style.display = nvP > 0.02 ? 'block' : 'none';
       nv.style.opacity = nvP.toFixed(2);
-      document.getElementById('s4-side').style.transform = `translateX(${lerp(70, 0, nvP).toFixed(1)}px)`;
 
-      // Real verse scroll sub-beat (786..820): Chorus scrolls up and Verse 2 becomes Live!
-      const scrollP = eInOut(prog(f, 786, 800));
+      // Real Verse 2 live text swap at f798..f812 + 3D tilted right-hand cards scrolling upward
+      const swapP = eInOut(prog(f, 798, 812));
       const nvLy = document.getElementById('s4-nv-ly');
-      nvLy.style.transform = `translateY(${(-scrollP * 38).toFixed(1)}px)`;
+      if (swapP >= 0.5) {
+        nvLy.innerHTML = '<div class="nv-dim">This is my story, this is my song<br>Praising my Savior all the day long</div><div class="nv-live">Perfect submission, all is at rest<br>I in my Savior am happy and blest</div><div class="nv-dim">Watching and waiting, looking above<br>Filled with His goodness, lost in His love</div>';
+      } else {
+        nvLy.innerHTML = '<div class="nv-dim">Blessed assurance, Jesus is mine<br>O what a foretaste of glory divine</div><div class="nv-live">This is my story, this is my song<br>Praising my Savior all the day long</div><div class="nv-dim">Perfect submission, all is at rest<br>I in my Savior am happy and blest</div>';
+      }
+      document.getElementById('s4-side').style.transform = `translate(${lerp(70, 0, nvP).toFixed(1)}px, ${(-swapP * 26).toFixed(1)}px)`;
       const sideCards = document.querySelectorAll('#s4-side .side-pv');
       if (sideCards.length === 3) {
-        sideCards[1].classList.toggle('live-c', scrollP < 0.5);
-        sideCards[2].classList.toggle('live-c', scrollP >= 0.5);
+        sideCards[1].classList.toggle('live-c', swapP < 0.5);
+        sideCards[2].classList.toggle('live-c', swapP >= 0.5);
       }
 
-      if (f >= 648 && f <= 726) {
+      if (f >= 648 && f <= 728) {
         topCur.style.display = 'block';
         const cp = eOut(prog(f, 648, 660));
         topCur.style.left = lerp(470, 388, cp).toFixed(1) + 'px';
         topCur.style.top = lerp(120, 40, cp).toFixed(1) + 'px';
-        topCur.style.transform = `scale(${((f>=670&&f<=680)||(f>=702&&f<=712))?0.85:1})`;
+        topCur.style.transform = `scale(${((f>=668&&f<=676)||(f>=687&&f<=695)||(f>=713&&f<=721))?0.85:1})`;
       }
       if (f >= 824) flash.style.opacity = (prog(f, 824, 830) * 0.72).toFixed(3);
     }
@@ -799,13 +820,17 @@
       }
     }
 
-    // S6 (946..1010): Fast 12f entrance (946..958) -> hold -> snappy 10f zoom out (999..1009)
+    // S6 (946..1010): Continuous 3D perspective drift (950..988) -> split/shatter open outward (989..1010) directly into S7 3D corridor!
     else if (act === 5) {
       const p = eExpo(prog(f, 946, 958));
-      const outP = eInOut(prog(f, 999, 1009));
-      document.getElementById('tr-app').style.transform = `translateX(${lerp(-70,0,p).toFixed(1)}px) rotateY(${lerp(24,14,p).toFixed(1)}deg) scale(${lerp(1,1.35,outP).toFixed(3)})`;
-      document.getElementById('tr-wide').style.transform = `translateX(${lerp(70,0,p).toFixed(1)}px) rotateY(${lerp(-22,-10,p).toFixed(1)}deg) scale(${lerp(1,1.45,outP).toFixed(3)})`;
-      document.getElementById('s6t').style.opacity = (1 - outP).toFixed(2);
+      const drift = prog(f, 958, 989);
+      const split = eInOut(prog(f, 989, 1010));
+      document.getElementById('tr-app').style.transform = `translateX(${(lerp(-70,0,p) - split * 120).toFixed(1)}px) rotateY(${lerp(18, 12, drift).toFixed(1)}deg) scale(${lerp(1,1.3,split).toFixed(3)})`;
+      document.getElementById('tr-wide').style.transform = `translateX(${lerp(70,0,p).toFixed(1)}px) rotateY(${lerp(-16, -10, drift).toFixed(1)}deg) scale(${lerp(1,1.45,split).toFixed(3)})`;
+      document.getElementById('tr-half-l').style.transform = `translateX(${(-split * 140).toFixed(1)}px)`;
+      document.getElementById('tr-half-r').style.transform = `translateX(${(split * 140).toFixed(1)}px)`;
+      document.getElementById('tr-div').style.opacity = (1 - split).toFixed(2);
+      document.getElementById('s6t').style.opacity = (1 - split).toFixed(2);
     }
 
     // S7 (1011..1225): ★ 4-WALL 3D BOX CORRIDOR + 3-slide PPT flip + 6 Live cameras side tags!
@@ -857,15 +882,37 @@
       lbl.style.opacity = (inP * (1 - exP)).toFixed(2);
     }
 
-    // S8 (1226..1499): Snappy 10-12f camera whips + holds + OMT · HDMI badge
+    // S8 (1226..1499): Single LED WALL (1226..1250) -> TV left (1250..1272) -> Stage/Stream bottom (1272..1298) -> Browser right (1298..1325) -> camera whips!
     else if (act === 7) {
       const cam = document.getElementById('s8o-cam');
       const lbl = document.getElementById('s8o-lbl');
       const omt = document.getElementById('s8o-omt');
+      const hdr = document.getElementById('s8o-hdr');
+      const tv = document.getElementById('out-tv');
+      const wall = document.getElementById('out-wall');
+      const brw = document.getElementById('out-browser');
+      const stg = document.getElementById('out-stage');
+      const stm = document.getElementById('out-stream');
+
+      const wP = eExpo(prog(f, 1226, 1244));
+      const tvP = eExpo(prog(f, 1250, 1272));
+      const botP = eExpo(prog(f, 1272, 1298));
+      const brwP = eExpo(prog(f, 1298, 1325));
+
+      wall.style.transform = `scale(${lerp(0.84, 1.0, wP).toFixed(3)})`;
+      tv.style.opacity = tvP.toFixed(2);
+      tv.style.transform = `translateX(${lerp(140, 0, tvP).toFixed(1)}px) scale(${lerp(0.85, 1, tvP).toFixed(3)})`;
+      stg.style.opacity = botP.toFixed(2);
+      stg.style.transform = `translateY(${lerp(-95, 0, botP).toFixed(1)}px) scale(${lerp(0.88, 1, botP).toFixed(3)})`;
+      stm.style.opacity = botP.toFixed(2);
+      stm.style.transform = `translateY(${lerp(-95, 0, botP).toFixed(1)}px) scale(${lerp(0.88, 1, botP).toFixed(3)})`;
+      brw.style.opacity = brwP.toFixed(2);
+      brw.style.transform = `translateX(${lerp(-140, 0, brwP).toFixed(1)}px) scale(${lerp(0.85, 1, brwP).toFixed(3)})`;
+      hdr.style.opacity = eOut(prog(f, 1295, 1318)).toFixed(2);
+
       let sc = 1, tx = 0, ty = 0, labelTxt = '';
       if (f < 1356) {
-        const p = eExpo(prog(f, 1226, 1240));
-        sc = lerp(0.86, 1.0, p); tx = 0; ty = 0; labelTxt = '';
+        sc = 1.0; tx = 0; ty = 0; labelTxt = '';
       } else if (f < 1399) {
         const p = eExpo(prog(f, 1356, 1368));
         sc = lerp(1.0, 2.05, p); tx = 0; ty = lerp(0, 38, p); labelTxt = 'The wall.';

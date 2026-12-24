@@ -237,6 +237,22 @@ def cmd_jumps(args):
     for fn, d in sorted(flagged, key=lambda x: -x[1])[:15]:
         print(f"    f{fn:04d}: delta_luma={d:.2f}")
 
+    # Static-hold detector (>2.0s / 60 frames motionless)
+    holds, run_start = [], None
+    for fn, d in steps:
+        if d < 0.35:
+            if run_start is None:
+                run_start = fn - args.step
+        else:
+            if run_start is not None and (fn - run_start) >= 60:
+                holds.append((run_start, fn - args.step, (fn - args.step - run_start) / 30.0))
+            run_start = None
+    if run_start is not None and (args.end - run_start) >= 60:
+        holds.append((run_start, args.end, (args.end - run_start) / 30.0))
+    print(f"  Static holds (>2.0s motionless): {len(holds)}")
+    for a, b, dur in holds:
+        print(f"    f{a:04d}..f{b:04d} ({dur:.2f}s static!)")
+
 
 def main():
     ap = argparse.ArgumentParser(description="Video-to-HTML Forensics Toolkit")
