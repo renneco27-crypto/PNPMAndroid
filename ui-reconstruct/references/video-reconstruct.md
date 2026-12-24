@@ -6,9 +6,36 @@ Part of `/ui-reconstruct` (**Video Mode**). Use whenever the user provides a ref
 
 **Script paths:**
 ```text
+C:\Users\yuze2\.gemini\config\skills\ui-reconstruct\scripts\video_forensics.py
 C:\Users\yuze2\.gemini\config\skills\ui-reconstruct\scripts\video_reconstruct.py
 C:\Users\yuze2\.gemini\config\skills\ui-reconstruct\scripts\fit_3d_pose.py
 ```
+
+---
+
+## Senior-Dev Forensics & Anti-Snap Gates (`video_forensics.py`)
+Powered by **PySceneDetect** (`Breakthrough/PySceneDetect`), **edge-only Small-Pink Onion Skin** (Sobel/Canny + 3× auto-crop), and **automated pop/snap detection** (ported from `gokayfem/video-to-css`):
+
+1. **Auto Scene Discovery (`scenes`):** Run `PySceneDetect` first so zero seconds or 3D pass-throughs are ever skipped:
+   ```powershell
+   python "C:\Users\yuze2\.gemini\config\skills\ui-reconstruct\scripts\video_forensics.py" scenes "<video.mp4>" "<work_dir>\forensics"
+   ```
+2. **1-Second 5-Frame Strip + Motion Transcript (`cut-second`):** Never inspect 8-row mega-sheets for micro-motion. Cut **1 second = 5 frames** into ONE crisp 1-row PNG (`sec_XX.png`) and fill `sec_XX.json` (`camera`, `micro_fx`, `easing`, `handoff_out`) BEFORE coding:
+   ```powershell
+   python "C:\Users\yuze2\.gemini\config\skills\ui-reconstruct\scripts\video_forensics.py" cut-second "<video.mp4>" 5 "<work_dir>\forensics"
+   ```
+3. **Duration & Gap Parity Gate (`coverage`):** Blocks completion if `abs(html_duration - video_duration) > 0.5s` or any second is missing/bland:
+   ```powershell
+   python "C:\Users\yuze2\.gemini\config\skills\ui-reconstruct\scripts\video_forensics.py" coverage "<video.mp4>" "<work_dir>\forensics" --html-duration 90.0
+   ```
+4. **Edge-Only Small-Pink Onion Skin + 3× Auto-Crop (`onion-micro`):** Immune to flat red backgrounds and flash frames; isolates `0.15%–18%` small-pink micro-animations (pulsing waves, cursors, chords, sliding words) and emits a 3× zoomed `REF | HTML | SMALL-PINK EDGE` strip:
+   ```powershell
+   python "C:\Users\yuze2\.gemini\config\skills\ui-reconstruct\scripts\video_forensics.py" onion-micro "<ref.png>" "<html.png>" "<out_micro.png>"
+   ```
+5. **Automated Pop/Snap Detector (`jumps`):** Measures consecutive frame-to-frame `|Δluma|` in the rendered HTML and flags every hard cut or abrupt modulo snap:
+   ```powershell
+   python "C:\Users\yuze2\.gemini\config\skills\ui-reconstruct\scripts\video_forensics.py" jumps "<recreation.html>" --start 0 --end 300 --step 2
+   ```
 
 ---
 
