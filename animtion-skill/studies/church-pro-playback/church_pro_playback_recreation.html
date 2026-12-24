@@ -401,7 +401,7 @@
         <div id="s7p-lbl">Video</div>
       </div>
 
-      <!-- S8 (exact vidB 0:45: 5-screen 3D stage with real camera pan & zoom onto Wall -> Stage -> Stream -> All 5!) -->
+      <!-- S8 (exact vidB 0:45: 5-screen 3D stage with real camera pan & zoom onto Wall -> Stage -> Stream -> All 5 + OMT HDMI!) -->
       <div class="sc" id="s8o">
         <div id="s8o-cam">
           <div id="s8o-hdr">Every screen. <span style="color:#A855F7;">Its own look.</span></div>
@@ -411,6 +411,7 @@
           <div class="out-scr" style="left:72px;top:236px;width:196px;height:96px;background:#0C0D12;padding:10px;align-items:flex-start;text-align:left;"><span class="out-tag">STAGE DISPLAY</span><div style="display:flex;width:100%;justify-content:space-between;align-items:flex-start;"><div style="font-size:7px;line-height:1.4;"><span style="color:#FACC15;">D &nbsp; G &nbsp; D</span><br>This is my story, this is my song<br><span style="color:#FACC15;">G &nbsp; D/F# &nbsp; E7</span><br>Praising my Savior</div><div style="font-size:12px;font-weight:800;">10:07 AM</div></div></div>
           <div class="out-scr" style="right:72px;top:236px;width:196px;height:96px;background:linear-gradient(180deg,#581C87,#0B0814);justify-content:flex-end;padding:8px;"><span class="out-tag">LIVE STREAM</span><div style="width:100%;background:rgba(126,34,206,0.85);padding:5px;border-radius:4px;font-size:7.5px;font-weight:800;">This is my story, this is my song</div></div>
         </div>
+        <div id="s8o-omt" style="position:absolute;top:14px;left:50%;transform:translateX(-50%);display:none;gap:14px;z-index:32;font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:800;color:#e4e4e7;background:rgba(15,17,24,0.88);border:1px solid rgba(255,255,255,0.2);padding:4px 14px;border-radius:99px;"><span>OMT</span><span style="color:#6b7280;">·</span><span>HDMI</span></div>
         <div id="s8o-lbl">The wall.</div>
       </div>
 
@@ -453,13 +454,20 @@
         <div id="s11-lbl">Your pastor<br>controls the slides.</div>
       </div>
 
-      <!-- S12 -->
+      <!-- S12: Record any screen -> Stage Message Send Modal -> REPEAT THE CHORUS (black->red) -->
       <div class="sc" id="s12">
         <div id="s12-rec">
           <div style="position:absolute;top:14px;left:0;right:0;text-align:center;font-family:'Plus Jakarta Sans',sans-serif;font-size:32px;font-weight:800;color:#fff;">Record any screen.</div>
           <div id="s12-box">
             <div style="position:absolute;top:12px;left:14px;background:#DC2626;color:#fff;font-size:9px;font-weight:800;padding:2px 8px;border-radius:99px;">● REC 00:42:18</div>
             <div id="s12-txt" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:34px;font-weight:800;color:#fff;text-align:center;">Let us pray.</div>
+          </div>
+        </div>
+        <div id="s12-modal" style="position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#7F1D1D,#1A0808 80%);display:none;align-items:center;justify-content:center;">
+          <div id="s12-dlg" style="width:320px;border-radius:12px;background:#14161E;border:1.5px solid #2F3446;padding:16px;box-shadow:0 24px 60px rgba(0,0,0,0.72);">
+            <div style="font-size:10px;font-weight:800;color:#9ca3af;margin-bottom:8px;">STAGE MESSAGE</div>
+            <div style="background:#0B0C10;border:1.5px solid #3B82F6;border-radius:7px;padding:9px 12px;font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:800;color:#fff;margin-bottom:12px;">REPEAT THE CHORUS</div>
+            <div style="display:flex;justify-content:flex-end;"><span id="s12-send" style="background:#3B82F6;color:#fff;font-size:11px;font-weight:800;padding:6px 16px;border-radius:6px;">Send</span></div>
           </div>
         </div>
         <div id="s12-rep">REPEAT THE<br>CHORUS</div>
@@ -583,7 +591,7 @@
     topCur.style.display = 'none';
     hBtn.style.display = 'none';
 
-    // S1 (0..169): Giant countdown close-up -> stage pullback (09:59:57..59) -> LED zoom-through -> white flash
+    // S1 (0..169): True 1s countdown ticks -> crisp 10f pullback (78..88) -> stage (89..155) -> snappy 10f LED zoom + flash (158..168)
     if (act === 0) {
       const cu = document.getElementById('s1-cu');
       const cuLbl = document.getElementById('s1-cu-lbl');
@@ -591,34 +599,34 @@
       const cuBar = document.getElementById('s1-cu-bar');
       const sc1 = document.getElementById('s1-scene');
       const clk = document.getElementById('s1-clk');
-      if (f < 96) {
+      if (f < 90) {
         cu.style.display = 'flex';
-        const pull = eInOut(prog(f, 76, 94));
-        cuLbl.textContent = f < 50 ? 'SUNDAY.' : '10 A.M.';
-        cuLbl.style.opacity = (1 - prog(f, 74, 84)).toFixed(2);
+        const pull = eInOut(prog(f, 78, 88));
+        cuLbl.textContent = f < 52 ? 'SUNDAY.' : '10 A.M.';
+        cuLbl.style.opacity = (1 - prog(f, 76, 82)).toFixed(2);
         cuLbl.style.transform = `translateY(${(-pull * 44).toFixed(1)}px)`;
         cuTime.textContent = f < 30 ? '59:54' : (f < 52 ? '59:55' : (f < 78 ? '59:56' : '09:59:57'));
         cuTime.style.fontSize = lerp(224, 68, pull).toFixed(1) + 'px';
         cuTime.style.textAlign = 'center';
         cuTime.style.transform = `translateX(${lerp(-24, 0, pull).toFixed(1)}px) scale(${lerp(1.04, 0.92, pull).toFixed(3)})`;
         cuBar.style.display = 'block';
-        cuBar.style.opacity = prog(f, 78, 88).toFixed(2);
-        cu.style.opacity = (1 - prog(f, 88, 96)).toFixed(2);
-        sc1.style.transform = `scale(${lerp(1.35, 1.0, eOut(prog(f, 84, 102))).toFixed(3)})`;
+        cuBar.style.opacity = prog(f, 78, 84).toFixed(2);
+        cu.style.opacity = (1 - prog(f, 84, 90)).toFixed(2);
+        sc1.style.transform = `scale(${lerp(1.35, 1.0, eOut(prog(f, 82, 92))).toFixed(3)})`;
       } else {
         cu.style.display = 'none';
         clk.textContent = `09:59:${f < 112 ? 57 : (f < 138 ? 58 : 59)}`;
-        const settle = eOut(prog(f, 84, 102));
-        const z = prog(f, 155, 169);
-        const sc = f < 102 ? lerp(1.35, 1.0, settle) : lerp(1.0, 5.2, Math.pow(z, 2.2));
+        const settle = eOut(prog(f, 82, 92));
+        const z = prog(f, 158, 168);
+        const sc = f < 92 ? lerp(1.35, 1.0, settle) : lerp(1.0, 5.2, Math.pow(z, 2.2));
         sc1.style.transform = `scale(${sc.toFixed(3)})`;
-        if (f >= 162) flash.style.opacity = prog(f, 162, 169).toFixed(3);
+        if (f >= 162) flash.style.opacity = prog(f, 162, 168).toFixed(3);
       }
     }
 
-    // S2 (170..344): Beating circle waves + expo-bezier Play Triangle zoom -> 3D flip -> Church Pro Playback SLIDES OUT -> dark portal
+    // S2 (170..344): Crisp 16f play-tri + waves -> 14f 3D flip -> hold -> 12f brand reveal -> hold -> 8f slide-out -> 12f portal
     else if (act === 1) {
-      if (f < 176) flash.style.opacity = (1 - prog(f, 170, 176)).toFixed(3);
+      if (f < 175) flash.style.opacity = (1 - prog(f, 170, 175)).toFixed(3);
       const dx = (f - 170) * 1.4;
       document.getElementById('mq1').style.transform = `translateX(${-dx}px)`;
       document.getElementById('mq2').style.transform = `translateX(${dx - 160}px)`;
@@ -631,13 +639,13 @@
       portal.style.display = 'none';
       waves.forEach(w => w.style.display = 'none');
 
-      if (f < 194) {
+      if (f < 187) {
         tri.style.display = 'block'; lock.style.display = 'none';
-        const rp = eExpo(prog(f, 170, 192));
-        const beat = 1 + 0.08 * Math.sin(prog(f, 170, 194) * Math.PI * 3);
+        const rp = eExpo(prog(f, 170, 186));
+        const beat = 1 + 0.08 * Math.sin(prog(f, 170, 187) * Math.PI * 3);
         tri.style.transform = `translate(-50%,-50%) scale(${(lerp(3.6, 0.56, rp) * beat).toFixed(3)}) rotate(${lerp(-28, 0, rp).toFixed(1)}deg)`;
         waves.forEach((w, idx) => {
-          const wp = prog(f, 172 + idx * 5, 190 + idx * 4);
+          const wp = prog(f, 171 + idx * 4, 184 + idx * 3);
           if (wp > 0 && wp < 1) {
             w.style.display = 'block';
             const sz = lerp(64, 380, eOut(wp));
@@ -647,17 +655,17 @@
         });
       } else {
         tri.style.display = 'none'; lock.style.display = 'flex';
-        const fp = eExpo(prog(f, 194, 224));
-        const slideIn = eOut(prog(f, 232, 256));
-        const slideOut = eInOut(prog(f, 316, 328));
+        const fp = eExpo(prog(f, 187, 201));
+        const slideIn = eOut(prog(f, 247, 259));
+        const slideOut = eInOut(prog(f, 320, 328));
         const bVis = slideIn * (1 - slideOut);
         brand.style.opacity = bVis.toFixed(2);
         brand.style.transform = `translateX(${(lerp(-60, 0, slideIn) + slideOut * -140).toFixed(1)}px)`;
-        const iconShift = eInOut(prog(f, 316, 336));
+        const iconShift = eInOut(prog(f, 320, 332));
         const tx = lerp(-50, -210, iconShift);
         lock.style.transform = `translate(${tx.toFixed(1)}%, -50%) rotateY(${lerp(180, 0, fp).toFixed(1)}deg) scale(${lerp(0.72, 1.0, fp).toFixed(3)})`;
-        if (f >= 326) {
-          const bp = eInOut(prog(f, 326, 344));
+        if (f >= 328) {
+          const bp = eInOut(prog(f, 328, 340));
           portal.style.display = 'block';
           const p1 = lerp(38, -45, Math.pow(bp, 1.4));
           const p2 = lerp(58, 165, Math.pow(bp, 1.4));
@@ -668,37 +676,37 @@
       }
     }
 
-    // S3 (345..529): App Window ("One window.") -> cursor clicks Chorus -> purple card expands to fill 640x360!
+    // S3 (345..529): Fast 18f 3D window entrance -> steady UI -> 16f cursor glide -> click -> snappy 14f expand (506..520)
     else if (act === 2) {
-      const wp = eExpo(prog(f, 345, 405));
+      const wp = eExpo(prog(f, 345, 363));
       document.getElementById('s3-win').style.transform = `rotateY(${lerp(-20, 0, wp).toFixed(1)}deg) rotateX(${lerp(12, 0, wp).toFixed(1)}deg) scale(${lerp(0.82, 1, wp).toFixed(3)})`;
-      document.getElementById('s3-hdr').style.opacity = eOut(prog(f, 350, 385)).toFixed(2);
+      document.getElementById('s3-hdr').style.opacity = eOut(prog(f, 348, 360)).toFixed(2);
       const exp = document.getElementById('s3-expand');
-      if (f >= 440 && f <= 504) {
+      if (f >= 455 && f <= 506) {
         topCur.style.display = 'block';
-        const cp = eInOut(prog(f, 440, 488));
+        const cp = eInOut(prog(f, 455, 471));
         topCur.style.left = lerp(490, 324, cp).toFixed(1) + 'px';
         topCur.style.top = lerp(310, 146, cp).toFixed(1) + 'px';
-        topCur.style.transform = `scale(${f >= 490 && f <= 500 ? 0.85 : 1})`;
+        topCur.style.transform = `scale(${f >= 472 && f <= 480 ? 0.85 : 1})`;
       }
-      if (f >= 498) {
-        const ep = eInOut(prog(f, 498, 529));
+      if (f >= 506) {
+        const ep = eInOut(prog(f, 506, 520));
         exp.style.display = 'block';
         exp.style.width = lerp(176, 650, ep).toFixed(1) + 'px';
         exp.style.height = lerp(96, 370, ep).toFixed(1) + 'px';
         exp.style.borderRadius = lerp(10, 0, ep).toFixed(1) + 'px';
-        exp.style.opacity = eOut(prog(f, 498, 506)).toFixed(2);
+        exp.style.opacity = eOut(prog(f, 506, 511)).toFixed(2);
       } else { exp.style.display = 'none'; }
     }
 
-    // S4 (530..830): Song Lyrics + Live Chord Transpose (D -> E -> F) -> "Next line, in view."
+    // S4 (530..830): Crisp 4f/chord drops -> 10f pill -> 12f cursor glide -> D->E->F -> 12f Next line, in view + real Verse 2 scroll!
     else if (act === 3) {
       const main = document.getElementById('s4-main');
       const nv = document.getElementById('s4-nextview');
       const tb = document.getElementById('s4-tb');
       const plus = document.getElementById('s4-plus');
-      const nvP = eInOut(prog(f, 738, 762));
-      tb.style.opacity = (eOut(prog(f, 636, 652)) * (1 - nvP)).toFixed(2);
+      const nvP = eInOut(prog(f, 738, 750));
+      tb.style.opacity = (eOut(prog(f, 636, 646)) * (1 - nvP)).toFixed(2);
       const kIdx = f < 672 ? 0 : (f < 704 ? 1 : 2);
       const keySet = [
         ['D', ['D','G','D'], ['G','D/F#','E7','A']],
@@ -706,13 +714,13 @@
         ['F', ['F','Bb','F'], ['Bb','F/A','G7','C']],
       ][kIdx];
       document.getElementById('s4-key').textContent = keySet[0];
-      plus.classList.toggle('hit', (f >= 670 && f <= 682) || (f >= 702 && f <= 724));
+      plus.classList.toggle('hit', (f >= 670 && f <= 680) || (f >= 702 && f <= 718));
       const cIds = ['c1a','c1b','c1c','c2a','c2b','c2c','c2d'];
       const vals = [...keySet[1], ...keySet[2]];
       cIds.forEach((id, i) => {
         const el = document.getElementById(id);
         el.textContent = vals[i];
-        const cp = eOut(prog(f, 575 + i * 7, 595 + i * 7));
+        const cp = eOut(prog(f, 575 + i * 4, 581 + i * 4));
         el.style.opacity = (cp * (1 - nvP)).toFixed(2);
         el.style.transform = `translateY(${lerp(-12, 0, cp).toFixed(1)}px)`;
       });
@@ -721,26 +729,37 @@
       nv.style.display = nvP > 0.02 ? 'block' : 'none';
       nv.style.opacity = nvP.toFixed(2);
       document.getElementById('s4-side').style.transform = `translateX(${lerp(70, 0, nvP).toFixed(1)}px)`;
+
+      // Real verse scroll sub-beat (786..820): Chorus scrolls up and Verse 2 becomes Live!
+      const scrollP = eInOut(prog(f, 786, 800));
+      const nvLy = document.getElementById('s4-nv-ly');
+      nvLy.style.transform = `translateY(${(-scrollP * 38).toFixed(1)}px)`;
+      const sideCards = document.querySelectorAll('#s4-side .side-pv');
+      if (sideCards.length === 3) {
+        sideCards[1].classList.toggle('live-c', scrollP < 0.5);
+        sideCards[2].classList.toggle('live-c', scrollP >= 0.5);
+      }
+
       if (f >= 648 && f <= 726) {
         topCur.style.display = 'block';
-        const cp = eOut(prog(f, 648, 668));
+        const cp = eOut(prog(f, 648, 660));
         topCur.style.left = lerp(470, 388, cp).toFixed(1) + 'px';
         topCur.style.top = lerp(120, 40, cp).toFixed(1) + 'px';
-        topCur.style.transform = `scale(${((f>=670&&f<=680)||(f>=702&&f<=714))?0.85:1})`;
+        topCur.style.transform = `scale(${((f>=670&&f<=680)||(f>=702&&f<=712))?0.85:1})`;
       }
-      if (f >= 822) flash.style.opacity = (prog(f, 822, 830) * 0.72).toFixed(3);
+      if (f >= 824) flash.style.opacity = (prog(f, 824, 830) * 0.72).toFixed(3);
     }
 
-    // S5 (831..945): Gold Search Bar -> 3D popping glyphs -> Camera Pass-Through -> John 3:16
+    // S5 (831..945): Snappy typing + 7f camera pass-through (869..876) + crisp 5f/line John 3:16
     else if (act === 4) {
       const bar = document.getElementById('s5-bar');
       const typed = document.getElementById('s5-typed');
       const pop = document.getElementById('s5-pop');
       const verse = document.getElementById('s5-verse');
-      if (f <= 838) flash.style.opacity = (0.72 * Math.pow(1 - prog(f, 831, 838), 1.8)).toFixed(3);
-      else if (f >= 870 && f <= 880) flash.style.opacity = (0.55 * (1 - Math.abs(prog(f, 870, 880) - 0.45) * 1.9)).toFixed(3);
+      if (f <= 836) flash.style.opacity = (0.72 * Math.pow(1 - prog(f, 831, 836), 1.8)).toFixed(3);
+      else if (f >= 869 && f <= 877) flash.style.opacity = (0.55 * (1 - Math.abs(prog(f, 869, 877) - 0.45) * 1.9)).toFixed(3);
 
-      const showBar = f < 878, showVerse = f >= 875;
+      const showBar = f < 877, showVerse = f >= 875;
       bar.style.display = showBar ? 'flex' : 'none';
       verse.style.display = showVerse ? 'block' : 'none';
       pop.style.display = 'none';
@@ -751,45 +770,45 @@
         for (let i = 0; i < txt.length; i++) {
           if (f >= times[i]) {
             latest = i;
-            const lp = eOut(prog(f, times[i], times[i] + 3.5));
+            const lp = eOut(prog(f, times[i], times[i] + 3.2));
             s += `<span style="display:inline-block;transform:scale(${lerp(1.5,1,lp).toFixed(2)});opacity:${lerp(0.35,1,lp).toFixed(2)}">${txt[i]===' '?'&nbsp;':txt[i]}</span>`;
           }
         }
         typed.innerHTML = s;
-        if (latest >= 0 && f - times[latest] < 4.0 && txt[latest] !== ' ') {
-          const gp = prog(f, times[latest], times[latest] + 4.0);
+        if (latest >= 0 && f - times[latest] < 3.6 && txt[latest] !== ' ') {
+          const gp = prog(f, times[latest], times[latest] + 3.6);
           pop.style.display = 'block'; pop.textContent = txt[latest].toUpperCase();
           pop.style.left = (90 + latest * 42) + 'px';
           pop.style.transform = `translate(-50%,-50%) scale(${lerp(1.45,0.48,gp).toFixed(2)}) rotate(${lerp(10,0,gp).toFixed(1)}deg)`;
           pop.style.opacity = (0.72 * (1 - gp)).toFixed(2);
         }
-        const zt = prog(f, 869, 878);
+        const zt = prog(f, 869, 876);
         bar.style.transform = `translate(-50%,-50%) scale(${lerp(1.0, 5.2, Math.pow(zt, 2.2)).toFixed(3)})`;
-        bar.style.opacity = f < 874 ? '1' : (1 - prog(f, 874, 878)).toFixed(2);
+        bar.style.opacity = f < 873 ? '1' : (1 - prog(f, 873, 876)).toFixed(2);
       }
       if (showVerse) {
-        const outP = eInOut(prog(f, 932, 945));
+        const outP = eInOut(prog(f, 936, 945));
         verse.style.transform = `scale(${lerp(1, 0.78, outP).toFixed(3)})`;
         verse.style.opacity = (1 - outP).toFixed(2);
-        document.getElementById('v-l1').style.opacity = eOut(prog(f, 876, 886)).toFixed(2);
-        document.getElementById('v-l2').style.transform = `translateY(${lerp(42,0,eOut(prog(f,880,892))).toFixed(1)}px)`;
-        document.getElementById('v-l3').style.transform = `translateY(${lerp(36,0,eOut(prog(f,884,896))).toFixed(1)}px)`;
-        document.getElementById('v-l4').style.opacity = eOut(prog(f, 890, 906)).toFixed(2);
-        document.getElementById('v-l5').style.opacity = eOut(prog(f, 902, 916)).toFixed(2);
-        document.getElementById('v-l6').style.opacity = eOut(prog(f, 910, 922)).toFixed(2);
+        document.getElementById('v-l1').style.opacity = eOut(prog(f, 876, 881)).toFixed(2);
+        document.getElementById('v-l2').style.transform = `translateY(${lerp(42,0,eOut(prog(f,880,886))).toFixed(1)}px)`;
+        document.getElementById('v-l3').style.transform = `translateY(${lerp(36,0,eOut(prog(f,884,890))).toFixed(1)}px)`;
+        document.getElementById('v-l4').style.opacity = eOut(prog(f, 889, 896)).toFixed(2);
+        document.getElementById('v-l5').style.opacity = eOut(prog(f, 898, 905)).toFixed(2);
+        document.getElementById('v-l6').style.opacity = eOut(prog(f, 905, 912)).toFixed(2);
       }
     }
 
-    // S6 (946..1010): Two translations -> smooth zoom into S7
+    // S6 (946..1010): Fast 12f entrance (946..958) -> hold -> snappy 10f zoom out (999..1009)
     else if (act === 5) {
-      const p = eExpo(prog(f, 946, 974));
-      const outP = eInOut(prog(f, 996, 1010));
+      const p = eExpo(prog(f, 946, 958));
+      const outP = eInOut(prog(f, 999, 1009));
       document.getElementById('tr-app').style.transform = `translateX(${lerp(-70,0,p).toFixed(1)}px) rotateY(${lerp(24,14,p).toFixed(1)}deg) scale(${lerp(1,1.35,outP).toFixed(3)})`;
       document.getElementById('tr-wide').style.transform = `translateX(${lerp(70,0,p).toFixed(1)}px) rotateY(${lerp(-22,-10,p).toFixed(1)}deg) scale(${lerp(1,1.45,outP).toFixed(3)})`;
       document.getElementById('s6t').style.opacity = (1 - outP).toFixed(2);
     }
 
-    // S7 (1011..1225): ★ 4-WALL RECTANGULAR 3D BOX CORRIDOR (Video -> PowerPoint -> Canva -> Live cameras)
+    // S7 (1011..1225): ★ 4-WALL 3D BOX CORRIDOR + 3-slide PPT flip + 6 Live cameras side tags!
     else if (act === 6) {
       const tp = prog(f, 1011, 1225);
       const zShift = tp * 900;
@@ -805,55 +824,74 @@
       const localP = prog(f, segA, segB);
       const hero = document.getElementById('s7p-hero');
       const lbl = document.getElementById('s7p-lbl');
+
+      // Real 3-slide PowerPoint flip (1066..1082 Grace upon grace -> 1083..1098 Three things -> 1099..1115 Next Sunday orange)
+      let pptBg = '#F8F7F4';
+      let pptHtml = '<div style="color:#111;font-size:22px;font-weight:800;margin-bottom:12px;align-self:flex-start;padding-left:24px;">Grace upon grace</div><div style="display:flex;align-items:flex-end;gap:12px;height:86px;"><div style="width:76px;height:82px;background:#9A3412;border-radius:4px;"></div><div style="width:76px;height:52px;background:#EA580C;border-radius:4px;"></div><div style="width:76px;height:66px;background:#FDBA74;border-radius:4px;"></div></div>';
+      if (f >= 1083 && f < 1099) {
+        pptHtml = '<div style="color:#111;font-size:21px;font-weight:800;line-height:1.05;margin-bottom:12px;align-self:flex-start;padding-left:24px;">Three things<br>to remember</div><div style="display:flex;align-items:flex-end;gap:12px;height:74px;"><div style="width:76px;height:58px;background:#9A3412;border-radius:4px;"></div><div style="width:76px;height:40px;background:#EA580C;border-radius:4px;"></div><div style="width:76px;height:68px;background:#FDBA74;border-radius:4px;"></div></div>';
+      } else if (f >= 1099) {
+        pptBg = '#C2410C';
+        pptHtml = '<div style="width:100%;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:20px 24px;color:#fff;text-align:left;"><div style="font-size:26px;font-weight:800;">Next Sunday</div><div style="font-size:15px;font-weight:800;">10:00 AM</div></div>';
+      }
+
+      // Live cameras 6 floating side tags (1161..1225)
+      const camTagP = eOut(prog(f, 1172, 1184));
+      const camTags = `<div style="position:absolute;left:10px;top:24px;display:flex;flex-direction:column;gap:28px;font-size:7.5px;font-weight:800;color:#e4e4e7;text-align:left;opacity:${camTagP.toFixed(2)};"><span>PDF slides</span><span>Picture slideshows</span><span>Audio player</span></div><div style="position:absolute;right:10px;top:24px;display:flex;flex-direction:column;gap:28px;font-size:7.5px;font-weight:800;color:#e4e4e7;text-align:right;opacity:${camTagP.toFixed(2)};"><span>Web pages</span><span>Lower thirds</span><span>Folders and favourites</span></div>`;
+
       const stages = [
         ['Video', 'radial-gradient(circle at 75% 70%, #1D6FE8, #030712 68%)', `<div style="position:absolute;top:12px;right:14px;font-size:8px;font-weight:800;color:#93c5fd;">LOOP</div><div style="position:absolute;left:14px;right:14px;bottom:14px;"><div style="font-size:8px;color:#e4e4e7;margin-bottom:4px;">0:0${Math.min(5,1+Math.floor(localP*5))}</div><div style="height:3px;background:rgba(255,255,255,0.22);border-radius:2px;"><div style="width:${(18+localP*62).toFixed(0)}%;height:100%;background:#EF4444;border-radius:2px;"></div></div></div>`],
-        ['PowerPoint', '#F8F7F4', '<div style="color:#111;font-size:22px;font-weight:800;margin-bottom:12px;align-self:flex-start;padding-left:24px;">Grace upon grace</div><div style="display:flex;align-items:flex-end;gap:12px;height:86px;"><div style="width:76px;height:82px;background:#9A3412;border-radius:4px;"></div><div style="width:76px;height:52px;background:#EA580C;border-radius:4px;"></div><div style="width:76px;height:66px;background:#FDBA74;border-radius:4px;"></div></div>'],
+        ['PowerPoint', pptBg, pptHtml],
         ['Canva', 'linear-gradient(135deg,#2563EB,#38BDF8)', '<div style="position:absolute;top:0;left:0;right:0;height:20px;background:#181B24;display:flex;align-items:center;gap:5px;padding-left:10px;"><span style="width:6px;height:6px;border-radius:50%;background:#EF4444;"></span><span style="width:6px;height:6px;border-radius:50%;background:#FACC15;"></span><span style="width:6px;height:6px;border-radius:50%;background:#22C55E;"></span></div><div style="display:flex;align-items:center;gap:22px;margin-top:14px;"><div style="font-size:30px;font-weight:800;color:#fff;line-height:0.96;">Welcome<br>home.</div><div style="position:relative;width:82px;height:82px;"><div style="width:66px;height:66px;border-radius:50%;background:#FACC15;position:absolute;top:0;left:0;"></div><div style="width:52px;height:52px;border-radius:10px;background:#F472B6;position:absolute;bottom:0;right:0;transform:rotate(24deg);"></div></div></div>'],
-        ['Live cameras', 'linear-gradient(180deg, rgba(168,85,247,0.35), #0C0914 78%)', '<div style="position:absolute;inset:12px;border:1.5px solid rgba(255,255,255,0.22);border-radius:6px;display:flex;flex-direction:column;align-items:center;padding-top:8px;"><span style="background:#DC2626;color:#fff;font-size:8px;font-weight:800;padding:2px 8px;border-radius:4px;">● CAM 1</span></div><div style="display:flex;gap:14px;margin-top:52px;opacity:0.75;"><div style="width:28px;height:64px;border-radius:14px 14px 0 0;background:#09090B;"></div><div style="width:36px;height:82px;border-radius:18px 18px 0 0;background:#09090B;"></div><div style="width:28px;height:64px;border-radius:14px 14px 0 0;background:#09090B;"></div></div>']
+        ['Live cameras', 'linear-gradient(180deg, rgba(168,85,247,0.35), #0C0914 78%)', `<div style="position:absolute;inset:12px;border:1.5px solid rgba(255,255,255,0.22);border-radius:6px;display:flex;flex-direction:column;align-items:center;padding-top:8px;"><span style="background:#DC2626;color:#fff;font-size:8px;font-weight:800;padding:2px 8px;border-radius:4px;">● CAM 1</span></div>${camTags}<div style="display:flex;gap:14px;margin-top:52px;opacity:0.75;"><div style="width:28px;height:64px;border-radius:14px 14px 0 0;background:#09090B;"></div><div style="width:36px;height:82px;border-radius:18px 18px 0 0;background:#09090B;"></div><div style="width:28px;height:64px;border-radius:14px 14px 0 0;background:#09090B;"></div></div>`]
       ][seg];
       lbl.textContent = stages[0];
       hero.style.background = stages[1];
       hero.innerHTML = stages[2];
-      const inP = eExpo(prog(localP, 0, 0.16));
-      const exP = eInOut(prog(localP, 0.84, 1.0));
+      // Crisp 8f enter/exit instead of slow fades
+      const inP = eExpo(prog(f, segA, segA + 8));
+      const exP = eInOut(prog(f, segB - 8, segB));
       hero.style.transform = `translate(-50%,-50%) scale(${(lerp(0.62, 1.0, inP) * lerp(1.0, 1.45, exP)).toFixed(3)}) rotateY(${lerp(-4, 4, localP).toFixed(1)}deg)`;
       hero.style.opacity = (inP * (1 - exP)).toFixed(2);
       lbl.style.transform = `translateY(${(lerp(36, 0, inP) - exP * 32).toFixed(1)}px)`;
       lbl.style.opacity = (inP * (1 - exP)).toFixed(2);
     }
 
-    // S8 (1226..1499): REAL 3D CAMERA PAN & ZOOM across all 5 labeled screens
+    // S8 (1226..1499): Snappy 10-12f camera whips + holds + OMT · HDMI badge
     else if (act === 7) {
       const cam = document.getElementById('s8o-cam');
       const lbl = document.getElementById('s8o-lbl');
+      const omt = document.getElementById('s8o-omt');
       let sc = 1, tx = 0, ty = 0, labelTxt = '';
-      if (f < 1355) {
-        const p = eExpo(prog(f, 1226, 1270));
+      if (f < 1356) {
+        const p = eExpo(prog(f, 1226, 1240));
         sc = lerp(0.86, 1.0, p); tx = 0; ty = 0; labelTxt = '';
       } else if (f < 1399) {
-        const p = eInOut(prog(f, 1355, 1384));
+        const p = eExpo(prog(f, 1356, 1368));
         sc = lerp(1.0, 2.05, p); tx = 0; ty = lerp(0, 38, p); labelTxt = 'The wall.';
       } else if (f < 1439) {
-        const p = eInOut(prog(f, 1399, 1424));
+        const p = eExpo(prog(f, 1399, 1410));
         sc = lerp(2.05, 2.35, p); tx = lerp(0, 148, p); ty = lerp(38, -104, p); labelTxt = 'The stage.';
       } else if (f < 1473) {
-        const p = eInOut(prog(f, 1439, 1462));
+        const p = eExpo(prog(f, 1439, 1450));
         sc = 2.35; tx = lerp(148, -148, p); ty = -104; labelTxt = 'The stream.';
       } else {
-        const p = eInOut(prog(f, 1473, 1499));
+        const p = eExpo(prog(f, 1473, 1485));
         sc = lerp(2.35, 1.0, p); tx = lerp(-148, 0, p); ty = lerp(-104, 0, p); labelTxt = '';
       }
       cam.style.transform = `scale(${sc.toFixed(3)}) translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px)`;
       lbl.textContent = labelTxt;
       lbl.style.opacity = labelTxt ? '1' : '0';
+      omt.style.display = f >= 1485 ? 'flex' : 'none';
+      omt.style.opacity = eOut(prog(f, 1485, 1492)).toFixed(2);
     }
 
-    // S9 (1500..1634) -> S10 Shared Hero Handoff: Sermon button -> click -> flash (f1580) -> Changes them all (f1618) -> Deck slot #4!
+    // S9 (1500..1634): Crisp 10f entrance -> 14f cursor glide -> flash -> 12f reveal -> 10f Deck handoff
     else if (act === 8) {
-      const enterP = eExpo(prog(f, 1500, 1518));
+      const enterP = eExpo(prog(f, 1500, 1510));
       const clicked = f >= 1580;
-      const pull = eOut(prog(f, 1582, 1606));
-      const toDeck = eInOut(prog(f, 1622, 1634));
+      const pull = eOut(prog(f, 1582, 1594));
+      const toDeck = eInOut(prog(f, 1624, 1634));
       hBtn.style.display = 'flex';
       const press = (f >= 1564 && f <= 1578) ? 0.92 : 1;
       const bw = lerp(lerp(187, 86, pull), 66, toDeck);
@@ -868,11 +906,11 @@
 
       let flOp = 0;
       if (f >= 1577 && f < 1580) flOp = prog(f, 1577, 1580) * 0.78;
-      else if (f >= 1580 && f <= 1598) flOp = 0.78 * Math.pow(1 - prog(f, 1580, 1598), 2.1);
+      else if (f >= 1580 && f <= 1594) flOp = 0.78 * Math.pow(1 - prog(f, 1580, 1594), 2.1);
       flash.style.opacity = flOp.toFixed(3);
 
-      document.getElementById('s9-top').style.opacity = (enterP * (1 - prog(f, 1578, 1588))).toFixed(2);
-      document.getElementById('s9-h').style.opacity = (eOut(prog(f, 1582, 1596)) * (1 - toDeck)).toFixed(2);
+      document.getElementById('s9-top').style.opacity = (enterP * (1 - prog(f, 1578, 1586))).toFixed(2);
+      document.getElementById('s9-h').style.opacity = (eOut(prog(f, 1582, 1592)) * (1 - toDeck)).toFixed(2);
       document.getElementById('s9-h').style.transform = `translateX(-50%) translateY(${(toDeck * 52).toFixed(1)}px)`;
 
       const sHTML = clicked
@@ -891,36 +929,36 @@
       });
       if (f >= 1530 && f <= 1579) {
         topCur.style.display = 'block';
-        const cp = eOut(prog(f, 1530, 1562));
+        const cp = eOut(prog(f, 1530, 1544));
         topCur.style.left = lerp(472, 368, cp).toFixed(1) + 'px';
         topCur.style.top = lerp(312, 232, cp).toFixed(1) + 'px';
         topCur.style.transform = `scale(${f>=1564&&f<=1578?0.85:1})`;
       }
     }
 
-    // S10 (1635..1735): Deck + Phone + MIDI
+    // S10 (1635..1735): Crisp 12f Phone slide-up (1655..1667) + 10f MIDI reveal (1695..1705)
     else if (act === 9) {
-      const pp = eExpo(prog(f, 1655, 1690));
-      const outP = eInOut(prog(f, 1720, 1735));
+      const pp = eExpo(prog(f, 1655, 1667));
+      const outP = eInOut(prog(f, 1725, 1735));
       dkEls.forEach((el, i) => {
-        const kp = i === 3 ? 1 : eOut(prog(f, 1635 + i * 1.4, 1649 + i * 1.4));
+        const kp = i === 3 ? 1 : eOut(prog(f, 1635 + i * 1.0, 1644 + i * 1.0));
         el.style.opacity = (kp * (1 - outP)).toFixed(2);
         el.style.transform = `scale(${lerp(0.75, 1, kp).toFixed(3)})`;
       });
-      document.getElementById('s10-deck-lbl').style.opacity = (eOut(prog(f, 1635, 1648)) * (1 - outP)).toFixed(2);
+      document.getElementById('s10-deck-lbl').style.opacity = (eOut(prog(f, 1635, 1644)) * (1 - outP)).toFixed(2);
       document.getElementById('s10-phone').style.opacity = (pp * (1 - outP)).toFixed(2);
       document.getElementById('s10-phone').style.transform = `translateY(${lerp(90, 0, pp).toFixed(1)}px) rotate(-5deg)`;
       document.getElementById('s10-phone-lbl').style.opacity = (pp * (1 - outP)).toFixed(2);
-      document.getElementById('s10-midi-lbl').style.opacity = (eOut(prog(f, 1695, 1715)) * (1 - outP)).toFixed(2);
+      document.getElementById('s10-midi-lbl').style.opacity = (eOut(prog(f, 1695, 1705)) * (1 - outP)).toFixed(2);
     }
 
-    // S11 (1736..1885): Your pastor controls the slides
+    // S11 (1736..1885): Crisp 8f slide transitions across 4 Pastor slides
     else if (act === 10) {
       let seg = 0, segStart = 1736;
       if (f >= 1848) { seg = 3; segStart = 1848; }
       else if (f >= 1814) { seg = 2; segStart = 1814; }
       else if (f >= 1782) { seg = 1; segStart = 1782; }
-      const sp = eExpo(prog(f, segStart, segStart + 14));
+      const sp = eExpo(prog(f, segStart, segStart + 8));
       const cfg = [
         ['Grace<br>upon<br>grace.', '#059669'],
         ['Three things<br>grace does', '#CA8A04'],
@@ -933,41 +971,54 @@
       scr.innerHTML = cfg[0].replace(/<br>/g, ' '); scr.style.background = cfg[1];
       bg.style.transform = `translateX(${lerp(-24, 0, sp).toFixed(1)}px) scale(${lerp(0.94, 1, sp).toFixed(3)})`;
       scr.style.transform = `scale(${lerp(0.92, 1, sp).toFixed(3)})`;
-      document.getElementById('s11-tablet').style.transform = `translateY(${lerp(40, 0, eExpo(prog(f, 1736, 1756))).toFixed(1)}px)`;
+      document.getElementById('s11-tablet').style.transform = `translateY(${lerp(40, 0, eExpo(prog(f, 1736, 1748))).toFixed(1)}px)`;
     }
 
-    // S12 (1886..2115): Record any screen -> punch-in into REPEAT THE CHORUS
+    // S12 (1886..2115): Record any screen (1886..1995) -> Stage Message Send Modal (1996..2035) -> black->red REPEAT THE CHORUS!
     else if (act === 11) {
-      const isRep = f >= 2036;
       const rec = document.getElementById('s12-rec');
+      const modal = document.getElementById('s12-modal');
       const rep = document.getElementById('s12-rep');
-      rec.style.display = isRep ? 'none' : 'block';
-      rep.style.display = isRep ? 'flex' : 'none';
-      if (!isRep) {
+      rec.style.display = f < 1996 ? 'block' : 'none';
+      modal.style.display = (f >= 1996 && f < 2036) ? 'flex' : 'none';
+      rep.style.display = f >= 2036 ? 'flex' : 'none';
+      if (f < 1996) {
         let tIdx = 0, tStart = 1886;
-        if (f >= 1966) { tIdx = 2; tStart = 1966; }
-        else if (f >= 1930) { tIdx = 1; tStart = 1930; }
-        const tp = eOut(prog(f, tStart, tStart + 10));
+        if (f >= 1952) { tIdx = 2; tStart = 1952; }
+        else if (f >= 1922) { tIdx = 1; tStart = 1922; }
+        const tp = eOut(prog(f, tStart, tStart + 8));
         const txEl = document.getElementById('s12-txt');
         txEl.textContent = ['Let us pray.', 'Blessed assurance, Jesus is mine', 'This is my story, this is my song'][tIdx];
         txEl.style.opacity = tp.toFixed(2);
         txEl.style.transform = `translateY(${lerp(12, 0, tp).toFixed(1)}px)`;
-        document.getElementById('s12-box').style.transform = `scale(${lerp(0.92, 1, eExpo(prog(f, 1886, 1906))).toFixed(3)})`;
+        document.getElementById('s12-box').style.transform = `scale(${lerp(0.92, 1, eExpo(prog(f, 1886, 1898))).toFixed(3)})`;
+      } else if (f < 2036) {
+        const mp = eExpo(prog(f, 1996, 2006));
+        document.getElementById('s12-dlg').style.transform = `scale(${lerp(0.88, 1, mp).toFixed(3)})`;
+        topCur.style.display = 'block';
+        const cp = eOut(prog(f, 2002, 2016));
+        topCur.style.left = lerp(520, 444, cp).toFixed(1) + 'px';
+        topCur.style.top = lerp(310, 224, cp).toFixed(1) + 'px';
+        topCur.style.transform = `scale(${f >= 2020 && f <= 2028 ? 0.85 : 1})`;
+        document.getElementById('s12-send').style.background = (f >= 2020 && f <= 2030) ? '#2563EB' : '#3B82F6';
       } else {
-        const rp = eExpo(prog(f, 2036, 2056));
-        const outP = eInOut(prog(f, 2100, 2115));
+        // Real black -> red beat inversion (2036..2065 black, 2066..2115 red)
+        const isRed = f >= 2066;
+        rep.style.background = isRed ? '#DC2626' : '#09090B';
+        const rp = eExpo(prog(f, 2036, 2046));
+        const outP = eInOut(prog(f, 2105, 2115));
         rep.style.transform = `scale(${(lerp(1.26, 1, rp) * lerp(1, 0.72, outP)).toFixed(3)})`;
         rep.style.opacity = (1 - outP).toFixed(2);
       }
     }
 
-    // S13 (2116..2283): ★ 3D PASS-THROUGH MOSAIC #2 (Every part of your service. -> In one app. -> Bento 3D fly-in!)
+    // S13 (2116..2283): ★ Crisp 10f crossfade mosaic -> In one app. -> snappy 10f zoom-through
     else if (act === 12) {
       const wall = document.getElementById('s13-wall');
       const txt = document.getElementById('s13-txt');
       const one = document.getElementById('s13-one');
       const mp = prog(f, 2116, 2248);
-      const blend = eInOut(prog(f, 2234, 2248));
+      const blend = eInOut(prog(f, 2240, 2250));
       wall.style.display = blend < 0.99 ? 'grid' : 'none';
       txt.style.display = blend < 0.99 ? 'flex' : 'none';
       wall.style.transform = `rotateX(${lerp(24, 4, mp).toFixed(1)}deg) rotateY(${lerp(-18, 0, mp).toFixed(1)}deg) translateZ(${lerp(-240, 180, mp).toFixed(1)}px) scale(${lerp(0.85, 1.48, mp).toFixed(3)})`;
@@ -976,34 +1027,34 @@
       txt.style.opacity = (1 - blend).toFixed(2);
 
       one.style.display = blend > 0.01 ? 'flex' : 'none';
-      const op = prog(f, 2266, 2283);
+      const op = prog(f, 2273, 2283);
       one.style.transform = `scale(${(lerp(0.82, 1, blend) * lerp(1, 3.2, Math.pow(op, 2))).toFixed(3)})`;
       one.style.opacity = (blend * (1 - op)).toFixed(2);
     }
 
-    // S14 (2284..2492): 8-Card Dark Bento Feature Matrix -> smooth pull-out into S15
+    // S14 (2284..2492): Fast 12f Bento 3D fly-in -> snappy gold spotlight -> crisp 10f exit
     else if (act === 13) {
-      const litIdx = Math.min(7, Math.floor((f - 2300) / 22));
-      const outP = eInOut(prog(f, 2474, 2492));
+      const litIdx = Math.min(7, Math.floor((f - 2306) / 21));
+      const outP = eInOut(prog(f, 2482, 2492));
       bEls.forEach((el, i) => {
-        const p = eExpo(prog(f, 2284 + i * 4, 2314 + i * 4));
+        const p = eExpo(prog(f, 2284 + i * 2, 2296 + i * 2));
         el.style.opacity = (p * (1 - outP)).toFixed(2);
         el.style.transform = `translate3d(0, ${lerp(24, 0, p).toFixed(1)}px, ${lerp(-120, 0, p).toFixed(1)}px) scale(${lerp(1, 0.9, outP).toFixed(3)})`;
         el.classList.toggle('lit', i === litIdx);
       });
     }
 
-    // S15 (2493..2699): Final CTA Lockup
+    // S15 (2493..2699): Crisp 14f staggered CTA entrance + 18f cursor glide + steady hold
     else {
       const s15 = document.getElementById('s15');
-      const p1 = eExpo(prog(f, 2493, 2530));
-      const p2 = eExpo(prog(f, 2545, 2585));
-      s15.style.opacity = eOut(prog(f, 2493, 2512)).toFixed(2);
+      const p1 = eExpo(prog(f, 2493, 2507));
+      const p2 = eExpo(prog(f, 2500, 2515));
+      s15.style.opacity = eOut(prog(f, 2493, 2503)).toFixed(2);
       s15.style.transform = `scale(${lerp(0.92, 1, p1).toFixed(3)})`;
       document.getElementById('s15-cta').style.transform = `scale(${lerp(0.84, 1, p2).toFixed(3)})`;
       if (f >= 2580) {
         topCur.style.display = 'block';
-        const cp = eOut(prog(f, 2580, 2665));
+        const cp = eOut(prog(f, 2580, 2598));
         topCur.style.left = lerp(520, 412, cp).toFixed(1) + 'px';
         topCur.style.top = lerp(356, 304, cp).toFixed(1) + 'px';
       }
