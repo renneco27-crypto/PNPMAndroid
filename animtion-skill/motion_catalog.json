@@ -62,16 +62,16 @@
       "name": "Church Pro Playback Showreel",
       "direction": "video_to_html",
       "inSkill": true,
-      "frames": 540,
+      "frames": 2700,
       "fps": 30,
       "paths": {
         "html": "studies/church-pro-playback/church_pro_playback_recreation.html",
         "trackingJson": "studies/church-pro-playback/frame_by_frame_tracking.json",
         "framesDir": "studies/church-pro-playback/frames"
       },
-      "sheetExplanation": "3D Z-axis passthrough of floating square/screen divs & high-energy app showreel: (1) oversized countdown pullback into live stage, (2) coral-red outline marquee + 3D rotateY app-icon flip, (3) giant search bar typing 'John 3:16' exploding into bold golden typography, (4) 3D passthrough of 5 floating screen divs synced simultaneously by one green 'Sermon' button ('One button. Changes them all.'), (5) 10-key Stream Deck + Phone remote, (6) 8-card dark Bento feature matrix with warm golden spotlight sweep, (7) glowing red CTA lockup.",
-      "techniques": ["3d_passthrough_square_divs", "oversized_countdown_pullback", "3d_rotateY_icon_flip", "giant_search_to_kinetic_reveal", "single_button_multiscreen_sync", "bento_8_card_golden_spotlight"],
-      "useWhen": ["3D passthrough of floating screen/card divs", "multi-screen broadcast or dashboard sync", "dark Bento feature matrix with spotlight sweep"]
+      "sheetExplanation": "Full 90s (2700f @ 30fps) 15-scene 1:1 recreation: (1) giant countdown pullback into live stage + LED zoom-through flash, (2) beating circle waves + 3D rotateY icon flip + brand upward mask + dark triangle portal, (3) 3D floating UI assembly + Chorus card expand, (4) live chord transpose (D->Eb->E->F) -> Next line in view with 3D tilted cards & Verse 2 swap, (5) gold search bar 3D camera pass-through into John 3:16, (6) Two translations splitting open into (7) 4-wall rectangular 3D box corridor (Video -> 3-slide PowerPoint -> Canva -> Live cameras), (8) 5-screen staged slide-out + camera whips (The wall / The stage / The stream + OMT HDMI), (9) One button flash sync -> Sermon key handoff into (10) Deck + Phone + MIDI, (11) Pastor tablet slides, (12) Record any screen -> Stage Message Send modal -> black/red REPEAT THE CHORUS, (13) 20-screen 3D mosaic -> In one app, (14) 8-card dark Bento spotlight, (15) final CTA lockup.",
+      "techniques": ["4_wall_3d_box_corridor", "20_screen_3d_mosaic", "oversized_countdown_pullback", "3d_rotateY_icon_flip", "giant_search_camera_passthrough", "live_chord_transpose_4_keys", "5_screen_camera_whips", "single_button_multiscreen_sync", "sermon_to_deck_handoff", "bento_8_card_golden_spotlight"],
+      "useWhen": ["3D 4-wall box corridor & 20-screen mosaic passthroughs", "multi-screen broadcast or dashboard sync", "dark Bento feature matrix with spotlight sweep"]
     },
     {
       "id": "higgsfield-katana-promo",
